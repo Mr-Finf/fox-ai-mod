@@ -270,14 +270,228 @@ function Foxtemp {
 # Claude
 # ============================================================
 
+function Get-FoxAgentFile {
+    <# .SYNOPSIS
+    Duong dan file ghi ten cac agent dang chay. #>
+    Join-Path (Get-FoxRoot) '.gradle\fox-agents.json'
+}
+
+function Read-FoxAgents {
+    <# .SYNOPSIS
+    Doc fox-agents.json. Chua co file thi tra ve danh sach rong, file hong thi bao loi (throw). #>
+    $file = Get-FoxAgentFile
+    if (-not (Test-Path -LiteralPath $file)) { return }
+    $data = Get-Content -LiteralPath $file -Raw -Encoding UTF8 -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop
+    foreach ($record in $data) {
+        if (-not $record.pid -or -not $record.name) { throw 'fox-agents.json sai dinh dang' }
+        $record
+    }
+}
+
+function Save-FoxAgents {
+    <# .SYNOPSIS
+    Ghi danh sach agent ra fox-agents.json (luon la mang). #>
+    param([object[]]$Records)
+    $file = Get-FoxAgentFile
+    New-Item -ItemType Directory -Force -Path (Split-Path $file -Parent) -ErrorAction Stop | Out-Null
+    $json = ConvertTo-Json -InputObject @($Records | Where-Object { $_ })
+    [IO.File]::WriteAllText($file, $json, (New-Object System.Text.UTF8Encoding($false)))
+}
+
+function Add-FoxAgent {
+    <# .SYNOPSIS
+    Them ban ghi { pid, name, startedAt } vao fox-agents.json. #>
+    param([System.Diagnostics.Process]$Process, [string]$Name)
+    # File hong thi khong con gi de giu, ghi moi
+    try { $records = @(Read-FoxAgents) } catch { $records = @() }
+    $records = @($records | Where-Object { $_.pid -ne $Process.Id })
+    $records += New-Object PSObject -Property ([ordered]@{
+        pid       = $Process.Id
+        name      = $Name
+        startedAt = $Process.StartTime.ToString('o')
+    })
+    Save-FoxAgents $records
+}
+
+function Update-FoxAgents {
+    <# .SYNOPSIS
+    Xoa ban ghi cua tien trinh da tat, tra ve cac ban ghi con song. #>
+    $records = @(Read-FoxAgents)
+    $alive = @(foreach ($record in $records) {
+        $p = Get-Process -Id $record.pid -ErrorAction SilentlyContinue
+        if (-not $p) { continue }
+        # Windows dung lai PID: gio bat dau lech thi la tien trinh khac
+        $same = $true
+        try {
+            $started = [datetime]::Parse($record.startedAt, $null, [Globalization.DateTimeStyles]::RoundtripKind)
+            if ($p.StartTime) { $same = [math]::Abs(($p.StartTime - $started).TotalSeconds) -lt 5 }
+        } catch { }
+        if ($same) { $record }
+    })
+    if ($alive.Count -ne $records.Count) {
+        try { Save-FoxAgents $alive } catch { }
+    }
+    $alive
+}
+
+function Start-FoxClaude {
+    <# .SYNOPSIS
+    Chay claude tai goc repo. Neu co -Name thi ghi lai PID va ten. #>
+    param([string[]]$Arguments, [string]$Name)
+    $root = Get-FoxRoot
+    if (-not $Name) {
+        Push-Location -LiteralPath $root
+        try { claude @Arguments } finally { Pop-Location }
+        return
+    }
+    $exe = Get-Command claude -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    if (-not $exe) {
+        Write-Host "Khong tim thay claude trong PATH." -ForegroundColor Yellow
+        return
+    }
+    # Tu tao tien trinh (chung cua so console) de biet dung PID cua claude
+    $info = New-Object System.Diagnostics.ProcessStartInfo
+    $info.FileName = $exe.Source
+    $info.Arguments = (@($Arguments | Where-Object { $_ } | ForEach-Object {
+        if ($_ -match '\s') { "`"$_`"" } else { $_ }
+    }) -join ' ')
+    $info.WorkingDirectory = $root
+    $info.UseShellExecute = $false
+    $process = [System.Diagnostics.Process]::Start($info)
+    try { Add-FoxAgent -Process $process -Name $Name }
+    catch { Write-Host "Khong ghi duoc ten agent: $($_.Exception.Message)" -ForegroundColor Yellow }
+    $process.WaitForExit()
+}
+
 function Foxclaude {
     <# .SYNOPSIS
-    Mo phien Claude Code tai goc repo. Dung -c de tiep tuc phien gan nhat. #>
-    param([switch]$c)
-    Push-Location -LiteralPath (Get-FoxRoot)
+    Mo phien Claude Code tai goc repo. -name <ten> dat ten, -c tiep tuc phien gan nhat. #>
+    param([switch]$c, [string]$name)
+    if ($name -match '"|\\$') {
+        Write-Host "Ten khong duoc chua dau nhay kep hoac ket thuc bang \" -ForegroundColor Yellow
+        return
+    }
+    $arguments = @()
+    if ($c) { $arguments += '-c' }
+    # -n: ten hien thi cua Claude Code, duoc luu cung phien nen Foxses doc lai duoc
+    if ($name) { $arguments += '-n', $name }
+    Start-FoxClaude -Arguments $arguments -Name $name
+}
+
+function ConvertTo-FoxAscii {
+    <# .SYNOPSIS
+    Bo dau tieng Viet, gop khoang trang, cat ngan thanh mot dong ASCII. #>
+    param([string]$Text, [int]$Max)
+    $t = $Text.Normalize([Text.NormalizationForm]::FormD) -replace '\p{Mn}', ''
+    $t = $t.Replace([string][char]0x0110, 'D').Replace([string][char]0x0111, 'd')
+    $t = (($t -replace '\s+', ' ') -replace '[^\x20-\x7e]', '?').Trim()
+    if ($t.Length -gt $Max) { $t = $t.Substring(0, $Max - 3) + '...' }
+    return $t
+}
+
+function Get-FoxSessionDir {
+    <# .SYNOPSIS
+    Thu muc Claude Code luu phien cua repo nay (ten = duong dan, ky tu dac biet doi thanh -). #>
+    $config = $env:CLAUDE_CONFIG_DIR
+    if (-not $config) { $config = Join-Path $env:USERPROFILE '.claude' }
+    Join-Path $config ('projects\' + ((Get-FoxRoot) -replace '[^A-Za-z0-9]', '-'))
+}
+
+function Read-FoxSession {
+    <# .SYNOPSIS
+    CHI DOC mot file phien .jsonl: id, thoi gian sua cuoi, so luot, prompt dau, ten. #>
+    param([System.IO.FileInfo]$File)
+    $turns = 0
+    $first = ''
+    $name = ''
+    # Mo che do chi doc, cho phep Claude dang chay ghi tiep vao file
+    $stream = New-Object IO.FileStream($File.FullName, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]'ReadWrite, Delete')
+    $reader = New-Object IO.StreamReader($stream, [Text.Encoding]::UTF8)
     try {
-        if ($c) { claude -c } else { claude }
-    } finally { Pop-Location }
+        while ($null -ne ($line = $reader.ReadLine())) {
+            # Loc tho truoc cho nhanh, chi phan tich JSON dong can thiet
+            $isPrompt = $line.Contains('"kind":"human"')
+            $isTitle = $line.Contains('"type":"custom-title"')
+            if (-not ($isPrompt -or $isTitle)) { continue }
+            try { $record = $line | ConvertFrom-Json } catch { continue }
+            if ($record.type -eq 'custom-title') {
+                $name = "$($record.customTitle)"   # ban ghi sau cung la ten hien tai
+            } elseif ($record.type -eq 'user' -and $record.origin.kind -eq 'human' -and -not $record.isSidechain) {
+                $turns++
+                if (-not $first) {
+                    $content = $record.message.content
+                    if ($content -isnot [string]) {
+                        $content = @($content | Where-Object { $_.type -eq 'text' } | ForEach-Object { $_.text }) -join ' '
+                    }
+                    # Bo cac the nhu <pasted_content ...>
+                    $first = $content -replace '</?[a-z_\-]+( [^<>]*)?>', ' '
+                }
+            }
+        }
+    } finally { $reader.Dispose() }
+    New-Object PSObject -Property @{
+        Id = $File.BaseName; Modified = $File.LastWriteTime; Turns = $turns; Prompt = $first; Name = $name
+    }
+}
+
+function Foxses {
+    <# .SYNOPSIS
+    Lich su phien Claude Code cua du an. "Foxses <so>" mo lai phien do, -all hien tat ca. #>
+    param([int]$number, [switch]$all)
+    $dir = Get-FoxSessionDir
+    if (-not (Test-Path -LiteralPath $dir)) {
+        Write-Host "Khong tim thay thu muc phien: $dir" -ForegroundColor Yellow
+        return
+    }
+    $files = @(Get-ChildItem -LiteralPath $dir -File -Filter *.jsonl | Sort-Object LastWriteTime -Descending)
+    if ($files.Count -eq 0) {
+        Write-Host "Chua co phien nao trong $dir"
+        return
+    }
+
+    if ($PSBoundParameters.ContainsKey('number')) {
+        # Dung thu tu cua bang vua in (neu co), vi phien dang chay co the lam doi thu tu
+        $ids = $script:FoxSessionIds
+        if (-not $ids) { $ids = @($files | ForEach-Object { $_.BaseName }) }
+        if ($number -lt 1 -or $number -gt @($ids).Count) {
+            Write-Host "Khong co phien so $number (co $(@($ids).Count) phien)." -ForegroundColor Yellow
+            return
+        }
+        $id = @($ids)[$number - 1]
+        $file = $files | Where-Object { $_.BaseName -eq $id }
+        if (-not $file) {
+            Write-Host "Phien $id khong con. Go Foxses de xem lai danh sach." -ForegroundColor Yellow
+            return
+        }
+        $name = (Read-FoxSession $file).Name
+        # Ten co ky tu khong truyen duoc qua dong lenh thi chi bo qua viec ghi ten
+        if ($name -match '"|\\$') { $name = '' }
+        Write-Host "Mo lai: claude --resume $id"
+        Start-FoxClaude -Arguments '--resume', $id -Name $name
+        return
+    }
+
+    $script:FoxSessionIds = @($files | ForEach-Object { $_.BaseName })
+    $shown = $files
+    if (-not $all) { $shown = @($files | Select-Object -First 10) }
+    Write-Host ("{0,3}  {1,-11}  {2,4}  {3}" -f '#', 'Sua cuoi', 'Luot', 'Prompt dau tien')
+    $i = 0
+    foreach ($file in $shown) {
+        $i++
+        try { $s = Read-FoxSession $file }
+        catch {
+            Write-Host ("{0,3}  (khong doc duoc {1})" -f $i, $file.Name) -ForegroundColor Yellow
+            continue
+        }
+        $text = ConvertTo-FoxAscii $s.Prompt 60
+        if (-not $text) { $text = '(khong co prompt)' }
+        if ($s.Name) { $text = "[$(ConvertTo-FoxAscii $s.Name 24)] $text" }
+        $time = $s.Modified.ToString('dd/MM HH:mm', [Globalization.CultureInfo]::InvariantCulture)
+        Write-Host ("{0,3}  {1,-11}  {2,4}  {3}" -f $i, $time, $s.Turns, $text)
+    }
+    Write-Host ""
+    if ($files.Count -gt @($shown).Count) { Write-Host "Con $($files.Count - @($shown).Count) phien cu hon. Go Foxses -all de xem het." }
+    Write-Host "Mo lai: Foxses 1   (tuong duong: claude --resume $($files[0].BaseName))"
 }
 
 function Foxctx {
@@ -461,6 +675,9 @@ function Foxstat {
     } catch { }
 
     $claude = $unknown
+    # File ten hong thi bo qua phan ten, van hien PID
+    $agents = @()
+    try { $agents = @(Update-FoxAgents) } catch { }
     try {
         $all = @(Get-Process -ErrorAction Stop | Where-Object { $_.ProcessName -eq 'claude' })
         # Chi dem Claude Code, bo qua app Claude desktop (cung ten tien trinh)
@@ -472,7 +689,10 @@ function Foxstat {
             $details = foreach ($p in $found) {
                 $time = $unknown
                 try { if ($p.StartTime) { $time = $p.StartTime.ToString('HH:mm') } } catch { }
-                "PID $($p.Id) tu $time"
+                $label = 'chua dat ten'
+                $record = $agents | Where-Object { $_.pid -eq $p.Id } | Select-Object -Last 1
+                if ($record) { $label = $record.name }
+                "$label, PID $($p.Id) tu $time"
             }
             $claude = "$($found.Count) dang chay   ($($details -join ' | '))"
         }
@@ -1089,7 +1309,8 @@ function Foxhelp {
             @('Foxtemp', '', 'Don %TEMP% va cache Gradle cu', '-size: chi bao dung luong, khong xoa')
         )
         'Claude' = @(
-            @('Foxclaude', 'fcc', 'Mo Claude Code tai goc repo', '-c: tiep tuc phien gan nhat'),
+            @('Foxclaude', 'fcc', 'Mo Claude Code tai goc repo', '-name <ten>: dat ten, hien trong Foxstat | -c: tiep tuc phien gan nhat'),
+            @('Foxses', 'fse', 'Lich su phien Claude Code cua du an', '<so>: mo lai phien do | -all: hien tat ca'),
             @('Foxctx', '', 'In boi canh du an de dan vao agent', 'Foxctx | clip: chep thang vao clipboard'),
             @('Foxmd', '', 'Mo CLAUDE.md (tao neu chua co)', ''),
             @('Foxdoctor', '', 'Chay claude doctor', '')
@@ -1205,7 +1426,7 @@ $foxAliases = @{
     fa = 'Foxadmin'; fk = 'Foxkill';  fe = 'Foxexp';  fcc = 'Foxclaude'
     fv = 'Foxver';   fb = 'Foxbuild'; fr = 'Foxrun';  fs = 'Foxsrc'
     ff = 'Foxfind';  flg = 'Foxlog';  fg = 'Foxgit';  fcd = 'Foxcd'
-    fw = 'Foxwiki'
+    fw = 'Foxwiki';  fse = 'Foxses'
 }
 foreach ($name in $foxAliases.Keys) {
     Set-Alias -Name $name -Value $foxAliases[$name] -Scope Global -Option AllScope -Force
