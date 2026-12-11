@@ -48,6 +48,58 @@ pre code{background:none;padding:0;color:var(--fg)}
 footer{color:var(--dim);font-size:11.5px;border-top:1px solid var(--line);padding-top:14px;margin-top:40px}
 mark{background:var(--accent);color:#111;border-radius:2px}
 @media(max-width:860px){nav{display:none}main{padding:18px}}
+.diagram{margin:12px 0 18px}
+.diagram svg{display:block;width:100%;height:auto;font-family:inherit}
+.diagram figcaption{color:var(--dim);font-size:11.5px;margin-top:7px}
+.d-box{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+.d-blue{stroke:var(--accent2)}
+.d-orange{stroke:var(--accent)}
+.d-green{stroke:var(--ok)}
+.d-alert{fill:var(--code);stroke:var(--warn);stroke-width:1.5}
+.d-unused{fill:var(--dim);stroke:var(--dim);stroke-width:1.5}
+.d-t{fill:var(--fg);font-size:12px}
+.d-s{fill:var(--dim);font-size:11px}
+.d-h{fill:var(--accent);font-size:13px}
+.d-w{fill:var(--warn);font-size:11.5px}
+.d-inv{fill:var(--bg);font-size:11px}
+.d-line{stroke:var(--dim);stroke-width:1.5;fill:none}
+.d-wline{stroke:var(--warn);stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+.d-head{fill:var(--dim)}
+.d-whead{fill:var(--warn)}
+
+.tm-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.tm-bar button{background:var(--code);color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:5px 10px;font:inherit;font-size:12px;cursor:pointer}
+.tm-bar button:hover{border-color:var(--accent);color:var(--accent)}
+#tm-count{color:var(--accent);font-size:12.5px;margin-right:6px}
+#tm-msg{color:var(--ok);font-size:12px}
+.tm-table td{vertical-align:middle}
+.tm-c{text-align:center;width:1%;white-space:nowrap}
+.tm-emo{font-size:20px;text-align:center;width:1%}
+.tm-group td{background:#1b1f2a!important;color:var(--accent2);font-weight:bold}
+.tm-note{width:100%;min-width:140px;background:var(--code);border:1px solid var(--line);border-radius:3px;color:var(--fg);font:inherit;font-size:12px;padding:4px 6px}
+.tm-note:focus{outline:none;border-color:var(--accent)}
+tr.tm-on td{background:#22281d!important}
+.tm-pick{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+.tm-badge{display:inline-block;font-size:10.5px;border-radius:3px;padding:0 6px;margin:2px 3px 0 0;border:1px solid}
+.b-prey{color:var(--accent2);border-color:var(--accent2)}
+.b-breed{color:var(--warn);border-color:var(--warn)}
+.b-poison{color:#e06c6c;border-color:#e06c6c}
+.b-rare{color:#c38bf0;border-color:#c38bf0}
+.b-held{color:var(--ok);border-color:var(--ok)}
+.tm-foot{font-size:11.5px;color:var(--dim)}
+
+.sk-name{font-weight:bold}
+.sk-in,.sk-sel{background:var(--code);border:1px solid var(--line);border-radius:3px;color:var(--fg);font:inherit;font-size:12px;padding:4px 6px}
+.sk-in{width:100%;min-width:150px}
+.sk-in:focus,.sk-sel:focus{outline:none;border-color:var(--accent)}
+textarea.sk-in{resize:vertical;min-height:70px;min-width:240px}
+.sk-tier{display:inline-block;font-size:11px;border-radius:3px;padding:1px 7px;border:1px solid;white-space:nowrap}
+.t-foxy{color:var(--accent);border-color:var(--accent)}
+.t-kitsu{color:var(--accent2);border-color:var(--accent2)}
+.t-godly{color:#c38bf0;border-color:#c38bf0}
+#sk-sum{font-size:12.5px;color:var(--dim)}
+#sk-sum b{color:var(--fg)}
+.sk-n{color:var(--dim);text-align:center;width:1%}
 </style>
 </head>
 <body>
@@ -71,6 +123,8 @@ mark{background:var(--accent);color:#111;border-radius:2px}
   <a href="#s14">14. Chuỗi vồ mồi</a>
   <a href="#s15">15. Điểm can thiệp</a>
   <a href="#s16">16. Tra cứu nhanh</a>
+  <a href="#s17">17. Chọn vật phẩm thuần hoá</a>
+  <a href="#s18">18. Skill đặc biệt</a>
 </nav>
 <main>
 <input id="search" type="search" placeholder="Tìm nhanh… (vd: TemptGoal, ngủ, trust, tag)" autocomplete="off">
@@ -91,6 +145,29 @@ mark{background:var(--accent);color:#111;border-radius:2px}
 
 <section id="s2"><h2>2. Cờ trạng thái — 7 bit trong 1 byte</h2>
 <p>Tất cả nằm trong <code>DATA_FLAGS_ID</code>.</p>
+<figure class="diagram">
+<svg viewBox="0 0 648 100" style="max-width:648px" role="img" aria-label="Sơ đồ 8 bit của byte cờ trạng thái">
+  <g text-anchor="middle">
+    <rect class="d-box d-blue" x="4" y="22" width="76" height="68" rx="4"/>
+    <text class="d-s" x="42" y="14">bit 0</text><text class="d-h" x="42" y="48">1</text><text class="d-t" x="42" y="74" style="font-size:10.5px">SITTING</text>
+    <rect class="d-unused" x="84" y="22" width="76" height="68" rx="4"/>
+    <text class="d-s" x="122" y="14">bit 1</text><text class="d-inv" x="122" y="48" style="font-size:13px">2</text><text class="d-inv" x="122" y="74" style="font-size:10.5px">không dùng</text>
+    <rect class="d-box d-blue" x="164" y="22" width="76" height="68" rx="4"/>
+    <text class="d-s" x="202" y="14">bit 2</text><text class="d-h" x="202" y="48">4</text><text class="d-t" x="202" y="74" style="font-size:10.5px">CROUCHING</text>
+    <rect class="d-box d-blue" x="244" y="22" width="76" height="68" rx="4"/>
+    <text class="d-s" x="282" y="14">bit 3</text><text class="d-h" x="282" y="48">8</text><text class="d-t" x="282" y="74" style="font-size:10.5px">INTERESTED</text>
+    <rect class="d-box d-blue" x="324" y="22" width="76" height="68" rx="4"/>
+    <text class="d-s" x="362" y="14">bit 4</text><text class="d-h" x="362" y="48">16</text><text class="d-t" x="362" y="74" style="font-size:10.5px">POUNCING</text>
+    <rect class="d-box d-blue" x="404" y="22" width="76" height="68" rx="4"/>
+    <text class="d-s" x="442" y="14">bit 5</text><text class="d-h" x="442" y="48">32</text><text class="d-t" x="442" y="74" style="font-size:10.5px">SLEEPING</text>
+    <rect class="d-box d-blue" x="484" y="22" width="76" height="68" rx="4"/>
+    <text class="d-s" x="522" y="14">bit 6</text><text class="d-h" x="522" y="48">64</text><text class="d-t" x="522" y="74" style="font-size:10.5px">FACEPLANTED</text>
+    <rect class="d-box d-blue" x="564" y="22" width="76" height="68" rx="4"/>
+    <text class="d-s" x="602" y="14">bit 7</text><text class="d-h" x="602" y="48">128</text><text class="d-t" x="602" y="74" style="font-size:10.5px">DEFENDING</text>
+  </g>
+</svg>
+<figcaption>Mỗi ô là một bit trong byte <code>DATA_FLAGS_ID</code>; số là giá trị của bit đó.</figcaption>
+</figure>
 <table><tr><th>Cờ</th><th>Giá trị</th><th>Ý nghĩa</th></tr>
 <tr><td><code>FLAG_SITTING</code></td><td>1</td><td>đang ngồi</td></tr>
 <tr><td><code>FLAG_CROUCHING</code></td><td>4</td><td>rạp người (rình)</td></tr>
@@ -135,6 +212,34 @@ Khi phối giống, con lấy biến thể của <strong>một trong hai bố m�
 
 <section id="s6"><h2>6. Danh sách Goal đầy đủ</h2>
 <p>Số nhỏ = ưu tiên cao. Goal ưu tiên cao đang chạy sẽ chặn goal thấp hơn nếu trùng cờ MOVE/LOOK/JUMP.</p>
+<figure class="diagram">
+<svg viewBox="0 0 560 492" style="max-width:560px" role="img" aria-label="Thang ưu tiên Goal từ 0 đến 13">
+  <defs><marker id="m1-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="d-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <text class="d-s" x="4" y="14">ưu tiên cao</text>
+  <line class="d-line" x1="14" y1="24" x2="14" y2="484" marker-end="url(#m1-arrow)"/>
+  <g>
+    <rect class="d-box d-blue" x="62" y="22" width="492" height="26" rx="4"/><text class="d-h" x="44" y="40" text-anchor="end">0</text><text class="d-t" x="74" y="39">FoxFloatGoal · ClimbOnTopOfPowderSnowGoal</text>
+    <rect class="d-box d-blue" x="62" y="52" width="492" height="26" rx="4"/><text class="d-h" x="44" y="70" text-anchor="end">1</text><text class="d-t" x="74" y="69">FaceplantGoal</text>
+    <rect class="d-box d-blue" x="62" y="82" width="492" height="26" rx="4"/><text class="d-h" x="44" y="100" text-anchor="end">2</text><text class="d-t" x="74" y="99">FoxPanicGoal</text>
+    <rect class="d-box d-blue" x="62" y="112" width="492" height="26" rx="4"/><text class="d-h" x="44" y="130" text-anchor="end">3</text><text class="d-t" x="74" y="129">FoxBreedGoal</text>
+  </g>
+  <line class="d-wline" x1="26" y1="148" x2="554" y2="148"/>
+  <text class="d-w" x="62" y="170">Goal muốn cáo lại gần người chơi phải đặt ưu tiên 0–3</text>
+  <g>
+    <rect class="d-box d-orange" x="62" y="182" width="492" height="26" rx="4"/><text class="d-h" x="44" y="200" text-anchor="end">4</text><text class="d-t" x="74" y="199">AvoidEntityGoal: Player · Wolf · PolarBear</text>
+    <rect class="d-box" x="62" y="212" width="492" height="26" rx="4"/><text class="d-h" x="44" y="230" text-anchor="end">5</text><text class="d-t" x="74" y="229">StalkPreyGoal</text>
+    <rect class="d-box" x="62" y="242" width="492" height="26" rx="4"/><text class="d-h" x="44" y="260" text-anchor="end">6</text><text class="d-t" x="74" y="259">FoxPounceGoal · SeekShelterGoal</text>
+    <rect class="d-box" x="62" y="272" width="492" height="26" rx="4"/><text class="d-h" x="44" y="290" text-anchor="end">7</text><text class="d-t" x="74" y="289">FoxMeleeAttackGoal · SleepGoal</text>
+    <rect class="d-box" x="62" y="302" width="492" height="26" rx="4"/><text class="d-h" x="44" y="320" text-anchor="end">8</text><text class="d-t" x="74" y="319">FoxFollowParentGoal</text>
+    <rect class="d-box" x="62" y="332" width="492" height="26" rx="4"/><text class="d-h" x="44" y="350" text-anchor="end">9</text><text class="d-t" x="74" y="349">FoxStrollThroughVillageGoal</text>
+    <rect class="d-box" x="62" y="362" width="492" height="26" rx="4"/><text class="d-h" x="44" y="380" text-anchor="end">10</text><text class="d-t" x="74" y="379">FoxEatBerriesGoal · LeapAtTargetGoal</text>
+    <rect class="d-box" x="62" y="392" width="492" height="26" rx="4"/><text class="d-h" x="44" y="410" text-anchor="end">11</text><text class="d-t" x="74" y="409">WaterAvoidingRandomStrollGoal · FoxSearchForItemsGoal</text>
+    <rect class="d-box" x="62" y="422" width="492" height="26" rx="4"/><text class="d-h" x="44" y="440" text-anchor="end">12</text><text class="d-t" x="74" y="439">FoxLookAtPlayerGoal</text>
+    <rect class="d-box" x="62" y="452" width="492" height="26" rx="4"/><text class="d-h" x="44" y="470" text-anchor="end">13</text><text class="d-t" x="74" y="469">PerchAndSearchGoal</text>
+  </g>
+</svg>
+<figcaption>Thang ưu tiên: càng ở trên càng được ưu tiên. Vạch vàng nằm ngay trên mức né người chơi.</figcaption>
+</figure>
 <table><tr><th>Ưu tiên</th><th>Goal</th><th>Điều kiện kích hoạt</th></tr>
 <tr><td>0</td><td><code>FoxFloatGoal</code></td><td>ở trong nước</td></tr>
 <tr><td>0</td><td><code>ClimbOnTopOfPowderSnowGoal</code></td><td>đứng trong tuyết bột</td></tr>
@@ -157,6 +262,41 @@ Khi phối giống, con lấy biến thể của <strong>một trong hai bố m�
 <tr><td>11</td><td><code>FoxSearchForItemsGoal</code></td><td><strong>miệng trống</strong>, không mục tiêu, không bị đánh, <code>canMove()</code>, xác suất 1/10 mỗi lần kiểm tra, có item trong <strong>8 block</strong></td></tr>
 <tr><td>12</td><td><code>FoxLookAtPlayerGoal</code> 24 block</td><td>nhìn theo người chơi</td></tr>
 <tr><td>13</td><td><code>PerchAndSearchGoal</code></td><td>không bị đánh, <strong>2% mỗi tick</strong>, không ngủ, không mục tiêu, đã đi xong đường, không có gì đáng báo động, không vồ, không rạp. Ngồi 2–4 lượt × 80–100 tick</td></tr></table>
+<figure class="diagram">
+<svg viewBox="0 0 600 318" style="max-width:600px" role="img" aria-label="Hành vi của cáo theo thời tiết và ánh sáng">
+  <defs><marker id="m4-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="d-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <rect class="d-box d-blue" x="4" y="4" width="340" height="54" rx="4"/>
+  <text class="d-t" x="16" y="27">Trời sáng + có mái che +</text><text class="d-t" x="16" y="45">không có gì đáng báo động trong 12 block</text>
+  <line class="d-line" x1="346" y1="31" x2="382" y2="31" marker-end="url(#m4-arrow)"/>
+  <rect class="d-box d-orange" x="386" y="4" width="210" height="54" rx="4"/>
+  <text class="d-h" x="398" y="27">SleepGoal</text><text class="d-s" x="398" y="45">(ngủ)</text>
+
+  <rect class="d-box d-blue" x="4" y="68" width="340" height="54" rx="4"/>
+  <text class="d-t" x="16" y="91">Trời sáng + thấy trời + không ở trong làng</text><text class="d-s" x="16" y="109">(kiểm tra mỗi 100 tick)</text>
+  <line class="d-line" x1="346" y1="95" x2="382" y2="95" marker-end="url(#m4-arrow)"/>
+  <rect class="d-box d-orange" x="386" y="68" width="210" height="54" rx="4"/>
+  <text class="d-h" x="398" y="91">SeekShelterGoal</text><text class="d-s" x="398" y="109">(tìm chỗ râm)</text>
+
+  <rect class="d-box d-blue" x="4" y="132" width="340" height="54" rx="4"/>
+  <text class="d-t" x="16" y="164">Có giông + thấy trời</text>
+  <line class="d-line" x1="346" y1="159" x2="382" y2="159" marker-end="url(#m4-arrow)"/>
+  <rect class="d-box d-orange" x="386" y="132" width="210" height="54" rx="4"/>
+  <text class="d-h" x="398" y="155">SeekShelterGoal</text><text class="d-s" x="398" y="173">ngay lập tức</text>
+
+  <rect class="d-box d-blue" x="4" y="196" width="340" height="54" rx="4"/>
+  <text class="d-t" x="16" y="219">Trời tối +</text><text class="d-t" x="16" y="237">không có người chơi trong 16 block</text>
+  <line class="d-line" x1="346" y1="223" x2="382" y2="223" marker-end="url(#m4-arrow)"/>
+  <rect class="d-box d-orange" x="386" y="196" width="210" height="54" rx="4"/>
+  <text class="d-h" x="398" y="228">10% kêu FOX_SCREECH</text>
+
+  <rect class="d-box d-green" x="4" y="260" width="340" height="54" rx="4"/>
+  <text class="d-t" x="16" y="283">Đang thức</text><text class="d-s" x="16" y="301">(không phụ thuộc giờ)</text>
+  <line class="d-line" x1="346" y1="287" x2="382" y2="287" marker-end="url(#m4-arrow)"/>
+  <rect class="d-box d-green" x="386" y="260" width="210" height="54" rx="4"/>
+  <text class="d-t" x="398" y="283">có thể rình mồi, ăn quả,</text><text class="d-t" x="398" y="301">nhặt đồ, đi lang thang</text>
+</svg>
+<figcaption>Điều kiện (trái) dẫn tới hành vi (phải). Đây không phải lịch "ngày ngủ, đêm săn": code không giới hạn săn mồi theo giờ.</figcaption>
+</figure>
 <div class="note warn"><strong>Luật vàng về ưu tiên:</strong> <code>AvoidEntityGoal&lt;Player&gt;</code> ở <strong>mức 4</strong>. Mọi goal muốn khiến cáo <strong>đi tới</strong> người chơi phải đặt ưu tiên <strong>0–3</strong>. Đặt 5 trở lên là vô nghĩa — cáo vẫn bỏ chạy.</div>
 </section>
 
@@ -178,6 +318,36 @@ Khi phối giống, con lấy biến thể của <strong>một trong hai bố m�
 <tr><td>Cách thêm</td><td><code>addTrustedEntity()</code> — điền ô 0 trước, đầy thì ghi đè ô 1</td></tr>
 <tr><td>Cấp khi nào</td><td>① Phối giống: con nhận người cho ăn của <strong>cả hai</strong> bố mẹ (nếu khác nhau). ② Trứng sinh sản: <code>onOffspringSpawnedFromEgg</code> cấp cho người dùng trứng</td></tr>
 <tr><td>Hệ quả</td><td>Không bị <code>AvoidEntityGoal&lt;Player&gt;</code>; được <code>DefendTrustedTargetGoal</code> bảo vệ</td></tr></table>
+<figure class="diagram">
+<svg viewBox="0 0 660 244" style="max-width:660px" role="img" aria-label="Luồng cấp lòng tin cho cáo">
+  <defs><marker id="m3-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="d-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <g text-anchor="middle">
+    <rect class="d-box d-blue" x="4" y="8" width="184" height="76" rx="4"/>
+    <text class="d-h" x="96" y="33">Phối giống</text><text class="d-s" x="96" y="53">(người cho ăn của</text><text class="d-s" x="96" y="69">cả hai bố mẹ)</text>
+    <rect class="d-box d-blue" x="4" y="100" width="184" height="76" rx="4"/>
+    <text class="d-h" x="96" y="132">Trứng sinh sản</text><text class="d-s" x="96" y="156" style="font-size:10.5px">(onOffspringSpawnedFromEgg)</text>
+
+    <rect class="d-box d-orange" x="238" y="28" width="184" height="128" rx="4"/>
+    <text class="d-h" x="330" y="54">addTrustedEntity()</text>
+    <text class="d-t" x="330" y="82">ô 0 trống?</text>
+    <text class="d-t" x="330" y="102">có → ghi ô 0</text>
+    <text class="d-t" x="330" y="120">không → ghi đè ô 1</text>
+    <text class="d-s" x="330" y="144">(tối đa 2 thực thể)</text>
+
+    <rect class="d-box d-green" x="472" y="8" width="184" height="76" rx="4"/>
+    <text class="d-t" x="564" y="40">Miễn</text><text class="d-t" x="564" y="60" style="font-size:11px">AvoidEntityGoal&lt;Player&gt;</text>
+    <rect class="d-box d-green" x="472" y="100" width="184" height="76" rx="4"/>
+    <text class="d-t" x="564" y="120">Được bảo vệ bởi</text><text class="d-t" x="564" y="140" style="font-size:11px">DefendTrustedTargetGoal</text><text class="d-s" x="564" y="162" style="font-size:10.5px">(targetSelector ưu tiên 3)</text>
+  </g>
+  <path class="d-line" d="M190,46 L234,76" marker-end="url(#m3-arrow)"/>
+  <path class="d-line" d="M190,138 L234,108" marker-end="url(#m3-arrow)"/>
+  <path class="d-line" d="M424,76 L468,46" marker-end="url(#m3-arrow)"/>
+  <path class="d-line" d="M424,108 L468,138" marker-end="url(#m3-arrow)"/>
+  <rect class="d-alert" x="80" y="198" width="500" height="40" rx="4"/>
+  <text class="d-w" x="330" y="223" text-anchor="middle">Không có đường nào cấp lòng tin cho cáo hoang dã trưởng thành</text>
+</svg>
+<figcaption>Nguồn cấp (trái) → ghi vào một trong hai ô (giữa) → quyền lợi của người được tin (phải).</figcaption>
+</figure>
 <div class="note warn"><strong>Không có cách nào cấp lòng tin cho cáo hoang dã trưởng thành.</strong> Giới hạn này nằm trong code, không phải dữ liệu.</div>
 <p><code>DefendTrustedTargetGoal.canUse()</code>: duyệt danh sách tin tưởng, lấy kẻ vừa đánh họ, so <code>lastHurtByMobTimestamp</code> để không kích hoạt lặp. Khi <code>start()</code>: phát <code>FOX_AGGRO</code>, bật cờ DEFENDING, <strong>đánh thức cáo</strong>.</p>
 <p><code>TRUSTED_TARGET_SELECTOR</code>: thực thể phải vừa đánh ai đó trong <strong>600 tick</strong> (30 giây).</p>
@@ -239,6 +409,58 @@ Khi phối giống, con lấy biến thể của <strong>một trong hai bố m�
 
 <section id="s14"><h2>14. Chuỗi vồ mồi — máy trạng thái 4 bước</h2>
 <p>Hành vi phức tạp nhất của cáo. Đây đã là một máy trạng thái sẵn có trong vanilla — mẫu tốt để học trước khi tự thiết kế hành vi mới.</p>
+<figure class="diagram">
+<svg viewBox="0 0 560 498" style="max-width:560px" role="img" aria-label="Máy trạng thái vồ mồi: rình, rạp, vồ, hạ cánh">
+  <defs>
+    <marker id="m2-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="d-head" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="m2-back" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="d-whead" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <rect class="d-box d-blue" x="4" y="6" width="396" height="78" rx="4"/>
+  <text class="d-h" x="18" y="30">RÌNH — StalkPreyGoal (ưu tiên 5)</text>
+  <text class="d-t" x="18" y="52">mục tiêu là gà hoặc thỏ, cách &gt; 6 block</text>
+  <text class="d-t" x="18" y="70">→ tiến tới tốc độ 1.5</text>
+
+  <line class="d-line" x1="34" y1="86" x2="34" y2="132" marker-end="url(#m2-arrow)"/>
+  <text class="d-s" x="50" y="105">khi còn ≤ 6 block:</text>
+  <text class="d-s" x="50" y="121">bật INTERESTED + CROUCHING, dừng lại</text>
+
+  <rect class="d-box d-blue" x="4" y="136" width="396" height="52" rx="4"/>
+  <text class="d-h" x="18" y="158">RẠP</text>
+  <text class="d-t" x="18" y="177">crouchAmount tăng 0 → 5</text>
+
+  <line class="d-line" x1="34" y1="190" x2="34" y2="236" marker-end="url(#m2-arrow)"/>
+  <text class="d-s" x="50" y="209">chỉ khi crouchAmount = 5, mục tiêu đang đi</text>
+  <text class="d-s" x="50" y="225">đúng hướng nó nhìn, và isPathClear() đúng</text>
+
+  <rect class="d-box d-orange" x="4" y="240" width="396" height="56" rx="4"/>
+  <text class="d-h" x="18" y="263">VỒ — FoxPounceGoal (ưu tiên 6)</text>
+  <text class="d-t" x="18" y="283">cộng vận tốc (hướng × 0.8, 0.9, hướng × 0.8)</text>
+
+  <path class="d-wline" d="M402,268 H428 V45 H404" marker-end="url(#m2-back)"/>
+  <text class="d-w" x="438" y="138">isPathClear() sai</text>
+  <text class="d-w" x="438" y="156">(bỏ rạp,</text>
+  <text class="d-w" x="438" y="174">tìm đường lại)</text>
+
+  <line class="d-line" x1="202" y1="298" x2="202" y2="322" marker-end="url(#m2-arrow)"/>
+  <rect class="d-box" x="132" y="326" width="140" height="32" rx="4"/>
+  <text class="d-h" x="202" y="347" text-anchor="middle">HẠ CÁNH</text>
+
+  <path class="d-line" d="M132,342 H98 V386" marker-end="url(#m2-arrow)"/>
+  <path class="d-line" d="M272,342 H382 V386" marker-end="url(#m2-arrow)"/>
+
+  <rect class="d-box d-green" x="4" y="390" width="190" height="102" rx="4"/>
+  <text class="d-t" x="18" y="416">cách mục tiêu</text>
+  <text class="d-t" x="18" y="434">≤ 2 block:</text>
+  <text class="d-h" x="18" y="464">gây sát thương</text>
+
+  <rect class="d-alert" x="208" y="390" width="348" height="102" rx="4"/>
+  <text class="d-t" x="222" y="416">tiếp đất trên block tuyết khi đang chúi:</text>
+  <text class="d-h" x="222" y="444">CẮM ĐẦU</text>
+  <text class="d-s" x="222" y="464">FACEPLANTED</text>
+  <text class="d-s" x="222" y="480">FaceplantGoal ưu tiên 1 · 40 tick</text>
+</svg>
+<figcaption>Đọc từ trên xuống. Đường đứt nét màu vàng là nhánh quay lại rình khi đường vồ bị chắn.</figcaption>
+</figure>
 <table><tr><th>Bước</th><th>Goal</th><th>Diễn biến</th></tr>
 <tr><td>1</td><td><code>StalkPreyGoal</code></td><td>Mục tiêu gà/thỏ cách &gt;6 block → tiến tới tốc độ 1.5. Vào trong 6 block: bật INTERESTED + CROUCHING, dừng di chuyển</td></tr>
 <tr><td>2</td><td>—</td><td><code>crouchAmount</code> tăng dần tới 5</td></tr>
@@ -280,6 +502,49 @@ Khi phối giống, con lấy biến thể của <strong>một trong hai bố m�
 <tr><td><code>flg -e</code></td><td>xem lỗi trong log</td></tr></table>
 </section>
 
+
+<section id="s17"><h2>17. Chọn vật phẩm thuần hoá <span class="tag">đang bàn</span></h2>
+<p>Tick vật phẩm bạn muốn dùng để thuần hoá cáo và ghi chú lý do. Lựa chọn <strong>tự lưu</strong> trong trình duyệt đang mở.</p>
+<div class="note warn"><strong>Lưu ý thiết kế:</strong> sói tách riêng <em>vật phẩm thuần hoá</em> (xương) và <em>thức ăn phối giống</em> (thịt). Nếu chọn món có nhãn <span class="tm-badge b-breed">đang dùng phối giống</span>, một cú chuột phải sẽ không rõ là đang thuần hoá hay đang cho phối giống.</div>
+<div class="tm-bar">
+  <span id="tm-count">0 vật phẩm được chọn</span>
+  <button type="button" id="tm-copy">Sao chép kết quả</button>
+  <button type="button" id="tm-only">Chỉ hiện mục đã chọn</button>
+  <button type="button" id="tm-clear">Xoá lựa chọn</button>
+  <span id="tm-msg"></span>
+</div>
+<table class="tm-table">
+<tr><th class="tm-c">✓</th><th></th><th>Vật phẩm</th><th class="tm-c">Dinh dưỡng</th><th>Ghi chú gợi ý</th><th>Ghi chú của bạn</th></tr>
+<tr class="tm-group"><td colspan="6">A. Thịt sống — con mồi tự nhiên của cáo</td></tr><tr data-id="chicken"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Thịt gà sống"></td><td class="tm-emo">🍗</td><td><strong>Thịt gà sống</strong><br><code>minecraft:chicken</code></td><td class="tm-c">2</td><td>Gà là mồi chính cáo đỏ săn <span class="tm-badge b-prey">mồi</span></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="rabbit"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Thịt thỏ sống"></td><td class="tm-emo">🐇</td><td><strong>Thịt thỏ sống</strong><br><code>minecraft:rabbit</code></td><td class="tm-c">3</td><td>Thỏ là mồi chính cáo đỏ săn <span class="tm-badge b-prey">mồi</span></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="mutton"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Thịt cừu sống"></td><td class="tm-emo">🐑</td><td><strong>Thịt cừu sống</strong><br><code>minecraft:mutton</code></td><td class="tm-c">2</td><td></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="beef"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Thịt bò sống"></td><td class="tm-emo">🥩</td><td><strong>Thịt bò sống</strong><br><code>minecraft:beef</code></td><td class="tm-c">3</td><td></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="porkchop"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Thịt lợn sống"></td><td class="tm-emo">🥓</td><td><strong>Thịt lợn sống</strong><br><code>minecraft:porkchop</code></td><td class="tm-c">3</td><td></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="cod"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Cá tuyết sống"></td><td class="tm-emo">🐟</td><td><strong>Cá tuyết sống</strong><br><code>minecraft:cod</code></td><td class="tm-c">2</td><td>Mod đã thêm vào fox_food (phối giống) <span class="tm-badge b-breed">đang dùng phối giống</span><span class="tm-badge b-prey">mồi</span></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="salmon"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Cá hồi sống"></td><td class="tm-emo">🐟</td><td><strong>Cá hồi sống</strong><br><code>minecraft:salmon</code></td><td class="tm-c">2</td><td>Mod đã thêm vào fox_food (phối giống) <span class="tm-badge b-breed">đang dùng phối giống</span><span class="tm-badge b-prey">mồi</span></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="tropical_fish"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Cá nhiệt đới"></td><td class="tm-emo">🐠</td><td><strong>Cá nhiệt đới</strong><br><code>minecraft:tropical_fish</code></td><td class="tm-c">1</td><td>Cá đàn — cáo tuyết ưu tiên săn <span class="tm-badge b-prey">mồi</span></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="pufferfish"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Cá nóc"></td><td class="tm-emo">🐡</td><td><strong>Cá nóc</strong><br><code>minecraft:pufferfish</code></td><td class="tm-c">1</td><td>Gây độc khi ăn <span class="tm-badge b-poison">có hại</span></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr class="tm-group"><td colspan="6">B. Thịt chín</td></tr><tr data-id="cooked_chicken"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Gà nướng"></td><td class="tm-emo">🍗</td><td><strong>Gà nướng</strong><br><code>minecraft:cooked_chicken</code></td><td class="tm-c">6</td><td></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="cooked_rabbit"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Thỏ nướng"></td><td class="tm-emo">🐇</td><td><strong>Thỏ nướng</strong><br><code>minecraft:cooked_rabbit</code></td><td class="tm-c">5</td><td></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="cooked_mutton"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Cừu nướng"></td><td class="tm-emo">🐑</td><td><strong>Cừu nướng</strong><br><code>minecraft:cooked_mutton</code></td><td class="tm-c">6</td><td></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="cooked_beef"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Bít tết"></td><td class="tm-emo">🥩</td><td><strong>Bít tết</strong><br><code>minecraft:cooked_beef</code></td><td class="tm-c">8</td><td></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="cooked_porkchop"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Lợn nướng"></td><td class="tm-emo">🥓</td><td><strong>Lợn nướng</strong><br><code>minecraft:cooked_porkchop</code></td><td class="tm-c">8</td><td></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="cooked_cod"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Cá tuyết nướng"></td><td class="tm-emo">🐟</td><td><strong>Cá tuyết nướng</strong><br><code>minecraft:cooked_cod</code></td><td class="tm-c">5</td><td></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="cooked_salmon"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Cá hồi nướng"></td><td class="tm-emo">🐟</td><td><strong>Cá hồi nướng</strong><br><code>minecraft:cooked_salmon</code></td><td class="tm-c">6</td><td></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr class="tm-group"><td colspan="6">C. Quả và rau</td></tr><tr data-id="sweet_berries"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Quả mọng ngọt"></td><td class="tm-emo">🍒</td><td><strong>Quả mọng ngọt</strong><br><code>minecraft:sweet_berries</code></td><td class="tm-c">2</td><td>Vanilla: thức ăn phối giống của cáo <span class="tm-badge b-breed">đang dùng phối giống</span></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="glow_berries"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Quả mọng phát sáng"></td><td class="tm-emo">✨</td><td><strong>Quả mọng phát sáng</strong><br><code>minecraft:glow_berries</code></td><td class="tm-c">2</td><td>Vanilla: thức ăn phối giống của cáo <span class="tm-badge b-breed">đang dùng phối giống</span></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="apple"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Táo"></td><td class="tm-emo">🍎</td><td><strong>Táo</strong><br><code>minecraft:apple</code></td><td class="tm-c">4</td><td></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="carrot"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Cà rốt"></td><td class="tm-emo">🥕</td><td><strong>Cà rốt</strong><br><code>minecraft:carrot</code></td><td class="tm-c">3</td><td></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="melon_slice"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Lát dưa hấu"></td><td class="tm-emo">🍉</td><td><strong>Lát dưa hấu</strong><br><code>minecraft:melon_slice</code></td><td class="tm-c">2</td><td></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="beetroot"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Củ dền"></td><td class="tm-emo">🟣</td><td><strong>Củ dền</strong><br><code>minecraft:beetroot</code></td><td class="tm-c">1</td><td></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="potato"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Khoai tây"></td><td class="tm-emo">🥔</td><td><strong>Khoai tây</strong><br><code>minecraft:potato</code></td><td class="tm-c">1</td><td></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="baked_potato"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Khoai tây nướng"></td><td class="tm-emo">🥔</td><td><strong>Khoai tây nướng</strong><br><code>minecraft:baked_potato</code></td><td class="tm-c">5</td><td></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="golden_carrot"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Cà rốt vàng"></td><td class="tm-emo">🥕</td><td><strong>Cà rốt vàng</strong><br><code>minecraft:golden_carrot</code></td><td class="tm-c">6</td><td>Hiếm, đắt <span class="tm-badge b-rare">hiếm</span></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="golden_apple"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Táo vàng"></td><td class="tm-emo">🍏</td><td><strong>Táo vàng</strong><br><code>minecraft:golden_apple</code></td><td class="tm-c">4</td><td>Hiếm, đắt; luôn ăn được <span class="tm-badge b-rare">hiếm</span></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="enchanted_golden_apple"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Táo vàng phù phép"></td><td class="tm-emo">🍏</td><td><strong>Táo vàng phù phép</strong><br><code>minecraft:enchanted_golden_apple</code></td><td class="tm-c">4</td><td>Cực hiếm; luôn ăn được <span class="tm-badge b-rare">hiếm</span></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="chorus_fruit"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Quả chorus"></td><td class="tm-emo">🍇</td><td><strong>Quả chorus</strong><br><code>minecraft:chorus_fruit</code></td><td class="tm-c">4</td><td>Dịch chuyển ngẫu nhiên khi ăn </td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr class="tm-group"><td colspan="6">D. Món chế biến và khác</td></tr><tr data-id="bread"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Bánh mì"></td><td class="tm-emo">🍞</td><td><strong>Bánh mì</strong><br><code>minecraft:bread</code></td><td class="tm-c">5</td><td></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="cookie"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Bánh quy"></td><td class="tm-emo">🍪</td><td><strong>Bánh quy</strong><br><code>minecraft:cookie</code></td><td class="tm-c">2</td><td></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="pumpkin_pie"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Bánh bí ngô"></td><td class="tm-emo">🥧</td><td><strong>Bánh bí ngô</strong><br><code>minecraft:pumpkin_pie</code></td><td class="tm-c">8</td><td></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="honey_bottle"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Chai mật ong"></td><td class="tm-emo">🍯</td><td><strong>Chai mật ong</strong><br><code>minecraft:honey_bottle</code></td><td class="tm-c">6</td><td>Luôn ăn được </td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="dried_kelp"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Tảo bẹ khô"></td><td class="tm-emo">🌿</td><td><strong>Tảo bẹ khô</strong><br><code>minecraft:dried_kelp</code></td><td class="tm-c">1</td><td></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="rabbit_stew"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Súp thỏ"></td><td class="tm-emo">🍲</td><td><strong>Súp thỏ</strong><br><code>minecraft:rabbit_stew</code></td><td class="tm-c">súp</td><td></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="mushroom_stew"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Súp nấm"></td><td class="tm-emo">🍲</td><td><strong>Súp nấm</strong><br><code>minecraft:mushroom_stew</code></td><td class="tm-c">súp</td><td></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="beetroot_soup"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Súp củ dền"></td><td class="tm-emo">🍲</td><td><strong>Súp củ dền</strong><br><code>minecraft:beetroot_soup</code></td><td class="tm-c">súp</td><td></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="suspicious_stew"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Súp bí ẩn"></td><td class="tm-emo">🍲</td><td><strong>Súp bí ẩn</strong><br><code>minecraft:suspicious_stew</code></td><td class="tm-c">súp</td><td>Hiệu ứng ngẫu nhiên </td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="rotten_flesh"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Thịt thối"></td><td class="tm-emo">🧟</td><td><strong>Thịt thối</strong><br><code>minecraft:rotten_flesh</code></td><td class="tm-c">4</td><td>Gây đói <span class="tm-badge b-poison">có hại</span></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="spider_eye"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Mắt nhện"></td><td class="tm-emo">👁</td><td><strong>Mắt nhện</strong><br><code>minecraft:spider_eye</code></td><td class="tm-c">2</td><td>Gây độc <span class="tm-badge b-poison">có hại</span></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="poisonous_potato"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Khoai tây độc"></td><td class="tm-emo">🥔</td><td><strong>Khoai tây độc</strong><br><code>minecraft:poisonous_potato</code></td><td class="tm-c">2</td><td>Có thể gây độc <span class="tm-badge b-poison">có hại</span></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr class="tm-group"><td colspan="6">E. Không phải thức ăn — kiểu xương của sói</td></tr><tr data-id="bone"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Xương"></td><td class="tm-emo">🦴</td><td><strong>Xương</strong><br><code>minecraft:bone</code></td><td class="tm-c">—</td><td>Vật phẩm thuần hoá của sói (tham chiếu) </td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="egg"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Trứng"></td><td class="tm-emo">🥚</td><td><strong>Trứng</strong><br><code>minecraft:egg</code></td><td class="tm-c">—</td><td>Cáo hay ngậm sẵn khi sinh ra <span class="tm-badge b-held">cáo hay ngậm</span></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="rabbit_foot"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Chân thỏ"></td><td class="tm-emo">🐾</td><td><strong>Chân thỏ</strong><br><code>minecraft:rabbit_foot</code></td><td class="tm-c">—</td><td>Cáo hay ngậm sẵn khi sinh ra <span class="tm-badge b-held">cáo hay ngậm</span></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="rabbit_hide"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Da thỏ"></td><td class="tm-emo">🟫</td><td><strong>Da thỏ</strong><br><code>minecraft:rabbit_hide</code></td><td class="tm-c">—</td><td>Cáo hay ngậm sẵn khi sinh ra <span class="tm-badge b-held">cáo hay ngậm</span></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="feather"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Lông vũ"></td><td class="tm-emo">🕊</td><td><strong>Lông vũ</strong><br><code>minecraft:feather</code></td><td class="tm-c">—</td><td>Cáo hay ngậm sẵn khi sinh ra <span class="tm-badge b-held">cáo hay ngậm</span></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="leather"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Da"></td><td class="tm-emo">🟫</td><td><strong>Da</strong><br><code>minecraft:leather</code></td><td class="tm-c">—</td><td>Cáo hay ngậm sẵn khi sinh ra <span class="tm-badge b-held">cáo hay ngậm</span></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="wheat"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Lúa mì"></td><td class="tm-emo">🌾</td><td><strong>Lúa mì</strong><br><code>minecraft:wheat</code></td><td class="tm-c">—</td><td>Cáo hay ngậm sẵn khi sinh ra <span class="tm-badge b-held">cáo hay ngậm</span></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr><tr data-id="emerald"><td class="tm-c"><input type="checkbox" class="tm-pick" aria-label="chọn Ngọc lục bảo"></td><td class="tm-emo">💎</td><td><strong>Ngọc lục bảo</strong><br><code>minecraft:emerald</code></td><td class="tm-c">—</td><td>Cáo hiếm khi ngậm sẵn (5%) <span class="tm-badge b-held">cáo hay ngậm</span></td><td><input type="text" class="tm-note" placeholder="ghi chú…"></td></tr>
+</table>
+<p class="tm-foot">Danh sách và chỉ số dinh dưỡng lấy từ <code>Foods.java</code> của Minecraft 26.3. Biểu tượng là emoji của hệ điều hành, không dùng hình ảnh hay texture của Minecraft. Mỗi địa chỉ mở wiki (file, 127.0.0.1, tailnet) có bộ nhớ riêng — dùng <strong>Sao chép kết quả</strong> để gửi cho Claude hoặc lưu vào repo.</p>
+</section>
+
+<section id="s18"><h2>18. Skill đặc biệt và nhánh thuộc tính <span class="tag">đang bàn</span></h2>
+<p>Kitsune có <strong>9 nhánh thuộc tính</strong>, mỗi nhánh tối đa <strong>99 điểm</strong>. Mỗi level cho 1 stat point, chia tự do.</p>
+<table>
+<tr><th>#</th><th>Nhánh</th><th>Attribute vanilla 26.3</th><th>Tác dụng</th></tr>
+<tr><td>1</td><td><strong>Sinh lực</strong></td><td><code>MAX_HEALTH</code></td><td>Máu tối đa</td></tr><tr><td>2</td><td><strong>Hồi phục</strong></td><td><code>MAX_ABSORPTION</code> + tự xây</td><td>Tốc độ hồi máu, hồi năng lượng</td></tr><tr><td>3</td><td><strong>Năng lượng</strong></td><td>tự xây</td><td>Nhiên liệu cho skill đặc biệt</td></tr><tr><td>4</td><td><strong>Phòng thủ</strong></td><td><code>ARMOR</code>, <code>ARMOR_TOUGHNESS</code>, <code>KNOCKBACK_RESISTANCE</code></td><td>Giáp, chống đẩy lùi</td></tr><tr><td>5</td><td><strong>Sức mạnh</strong></td><td><code>ATTACK_DAMAGE</code>, <code>ATTACK_KNOCKBACK</code></td><td>Sát thương, lực đẩy</td></tr><tr><td>6</td><td><strong>Nhanh nhẹn</strong></td><td><code>MOVEMENT_SPEED</code>, <code>JUMP_STRENGTH</code>, <code>SAFE_FALL_DISTANCE</code></td><td>Chạy, nhảy, rơi</td></tr><tr><td>7</td><td><strong>Giác quan</strong></td><td><code>FOLLOW_RANGE</code></td><td>Tầm phát hiện</td></tr><tr><td>8</td><td><strong>Thân mật</strong></td><td>tự xây</td><td>Gắn bó với chủ</td></tr><tr><td>9</td><td><strong>Mang vác</strong></td><td>tự xây</td><td>Số ô túi đồ như inventory người chơi</td></tr>
+</table>
+<h3>18 skill đặc biệt — bản gợi ý của Claude</h3>
+<p>Mỗi skill cần <strong>một nhánh đạt mốc</strong> mới học được. Học miễn phí, mỗi skill chiếm 1 ô đuôi. Bậc hiếm tự tính theo mốc:
+<span class="sk-tier t-foxy">foxy 11–33</span> <span class="sk-tier t-kitsu">kitsu 44–66</span> <span class="sk-tier t-godly">godly 77–99</span>.
+Gợi ý chia đều: mỗi nhánh 2 skill, mỗi bậc 6 skill.</p>
+<p>Sửa thẳng vào ô: tên, tác dụng, nhánh, mốc. Tick <strong>Giữ</strong> cho skill bạn đồng ý. Mọi thay đổi <strong>tự lưu</strong> trong trình duyệt.</p>
+<div class="tm-bar">
+  <span id="sk-sum"></span>
+  <button type="button" id="sk-copy">Sao chép kết quả</button>
+  <button type="button" id="sk-only">Chỉ hiện mục đã giữ</button>
+  <button type="button" id="sk-reset">Khôi phục gợi ý</button>
+  <span id="sk-msg" style="color:var(--ok);font-size:12px"></span>
+</div>
+<table class="tm-table" id="sk-table">
+<tr><th class="sk-n">#</th><th class="tm-c">Giữ</th><th>Tên</th><th>Tác dụng</th><th>Nhánh</th><th>Mốc</th><th class="tm-c">Bậc</th><th>Ghi chú của bạn</th></tr>
+<tr data-id="k1"><td class="sk-n">1</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 1"></td><td><input class="sk-in sk-f-name" value="Sức sống hoang dã" aria-label="tên skill 1"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 1">Ăn thịt hồi máu gấp đôi; ngoài chiến đấu tự hồi 1 tim mỗi 10 giây.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 1"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 1"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 1"></td></tr><tr data-id="k2"><td class="sk-n">2</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 2"></td><td><input class="sk-in sk-f-name" value="Bước chân sương" aria-label="tên skill 2"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 2">Đi không tiếng động: không kích hoạt sculk, không giẫm hỏng ruộng, không đánh thức mob.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 2"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 2"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 2"></td></tr><tr data-id="k3"><td class="sk-n">3</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 3"></td><td><input class="sk-in sk-f-name" value="Mũi thính" aria-label="tên skill 3"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 3">Đánh hơi quái trong 16 block, làm chúng phát sáng vài giây cho chủ thấy.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 3"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 3"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 3"></td></tr><tr data-id="k4"><td class="sk-n">4</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 4"></td><td><input class="sk-in sk-f-name" value="Liếm vết thương" aria-label="tên skill 4"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 4">Khi chủ máu thấp và đứng gần: chủ được Hồi máu I vài giây. Có hồi chiêu.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 4"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 4"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 4"></td></tr><tr data-id="k5"><td class="sk-n">5</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 5"></td><td><input class="sk-in sk-f-name" value="Lông dày" aria-label="tên skill 5"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 5">Không lún bột tuyết, không bị đóng băng; giảm sát thương lửa và dung nham.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 5"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 5"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 5"></td></tr><tr data-id="k6"><td class="sk-n">6</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 6"></td><td><input class="sk-in sk-f-name" value="Vồ chí mạng" aria-label="tên skill 6"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 6">Cú vồ mồi gây ×1,5 sát thương và làm chậm mục tiêu.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 6"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 6"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 6"></td></tr><tr data-id="k7"><td class="sk-n">7</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 7"></td><td><input class="sk-in sk-f-name" value="Hồ hoả (kitsunebi)" aria-label="tên skill 7"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 7">Bắn ngọn lửa ma xanh: gây sát thương và đốt cháy. Tốn năng lượng.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 7"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 7"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 7"></td></tr><tr data-id="k8"><td class="sk-n">8</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 8"></td><td><input class="sk-in sk-f-name" value="Sinh nở" aria-label="tên skill 8"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 8">Mở phối giống kitsune: cả hai ≥ 3 đuôi, hồi chiêu = đuôi × 3 ngày.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 8"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 8"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 8"></td></tr><tr data-id="k9"><td class="sk-n">9</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 9"></td><td><input class="sk-in sk-f-name" value="Tha mồi" aria-label="tên skill 9"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 9">Tự nhặt vật phẩm rơi quanh chủ, cất vào túi của kitsune.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 9"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 9"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 9"></td></tr><tr data-id="k10"><td class="sk-n">10</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 10"></td><td><input class="sk-in sk-f-name" value="Bước hư ảnh" aria-label="tên skill 10"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 10">Dịch chuyển ngắn ra sau lưng mục tiêu đang đánh.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 10"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 10"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 10"></td></tr><tr data-id="k11"><td class="sk-n">11</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 11"></td><td><input class="sk-in sk-f-name" value="Lá chắn đuôi" aria-label="tên skill 11"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 11">Chặn đạn bay vào chủ (mũi tên, cầu lửa…) khi đứng gần chủ.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 11"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 11"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 11"></td></tr><tr data-id="k12"><td class="sk-n">12</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 12"></td><td><input class="sk-in sk-f-name" value="Đồng tâm" aria-label="tên skill 12"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 12">Gánh một phần sát thương chủ nhận khi ở gần.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 12"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 12"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 12"></td></tr><tr data-id="k13"><td class="sk-n">13</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 13"></td><td><input class="sk-in sk-f-name" value="Ngọc tinh tú (hoshi no tama)" aria-label="tên skill 13"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 13">Chủ nhận đòn chí mạng → kitsune hiến 1 đuôi cứu chủ như vật tổ. Mất đuôi theo luật mất đuôi.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 13"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 13"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 13"></td></tr><tr data-id="k14"><td class="sk-n">14</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 14"></td><td><input class="sk-in sk-f-name" value="Thiên nhãn" aria-label="tên skill 14"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 14">Chủ có Nhìn đêm khi ở gần; mọi sinh vật trong 32 block phát sáng xuyên tường.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 14"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 14"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 14"></td></tr><tr data-id="k15"><td class="sk-n">15</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 15"></td><td><input class="sk-in sk-f-name" value="Hơi thở xuân" aria-label="tên skill 15"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 15">Tạo vùng hồi máu cho chủ và thú thuần hoá xung quanh.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 15"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 15"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 15"></td></tr><tr data-id="k16"><td class="sk-n">16</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 16"></td><td><input class="sk-in sk-f-name" value="Ảo ảnh phân thân" aria-label="tên skill 16"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 16">Tạo 2–3 phân thân ảo; quái nhắm vào phân thân thay vì chủ.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 16"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 16"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 16"></td></tr><tr data-id="k17"><td class="sk-n">17</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 17"></td><td><input class="sk-in sk-f-name" value="Giữ của" aria-label="tên skill 17"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 17">Khi chủ chết, kitsune ngậm giữ đồ rơi và trả lại khi chủ quay về.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 17"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 17"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 17"></td></tr><tr data-id="k18"><td class="sk-n">18</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 18"></td><td><input class="sk-in sk-f-name" value="Thiên hồ giáng thế" aria-label="tên skill 18"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 18">Biến hình to lớn trong thời gian ngắn; máu và sát thương tăng mạnh.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 18"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 18"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 18"></td></tr>
+</table>
+<p class="tm-foot">Tên và tác dụng chỉ là ý tưởng, chưa chốt. Số liệu (giây, block, phần trăm) sẽ cân bằng sau. <strong>Sinh nở</strong> phải nằm trong 18 skill. Mỗi địa chỉ mở wiki có bộ nhớ riêng — dùng <strong>Sao chép kết quả</strong> để gửi cho Claude.</p>
+</section>
+
 <footer>
 Dựng từ mã nguồn Minecraft 26.3 đã decompile · Fabric Loom 1.19.7 · dự án <code>foxai</code><br>
 Cập nhật 2026-12-11. Khi lên bản Minecraft mới, phải đọc lại — số ưu tiên và tên class có thể đổi.
@@ -316,6 +581,84 @@ document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!=
 const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){
   links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-10% 0px -80% 0px'});
 secs.forEach(s=>obs.observe(s));
+</script>
+
+<script>
+(function(){
+  var KEY='foxwiki.taming.v1';
+  var rows=[].slice.call(document.querySelectorAll('#s17 tr[data-id]'));
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+  function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));return true}catch(e){return false}}
+  function msg(t){var m=document.getElementById('tm-msg');m.textContent=t;clearTimeout(msg._t);msg._t=setTimeout(function(){m.textContent=''},2500)}
+  function collect(){var d={};rows.forEach(function(r){var c=r.querySelector('.tm-pick').checked,n=r.querySelector('.tm-note').value.trim();if(c||n)d[r.dataset.id]={pick:c,note:n};});return d}
+  function refresh(){var n=0;rows.forEach(function(r){var on=r.querySelector('.tm-pick').checked;r.classList.toggle('tm-on',on);if(on)n++});document.getElementById('tm-count').textContent=n+' vật phẩm được chọn'}
+  var d=load();
+  rows.forEach(function(r){var v=d[r.dataset.id];if(v){r.querySelector('.tm-pick').checked=!!v.pick;r.querySelector('.tm-note').value=v.note||''}
+    r.querySelector('.tm-pick').addEventListener('change',function(){save(collect())?0:msg('Không lưu được trong trình duyệt này');refresh()});
+    r.querySelector('.tm-note').addEventListener('input',function(){save(collect())});
+  });
+  refresh();
+  document.getElementById('tm-copy').addEventListener('click',function(){
+    var lines=['# Lựa chọn vật phẩm thuần hoá cáo',''];
+    rows.forEach(function(r){var c=r.querySelector('.tm-pick').checked,n=r.querySelector('.tm-note').value.trim();
+      if(c||n){var name=r.querySelector('strong').textContent;lines.push('- ['+(c?'x':' ')+'] '+name+' (minecraft:'+r.dataset.id+')'+(n?' — '+n:''))}});
+    if(lines.length===2){msg('Chưa chọn gì');return}
+    var text=lines.join('\n');
+    function done(){msg('Đã sao chép')}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback(text)})}else{fallback(text)}
+    function fallback(t){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){msg('Không sao chép được')}document.body.removeChild(ta)}
+  });
+  var only=false;
+  document.getElementById('tm-only').addEventListener('click',function(){only=!only;this.textContent=only?'Hiện tất cả':'Chỉ hiện mục đã chọn';
+    rows.forEach(function(r){r.style.display=(only&&!r.querySelector('.tm-pick').checked)?'none':''});
+    [].slice.call(document.querySelectorAll('#s17 tr.tm-group')).forEach(function(g){g.style.display=only?'none':''});});
+  document.getElementById('tm-clear').addEventListener('click',function(){if(!confirm('Xoá toàn bộ lựa chọn và ghi chú?'))return;
+    rows.forEach(function(r){r.querySelector('.tm-pick').checked=false;r.querySelector('.tm-note').value=''});save({});refresh();msg('Đã xoá')});
+})();
+</script>
+
+<script>
+(function(){
+  var KEY='foxwiki.skills.v1';
+  var DEF=[{"name": "Sức sống hoang dã", "br": "Sinh lực", "th": 11, "eff": "Ăn thịt hồi máu gấp đôi; ngoài chiến đấu tự hồi 1 tim mỗi 10 giây."}, {"name": "Bước chân sương", "br": "Nhanh nhẹn", "th": 11, "eff": "Đi không tiếng động: không kích hoạt sculk, không giẫm hỏng ruộng, không đánh thức mob."}, {"name": "Mũi thính", "br": "Giác quan", "th": 22, "eff": "Đánh hơi quái trong 16 block, làm chúng phát sáng vài giây cho chủ thấy."}, {"name": "Liếm vết thương", "br": "Hồi phục", "th": 22, "eff": "Khi chủ máu thấp và đứng gần: chủ được Hồi máu I vài giây. Có hồi chiêu."}, {"name": "Lông dày", "br": "Phòng thủ", "th": 33, "eff": "Không lún bột tuyết, không bị đóng băng; giảm sát thương lửa và dung nham."}, {"name": "Vồ chí mạng", "br": "Sức mạnh", "th": 33, "eff": "Cú vồ mồi gây ×1,5 sát thương và làm chậm mục tiêu."}, {"name": "Hồ hoả (kitsunebi)", "br": "Năng lượng", "th": 44, "eff": "Bắn ngọn lửa ma xanh: gây sát thương và đốt cháy. Tốn năng lượng."}, {"name": "Sinh nở", "br": "Thân mật", "th": 44, "eff": "Mở phối giống kitsune: cả hai ≥ 3 đuôi, hồi chiêu = đuôi × 3 ngày."}, {"name": "Tha mồi", "br": "Mang vác", "th": 55, "eff": "Tự nhặt vật phẩm rơi quanh chủ, cất vào túi của kitsune."}, {"name": "Bước hư ảnh", "br": "Nhanh nhẹn", "th": 55, "eff": "Dịch chuyển ngắn ra sau lưng mục tiêu đang đánh."}, {"name": "Lá chắn đuôi", "br": "Phòng thủ", "th": 66, "eff": "Chặn đạn bay vào chủ (mũi tên, cầu lửa…) khi đứng gần chủ."}, {"name": "Đồng tâm", "br": "Thân mật", "th": 66, "eff": "Gánh một phần sát thương chủ nhận khi ở gần."}, {"name": "Ngọc tinh tú (hoshi no tama)", "br": "Sinh lực", "th": 77, "eff": "Chủ nhận đòn chí mạng → kitsune hiến 1 đuôi cứu chủ như vật tổ. Mất đuôi theo luật mất đuôi."}, {"name": "Thiên nhãn", "br": "Giác quan", "th": 77, "eff": "Chủ có Nhìn đêm khi ở gần; mọi sinh vật trong 32 block phát sáng xuyên tường."}, {"name": "Hơi thở xuân", "br": "Hồi phục", "th": 88, "eff": "Tạo vùng hồi máu cho chủ và thú thuần hoá xung quanh."}, {"name": "Ảo ảnh phân thân", "br": "Năng lượng", "th": 88, "eff": "Tạo 2–3 phân thân ảo; quái nhắm vào phân thân thay vì chủ."}, {"name": "Giữ của", "br": "Mang vác", "th": 99, "eff": "Khi chủ chết, kitsune ngậm giữ đồ rơi và trả lại khi chủ quay về."}, {"name": "Thiên hồ giáng thế", "br": "Sức mạnh", "th": 99, "eff": "Biến hình to lớn trong thời gian ngắn; máu và sát thương tăng mạnh."}];
+  var rows=[].slice.call(document.querySelectorAll('#s18 tr[data-id]'));
+  function tier(t){t=+t;return t<=33?'foxy':(t<=66?'kitsu':'godly')}
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+  function save(){var d={};rows.forEach(function(r){d[r.dataset.id]=get(r)});try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){msg('Không lưu được trong trình duyệt này')}}
+  function msg(t){var m=document.getElementById('sk-msg');m.textContent=t;clearTimeout(msg._t);msg._t=setTimeout(function(){m.textContent=''},2500)}
+  function q(r,c){return r.querySelector(c)}
+  function get(r){return {keep:q(r,'.sk-keep').checked,name:q(r,'.sk-f-name').value,eff:q(r,'.sk-f-eff').value,br:q(r,'.sk-f-br').value,th:+q(r,'.sk-f-th').value,note:q(r,'.sk-f-note').value}}
+  function set(r,v){q(r,'.sk-keep').checked=!!v.keep;q(r,'.sk-f-name').value=v.name||'';q(r,'.sk-f-eff').value=v.eff||'';q(r,'.sk-f-br').value=v.br;q(r,'.sk-f-th').value=String(v.th);q(r,'.sk-f-note').value=v.note||''}
+  function refresh(){
+    var c={foxy:0,kitsu:0,godly:0},k=0,br={};
+    rows.forEach(function(r){var v=get(r),t=tier(v.th);c[t]++;if(v.keep)k++;br[v.br]=(br[v.br]||0)+1;
+      q(r,'.sk-tcell').innerHTML='<span class="sk-tier t-'+t+'">'+t+'</span>';r.classList.toggle('tm-on',v.keep)});
+    var miss=[].slice.call(q(rows[0],'.sk-f-br').options).map(function(o){return o.value}).filter(function(b){return !br[b]});
+    var hasBirth=rows.some(function(r){return /sinh n\u1edf/i.test(get(r).name)});
+    document.getElementById('sk-sum').innerHTML='Giữ <b>'+k+'/18</b> · foxy <b>'+c.foxy+'</b> · kitsu <b>'+c.kitsu+'</b> · godly <b>'+c.godly+'</b>'
+      +(miss.length?' · <span style="color:var(--warn)">nhánh chưa có skill: '+miss.join(', ')+'</span>':'')
+      +(hasBirth?'':' · <span style="color:var(--warn)">thiếu skill Sinh nở</span>');
+  }
+  var d=load();
+  rows.forEach(function(r,i){var base=DEF[i];var v=d[r.dataset.id];set(r,v?v:{keep:false,name:base.name,eff:base.eff,br:base.br,th:base.th,note:''});
+    [].slice.call(r.querySelectorAll('input,textarea,select')).forEach(function(el){el.addEventListener(el.tagName==='SELECT'||el.type==='checkbox'?'change':'input',function(){save();refresh()})});
+  });
+  refresh();
+  document.getElementById('sk-copy').addEventListener('click',function(){
+    var L=['# 18 skill đặc biệt — kitsune','','| # | Giữ | Tên | Bậc | Nhánh | Mốc | Tác dụng | Ghi chú |','|---|---|---|---|---|---|---|---|'];
+    rows.forEach(function(r,i){var v=get(r);function c(s){return String(s).replace(/\|/g,'/').replace(/\n/g,' ')}
+      L.push('| '+(i+1)+' | '+(v.keep?'x':' ')+' | '+c(v.name)+' | '+tier(v.th)+' | '+v.br+' | '+v.th+' | '+c(v.eff)+' | '+c(v.note)+' |')});
+    var text=L.join('\n');
+    function done(){msg('Đã sao chép')}
+    function fb(t){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){msg('Không sao chép được')}document.body.removeChild(ta)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fb(text)})}else{fb(text)}
+  });
+  var only=false;
+  document.getElementById('sk-only').addEventListener('click',function(){only=!only;this.textContent=only?'Hiện tất cả':'Chỉ hiện mục đã giữ';
+    rows.forEach(function(r){r.style.display=(only&&!q(r,'.sk-keep').checked)?'none':''})});
+  document.getElementById('sk-reset').addEventListener('click',function(){if(!confirm('Đưa 18 skill về bản gợi ý? Mọi chỉnh sửa và ghi chú sẽ mất.'))return;
+    rows.forEach(function(r,i){var b=DEF[i];set(r,{keep:false,name:b.name,eff:b.eff,br:b.br,th:b.th,note:''})});save();refresh();msg('Đã khôi phục')});
+})();
 </script>
 </body>
 </html>
