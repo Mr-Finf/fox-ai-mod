@@ -1070,12 +1070,56 @@ function Stop-FoxWiki {
     if (-not $did) { Write-Host "Khong co gi dang chay." }
 }
 
+function Get-FoxWikiStatus {
+    <# .SYNOPSIS
+    Mot dong trang thai: dang chia se trong tailnet, chi chay server local, hay khong chay. #>
+    param([int]$Port)
+    $running = @(Get-FoxWikiServer) | Select-Object -First 1
+    if ($running) { $Port = $running.Port }
+    $listening = [bool](Get-NetTCPConnection -LocalAddress 127.0.0.1 -LocalPort $Port -State Listen -ErrorAction SilentlyContinue)
+    $note = ''
+    if (Get-Command tailscale -ErrorAction SilentlyContinue) {
+        try {
+            $ports = @($Port)
+            $portFile = Get-FoxSharedPortFile
+            if (Test-Path -LiteralPath $portFile) { $ports += [int](Get-Content -LiteralPath $portFile -TotalCount 1) }
+            $share = Get-FoxTailscaleServe -Ports $ports
+            if ($share.Ours) {
+                # Chia se van con sau khi khoi dong lai may, du server da tat
+                if (-not $listening) { $note = ' (server local KHONG chay, go fw -tailscale de bat lai)' }
+                return "dang chia se trong tailnet: $($share.Url)$note"
+            }
+        } catch { $note = ' (khong kiem tra duoc tailscale)' }
+    }
+    if ($listening) { return "chi chay server local$note" }
+    return "khong chay$note"
+}
+
+function Show-FoxWikiMenu {
+    <# .SYNOPSIS
+    In menu cac che do cua Foxwiki va trang thai hien tai. #>
+    param([int]$Port)
+    Write-Host "Foxwiki - chon che do:"
+    Write-Host "  fw -serve        Bat server 127.0.0.1:8099 (chi may nay)"
+    Write-Host "  fw -tailscale    Chia se trong tailnet"
+    Write-Host "  fw -stop         Tat server va chia se"
+    Write-Host "  fw -browser      Mo bang trinh duyet mac dinh"
+    Write-Host "  fw -src          Mo ma nguon HTML trong VS Code de sua"
+    $status = 'khong ro'
+    try { $status = Get-FoxWikiStatus -Port $Port } catch { }
+    Write-Host "Trang thai: $status"
+}
+
 function Foxwiki {
     <# .SYNOPSIS
-    Mo FOX_WIKI.html trong VS Code. -serve, -tailscale, -stop, -browser, -port <so>. #>
-    param([switch]$browser, [switch]$serve, [switch]$tailscale, [switch]$stop, [int]$port = 8099)
+    Menu wiki. -serve, -tailscale, -stop, -browser, -src, -port <so>. #>
+    param([switch]$browser, [switch]$serve, [switch]$tailscale, [switch]$stop, [switch]$src, [int]$port = 8099)
     if ($stop) {
         Stop-FoxWiki
+        return
+    }
+    if (-not ($browser -or $serve -or $tailscale -or $src)) {
+        Show-FoxWikiMenu -Port $port
         return
     }
     $wiki = Join-Path (Get-FoxRoot) 'FOX_WIKI.html'
@@ -1331,7 +1375,7 @@ function Foxhelp {
         'Ma nguon Minecraft' = @(
             @('Foxsrc', 'fs', 'Sinh ma nguon MC (gradlew genSources)', ''),
             @('Foxfind', 'ff', 'Tim chuoi trong ma nguon MC', '-c: chi tim ten class'),
-            @('Foxwiki', 'fw', 'Mo FOX_WIKI.html trong VS Code', '-serve: server 127.0.0.1:8099, chi file wiki | -tailscale: chia se trong tailnet | -stop: tat | -browser: trinh duyet')
+            @('Foxwiki', 'fw', 'Menu wiki va trang thai (khong mo gi)', '-serve: server 127.0.0.1:8099 | -tailscale: chia se trong tailnet | -stop: tat | -browser: trinh duyet | -src: sua ma nguon')
         )
         'Log' = @(
             , @('Foxlog', 'flg', 'In 40 dong cuoi latest.log', '-f: theo doi | -e: ERROR/WARN | <chuoi>: loc | -crash: crash report moi nhat')

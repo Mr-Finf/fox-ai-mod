@@ -95,11 +95,104 @@ tr.tm-on td{background:#22281d!important}
 textarea.sk-in{resize:vertical;min-height:70px;min-width:240px}
 .sk-tier{display:inline-block;font-size:11px;border-radius:3px;padding:1px 7px;border:1px solid;white-space:nowrap}
 .t-foxy{color:var(--accent);border-color:var(--accent)}
-.t-kitsu{color:var(--accent2);border-color:var(--accent2)}
-.t-godly{color:#c38bf0;border-color:#c38bf0}
+.t-kitsy{color:var(--accent2);border-color:var(--accent2)}
+.t-godzy{color:#c38bf0;border-color:#c38bf0}
 #sk-sum{font-size:12.5px;color:var(--dim)}
 #sk-sum b{color:var(--fg)}
 .sk-n{color:var(--dim);text-align:center;width:1%}
+
+.xp-ctl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 18px;margin:12px 0;font-size:12.5px}
+.xp-ctl label{display:flex;flex-direction:column;gap:4px;color:var(--dim)}
+.xp-ctl input[type=range]{accent-color:var(--accent)}
+.xp-ctl input[type=number],.xp-cus input[type=number]{width:70px;background:var(--code);border:1px solid var(--line);border-radius:3px;color:var(--fg);font:inherit;font-size:12px;padding:3px 5px}
+.xp-ctl b{color:var(--fg)}
+.xp-chk{flex-direction:row!important;align-items:center}
+#xp-chart{width:100%;height:auto;display:block;background:var(--code);border:1px solid var(--line);border-radius:5px}
+.xp-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;margin:8px 0}
+.xp-legend span{display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none}
+.xp-legend span.off{opacity:.35}
+.xp-legend i{display:inline-block;width:18px;height:3px;border-radius:2px}
+.xp-f{font-size:13px;color:var(--fg);background:var(--code);border:1px solid var(--line);border-radius:5px;padding:10px 14px;margin:8px 0;line-height:1.9}
+.xp-f .v{color:var(--warn)}
+#xp-tbl td.num{text-align:right;white-space:nowrap}
+#xp-tbl td.bad{color:#e06c6c}
+.xp-cus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:12.5px;color:var(--dim)}
+
+#st-wrap{position:relative;overflow-x:auto;margin:6px 0 4px}
+#st-lines{position:absolute;left:0;top:0;pointer-events:none}
+#st-cols{display:flex;flex-direction:column;gap:8px;padding:4px 0}
+.st-row{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:stretch;border:1px solid var(--line);border-radius:6px;background:#12151d;padding:8px}
+.st-rh{display:flex;flex-direction:column;justify-content:center;gap:2px;padding-left:6px;border-right:1px solid var(--line)}
+.st-rh b{font-size:13px;color:var(--fg)}
+.st-rh span{font-size:11px;color:var(--dim)}
+.st-cards{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.st-cards .st-node{min-width:210px;flex:0 1 260px}
+.st-empty{color:var(--dim);font-size:12px;align-self:center}
+.st-stat{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr auto;gap:6px;margin-bottom:6px}
+.st-stat button{background:var(--code);color:var(--dim);border:1px solid var(--line);border-radius:4px;font:inherit;font-size:12px;cursor:pointer;padding:0 8px}
+.st-stat button:hover{color:#e06c6c;border-color:#e06c6c}
+.st-col{display:flex;flex-direction:column;gap:12px;justify-content:space-around}
+.st-head{font-size:12.5px;font-weight:bold;text-align:center;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:2px}
+.st-node{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--panel);border:1.5px solid var(--line);border-radius:6px;padding:8px 10px;color:var(--fg);font:inherit;cursor:pointer;transition:opacity .15s,border-color .15s}
+.st-node.t-foxy{border-left:4px solid #e8893c}.st-node.t-kitsy{border-left:4px solid #5ec8f2}.st-node.t-godzy{border-left:4px solid #c38bf0}
+.st-node:hover{border-color:var(--accent)}
+.st-node.sel{border-color:var(--fg);background:#20263a}
+.st-node.dim{opacity:.3}
+.st-nm{font-size:12.5px;font-weight:bold}
+.st-meta{font-size:11px;color:var(--dim)}
+.st-bad{color:var(--warn)}
+#st-panel.pop .st-ph{cursor:move;user-select:none}#st-panel.pop.drag{opacity:.92}
+#st-panel.pop{position:absolute;z-index:60;margin:0;box-shadow:0 12px 40px rgba(0,0,0,.65),0 0 0 1px #3a3f4a}
+#st-panel{margin:14px 0 6px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:0 0 14px}
+.st-ph{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:2px solid;margin-bottom:12px;font-size:14px}
+.st-ph button,.st-del{background:var(--code);color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:4px 9px;font:inherit;font-size:12px;cursor:pointer}
+.st-ph button:hover{border-color:var(--accent);color:var(--accent)}
+.st-del:hover{border-color:#e06c6c;color:#e06c6c}
+.st-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 14px;padding:0 14px;font-size:12.5px}
+.st-grid>label{display:flex;flex-direction:column;gap:4px;color:var(--dim)}
+.st-wide{grid-column:1/-1}
+.st-lb{color:var(--dim);margin-bottom:6px}
+.st-pars{display:flex;flex-wrap:wrap;gap:6px}
+.st-par{display:inline-flex;align-items:center;gap:5px;background:var(--code);border:1px solid var(--line);border-radius:4px;padding:4px 8px;cursor:pointer;color:var(--fg)}
+.st-par.on{border-color:var(--accent);color:var(--accent)}
+.st-par input{accent-color:var(--accent)}
+#pr-tbl td.num{text-align:right;white-space:nowrap}
+#pr-tbl td.bad{color:#e06c6c}
+@media(max-width:860px){.st-grid{grid-template-columns:1fr 1fr}}
+
+#lg-box{position:relative;width:100%;height:600px;background:radial-gradient(ellipse at center,#161b28 0%,#0b0d12 100%);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+#lg-cv{width:100%;height:100%;display:block;cursor:grab}
+#lg-cv.drag{cursor:grabbing}
+#lg-groups{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:3px;font-size:11px;pointer-events:auto}
+#lg-groups span{display:flex;align-items:center;gap:6px;color:var(--dim);cursor:pointer;user-select:none}
+#lg-groups span.off{opacity:.35}
+#lg-groups i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.lg-bar{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--dim);margin:8px 0}
+.lg-k{display:inline-flex;align-items:center;gap:6px}
+.lg-k i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.lg-k i.ln{width:22px;height:0;border-radius:0;border-top:2px solid #6b7387}
+.lg-k i.ln.x{border-top:2px dashed #e06c6c}
+.lg-k i.ln.o{border-top:2px dotted #e0b341}
+#lg-info b.s-chot{color:#5fcf80}#lg-info b.s-ban{color:#e8893c}#lg-info b.s-mo{color:#e06c6c}
+#lg-info ul{margin:6px 0 0 18px;padding:0}
+#lg-info li{margin:2px 0}
+#lg-info a{cursor:pointer}
+
+.st-blank{opacity:.55;border-style:dashed!important}
+.st-blank .st-nm{color:var(--dim);font-weight:normal}
+.st-cards{flex-wrap:nowrap!important}.st-cards .st-node{min-width:0;flex:1 1 0;padding:7px 8px}.st-cards .st-meta{font-size:10.5px}
+.st-stat{grid-template-columns:48px 2fr 1fr 1fr 1.3fr!important}
+.st-sh{color:var(--dim);font-size:11px}
+.st-tag{font-size:10.5px;color:var(--dim);align-self:center;text-align:center;border:1px solid var(--line);border-radius:3px;padding:2px 0}
+.st-main .st-tag{color:var(--accent);border-color:var(--accent)}
+.st-wide2{grid-column:span 2}
+.t-kitsy{color:var(--accent2);border-color:var(--accent2)}
+.st-node.t-kitsy{border-left:4px solid #5ec8f2}
+
+#br-tbl td[contenteditable]{cursor:text;outline:1px dashed transparent;outline-offset:-3px;border-radius:4px}#br-tbl td[contenteditable]:hover{outline-color:#555}#br-tbl td[contenteditable]:focus{outline:1px solid #e8893c;background:#1d2128}#br-tbl td.br-ed{color:#f0c05a}
+.st-brname{width:100%;background:transparent;border:1px dashed transparent;border-radius:4px;color:var(--fg);font:inherit;font-size:13px;font-weight:bold;padding:3px 5px;margin-left:-6px;cursor:text}
+.st-brname:hover{border-color:var(--line)}
+.st-brname:focus{outline:none;border-color:var(--accent);background:var(--code)}
 </style>
 </head>
 <body>
@@ -125,6 +218,8 @@ textarea.sk-in{resize:vertical;min-height:70px;min-width:240px}
   <a href="#s16">16. Tra cứu nhanh</a>
   <a href="#s17">17. Chọn vật phẩm thuần hoá</a>
   <a href="#s18">18. Skill đặc biệt</a>
+  <a href="#s19">19. Hàm tăng kinh nghiệm ✓</a>
+  <a href="#s20">20. Bản đồ logic 3D</a>
 </nav>
 <main>
 <input id="search" type="search" placeholder="Tìm nhanh… (vd: TemptGoal, ngủ, trust, tag)" autocomplete="off">
@@ -521,28 +616,121 @@ Khi phối giống, con lấy biến thể của <strong>một trong hai bố m�
 </section>
 
 <section id="s18"><h2>18. Skill đặc biệt và nhánh thuộc tính <span class="tag">đang bàn</span></h2>
-<p>Kitsune có <strong>9 nhánh thuộc tính</strong>, mỗi nhánh tối đa <strong>99 điểm</strong>. Mỗi level cho 1 stat point, chia tự do.</p>
-<table>
+<p>Kitsune có <strong>9 nhánh thuộc tính</strong>, mỗi nhánh tối đa <strong>99 điểm</strong>. Mỗi level cho 1 stat point, chia tự do. <strong>Bấm vào ô Nhánh, Attribute hoặc Tác dụng để sửa</strong> — bấm ra ngoài là lưu, Esc để huỷ.</p>
+<table id="br-tbl">
 <tr><th>#</th><th>Nhánh</th><th>Attribute vanilla 26.3</th><th>Tác dụng</th></tr>
 <tr><td>1</td><td><strong>Sinh lực</strong></td><td><code>MAX_HEALTH</code></td><td>Máu tối đa</td></tr><tr><td>2</td><td><strong>Hồi phục</strong></td><td><code>MAX_ABSORPTION</code> + tự xây</td><td>Tốc độ hồi máu, hồi năng lượng</td></tr><tr><td>3</td><td><strong>Năng lượng</strong></td><td>tự xây</td><td>Nhiên liệu cho skill đặc biệt</td></tr><tr><td>4</td><td><strong>Phòng thủ</strong></td><td><code>ARMOR</code>, <code>ARMOR_TOUGHNESS</code>, <code>KNOCKBACK_RESISTANCE</code></td><td>Giáp, chống đẩy lùi</td></tr><tr><td>5</td><td><strong>Sức mạnh</strong></td><td><code>ATTACK_DAMAGE</code>, <code>ATTACK_KNOCKBACK</code></td><td>Sát thương, lực đẩy</td></tr><tr><td>6</td><td><strong>Nhanh nhẹn</strong></td><td><code>MOVEMENT_SPEED</code>, <code>JUMP_STRENGTH</code>, <code>SAFE_FALL_DISTANCE</code></td><td>Chạy, nhảy, rơi</td></tr><tr><td>7</td><td><strong>Giác quan</strong></td><td><code>FOLLOW_RANGE</code></td><td>Tầm phát hiện</td></tr><tr><td>8</td><td><strong>Thân mật</strong></td><td>tự xây</td><td>Gắn bó với chủ</td></tr><tr><td>9</td><td><strong>Mang vác</strong></td><td>tự xây</td><td>Số ô túi đồ như inventory người chơi</td></tr>
 </table>
-<h3>18 skill đặc biệt — bản gợi ý của Claude</h3>
-<p>Mỗi skill cần <strong>một nhánh đạt mốc</strong> mới học được. Học miễn phí, mỗi skill chiếm 1 ô đuôi. Bậc hiếm tự tính theo mốc:
-<span class="sk-tier t-foxy">foxy 11–33</span> <span class="sk-tier t-kitsu">kitsu 44–66</span> <span class="sk-tier t-godly">godly 77–99</span>.
-Gợi ý chia đều: mỗi nhánh 2 skill, mỗi bậc 6 skill.</p>
-<p>Sửa thẳng vào ô: tên, tác dụng, nhánh, mốc. Tick <strong>Giữ</strong> cho skill bạn đồng ý. Mọi thay đổi <strong>tự lưu</strong> trong trình duyệt.</p>
+<div class="tm-bar"><button type="button" id="br-reset">Khôi phục bảng nhánh gốc</button><span id="br-msg" style="color:var(--ok);font-size:12px"></span></div>
+<h3>Skill đặc biệt — 54 ô skill trên 9 nhánh</h3>
+<p>Đã chốt: <strong>54 skill độc lập</strong> = 9 nhánh × (<b style="color:#e8893c">3 foxy</b> + <b style="color:#5ec8f2">2 kitsy</b> + <b style="color:#c38bf0">1 godzy</b>). Cả <strong>54 ô đang để trống</strong> để bạn tự sáng tạo. Muốn xem lại bộ gợi ý cũ thì bấm "Khôi phục gợi ý". <strong>Điều kiện dùng</strong> (chốt): điểm ở nhánh của skill đạt foxy 0, kitsy 30, godzy 60. Chưa đủ vẫn bốc và đặt ô được nhưng skill <b>hoá xám</b>, đủ điểm thì tự bật. Mỗi skill có số chỉ số cố định theo bậc: foxy 3 (1 chính + 2 phụ), kitsy 6 (2 + 4), godzy 9 (3 + 6). <strong>Bấm vào một ô</strong> để mở bảng chỉnh sửa bên dưới. Mọi thay đổi <strong>tự lưu</strong> trong trình duyệt.</p>
 <div class="tm-bar">
-  <span id="sk-sum"></span>
-  <button type="button" id="sk-copy">Sao chép kết quả</button>
-  <button type="button" id="sk-only">Chỉ hiện mục đã giữ</button>
-  <button type="button" id="sk-reset">Khôi phục gợi ý</button>
-  <span id="sk-msg" style="color:var(--ok);font-size:12px"></span>
+  <span id="st-sum"></span>
+  <button type="button" id="st-copy">Sao chép kết quả</button>
+  <button type="button" id="st-clear">Xoá trắng</button>
+  <button type="button" id="st-reset">Khôi phục gợi ý</button>
+  <button type="button" id="st-brreset">Tên nhánh gốc</button>
+  <span id="st-msg" style="color:var(--ok);font-size:12px"></span>
 </div>
-<table class="tm-table" id="sk-table">
-<tr><th class="sk-n">#</th><th class="tm-c">Giữ</th><th>Tên</th><th>Tác dụng</th><th>Nhánh</th><th>Mốc</th><th class="tm-c">Bậc</th><th>Ghi chú của bạn</th></tr>
-<tr data-id="k1"><td class="sk-n">1</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 1"></td><td><input class="sk-in sk-f-name" value="Sức sống hoang dã" aria-label="tên skill 1"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 1">Ăn thịt hồi máu gấp đôi; ngoài chiến đấu tự hồi 1 tim mỗi 10 giây.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 1"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 1"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 1"></td></tr><tr data-id="k2"><td class="sk-n">2</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 2"></td><td><input class="sk-in sk-f-name" value="Bước chân sương" aria-label="tên skill 2"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 2">Đi không tiếng động: không kích hoạt sculk, không giẫm hỏng ruộng, không đánh thức mob.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 2"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 2"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 2"></td></tr><tr data-id="k3"><td class="sk-n">3</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 3"></td><td><input class="sk-in sk-f-name" value="Mũi thính" aria-label="tên skill 3"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 3">Đánh hơi quái trong 16 block, làm chúng phát sáng vài giây cho chủ thấy.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 3"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 3"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 3"></td></tr><tr data-id="k4"><td class="sk-n">4</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 4"></td><td><input class="sk-in sk-f-name" value="Liếm vết thương" aria-label="tên skill 4"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 4">Khi chủ máu thấp và đứng gần: chủ được Hồi máu I vài giây. Có hồi chiêu.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 4"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 4"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 4"></td></tr><tr data-id="k5"><td class="sk-n">5</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 5"></td><td><input class="sk-in sk-f-name" value="Lông dày" aria-label="tên skill 5"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 5">Không lún bột tuyết, không bị đóng băng; giảm sát thương lửa và dung nham.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 5"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 5"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 5"></td></tr><tr data-id="k6"><td class="sk-n">6</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 6"></td><td><input class="sk-in sk-f-name" value="Vồ chí mạng" aria-label="tên skill 6"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 6">Cú vồ mồi gây ×1,5 sát thương và làm chậm mục tiêu.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 6"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 6"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 6"></td></tr><tr data-id="k7"><td class="sk-n">7</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 7"></td><td><input class="sk-in sk-f-name" value="Hồ hoả (kitsunebi)" aria-label="tên skill 7"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 7">Bắn ngọn lửa ma xanh: gây sát thương và đốt cháy. Tốn năng lượng.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 7"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 7"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 7"></td></tr><tr data-id="k8"><td class="sk-n">8</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 8"></td><td><input class="sk-in sk-f-name" value="Sinh nở" aria-label="tên skill 8"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 8">Mở phối giống kitsune: cả hai ≥ 3 đuôi, hồi chiêu = đuôi × 3 ngày.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 8"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 8"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 8"></td></tr><tr data-id="k9"><td class="sk-n">9</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 9"></td><td><input class="sk-in sk-f-name" value="Tha mồi" aria-label="tên skill 9"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 9">Tự nhặt vật phẩm rơi quanh chủ, cất vào túi của kitsune.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 9"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 9"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 9"></td></tr><tr data-id="k10"><td class="sk-n">10</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 10"></td><td><input class="sk-in sk-f-name" value="Thanh tẩy" aria-label="tên skill 10"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 10">Xoá hiệu ứng xấu kitsune vừa nhận (bay lên do shulker, chậm, độc, héo…). Có hồi chiêu.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 10"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 10"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 10"></td></tr><tr data-id="k11"><td class="sk-n">11</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 11"></td><td><input class="sk-in sk-f-name" value="Lá chắn đuôi" aria-label="tên skill 11"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 11">Chặn đạn bay vào chủ (mũi tên, cầu lửa…) khi đứng gần chủ.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 11"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 11"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 11"></td></tr><tr data-id="k12"><td class="sk-n">12</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 12"></td><td><input class="sk-in sk-f-name" value="Đồng tâm" aria-label="tên skill 12"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 12">Gánh một phần sát thương chủ nhận khi ở gần.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 12"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 12"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 12"></td></tr><tr data-id="k13"><td class="sk-n">13</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 13"></td><td><input class="sk-in sk-f-name" value="Ngọc tinh tú (hoshi no tama)" aria-label="tên skill 13"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 13">Chủ nhận đòn chí mạng → kitsune hiến 1 đuôi cứu chủ như vật tổ. Mất đuôi theo luật mất đuôi.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 13"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 13"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 13"></td></tr><tr data-id="k14"><td class="sk-n">14</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 14"></td><td><input class="sk-in sk-f-name" value="Thiên nhãn" aria-label="tên skill 14"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 14">Chủ có Nhìn đêm khi ở gần; mọi sinh vật trong 32 block phát sáng xuyên tường.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 14"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 14"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 14"></td></tr><tr data-id="k15"><td class="sk-n">15</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 15"></td><td><input class="sk-in sk-f-name" value="Thiên phi" aria-label="tên skill 15"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 15">Bay theo chủ khi chủ lượn elytra, đang rơi hoặc đứng giữa không trung — không cần chỗ đáp.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 15"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 15"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 15"></td></tr><tr data-id="k16"><td class="sk-n">16</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 16"></td><td><input class="sk-in sk-f-name" value="Ảo ảnh phân thân" aria-label="tên skill 16"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 16">Tạo 2–3 phân thân ảo; quái nhắm vào phân thân thay vì chủ.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 16"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 16"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 16"></td></tr><tr data-id="k17"><td class="sk-n">17</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 17"></td><td><input class="sk-in sk-f-name" value="Giữ của" aria-label="tên skill 17"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 17">Khi chủ chết, kitsune ngậm giữ đồ rơi và trả lại khi chủ quay về.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 17"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 17"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 17"></td></tr><tr data-id="k18"><td class="sk-n">18</td><td class="tm-c"><input type="checkbox" class="tm-pick sk-keep" aria-label="giữ skill 18"></td><td><input class="sk-in sk-f-name" value="Thiên hồ giáng thế" aria-label="tên skill 18"></td><td><textarea class="sk-in sk-f-eff" aria-label="tác dụng skill 18">Biến hình to lớn trong thời gian ngắn; máu và sát thương tăng mạnh.</textarea></td><td><select class="sk-sel sk-f-br" aria-label="nhánh skill 18"><option>Sinh lực</option><option>Hồi phục</option><option>Năng lượng</option><option>Phòng thủ</option><option>Sức mạnh</option><option>Nhanh nhẹn</option><option>Giác quan</option><option>Thân mật</option><option>Mang vác</option></select></td><td><select class="sk-sel sk-f-th" aria-label="mốc skill 18"><option>11</option><option>22</option><option>33</option><option>44</option><option>55</option><option>66</option><option>77</option><option>88</option><option>99</option></select></td><td class="tm-c sk-tcell"></td><td><input class="sk-in sk-f-note" placeholder="ghi chú…" aria-label="ghi chú skill 18"></td></tr>
+<div id="st-warn"></div>
+<div id="st-wrap"><svg id="st-lines"></svg><div id="st-cols"></div></div>
+<div id="st-panel" class="hide"></div>
+
+<h3>Xác suất xuất hiện khi lên đuôi</h3>
+<p>Mỗi lần kitsune mọc đuôi: hiện <b>3 skill</b> ngẫu nhiên để chọn 1 học.</p>
+<div class="note ok"><b>Đã chốt:</b> tỉ lệ <b>3 : 0,99 : 0,003</b> chia lại — cách ② (foxy 75,1% · kitsy 24,8% · godzy 0,075%; thay bộ cũ 3 : 0,3 : 0,03), kèm <b>bảo hiểm B1</b> (3 lần lên đuôi liền không có kitsy → lần sau chắc chắn có 1 thẻ kitsy) và <b>B2</b> (đuôi thứ 9 luôn có 1 thẻ godzy).</div>
+<table>
+<tr><th>Mô phỏng 200 000 kitsune · 54 skill · 8 lần lên đuôi · có B1 + B2</th><th class="tm-c">Cũ 3 : 0,3 : 0,03</th><th class="tm-c">Chốt 3 : 0,99 : 0,003</th></tr>
+<tr><td>Thấy một foxy cụ thể</td><td class="tm-c">53%</td><td class="tm-c">48%</td></tr>
+<tr><td>Gặp một foxy cụ thể ≥ 2 lần (cộng dồn được)</td><td class="tm-c">17%</td><td class="tm-c">13%</td></tr>
+<tr><td>Thấy một kitsy cụ thể (vd Sinh nở)</td><td class="tm-c">14%</td><td class="tm-c">28%</td></tr>
+<tr><td>Gặp một kitsy cụ thể ≥ 2 lần</td><td class="tm-c">0,8%</td><td class="tm-c">4,1%</td></tr>
+<tr><td>Thấy một godzy cụ thể (vd Thiên phi)</td><td class="tm-c">13%</td><td class="tm-c">11%</td></tr>
+<tr><td>Bốc được godzy tự nhiên trước đuôi 9</td><td class="tm-c">19%</td><td class="tm-c">1,8%</td></tr>
+<tr><td>Bảo hiểm B1 phải ra tay ít nhất 1 lần</td><td class="tm-c">59%</td><td class="tm-c">11%</td></tr>
+<tr><td>Có ít nhất một godzy</td><td class="tm-c">100%</td><td class="tm-c">100%</td></tr>
 </table>
-<p class="tm-foot">Tên và tác dụng chỉ là ý tưởng, chưa chốt. <strong>Dự bị</strong> cho bản mở rộng: Bước hư ảnh (dịch chuyển ra sau lưng mục tiêu), Hơi thở xuân (vùng hồi máu). Số liệu (giây, block, phần trăm) sẽ cân bằng sau. <strong>Sinh nở</strong> phải nằm trong 18 skill. Mỗi địa chỉ mở wiki có bộ nhớ riêng — dùng <strong>Sao chép kết quả</strong> để gửi cho Claude.</p>
+</section>
+
+<section id="s19"><h2>19. Hàm tăng kinh nghiệm của kitsune <span class="tag">đã chốt</span></h2>
+<div class="note ok"><b>Đã chốt 2026-12-12 — chuẩn 972 phút:</b><br>
+• <b>Khoá thời gian (bậc thang r = 1,5):</b> bước đuôi k → k+1 = <code>972 × (r − 1) / (r⁸ − 1) × r^(k−1)</code> ≈ <code>19,73 × 1,5^(k−1)</code> phút chơi. Mỗi đuôi dài gấp rưỡi đuôi trước, 8 bước cộng lại đúng 972.<br>
+• <b>Kinh nghiệm kitsune nhận:</b> <code>KN hạt chủ nhặt × số đuôi × 9</code>. Không nhân theo level (nhận × level đuổi theo cần 9 × L, phá mốc).<br>
+• <b>Khoá level:</b> đuôi n cần level 9 × n; trần lv 891 (lv 1 có 1 điểm, mỗi level +1). Giữ phút dư; chỉ tính phút chơi hoạt động.</div>
+<table>
+<tr><th>Bước</th><th class="tm-c">Phút chơi</th><th class="tm-c">Tick</th><th class="tm-c">Cộng dồn (phút)</th><th class="tm-c">Thực tế mô phỏng*</th></tr>
+<tr><td>1 → 2</td><td class="tm-c">19,73</td><td class="tm-c">23 679</td><td class="tm-c">19,7</td><td class="tm-c">31</td></tr><tr><td>2 → 3</td><td class="tm-c">29,60</td><td class="tm-c">35 519</td><td class="tm-c">49,3</td><td class="tm-c">20</td></tr><tr><td>3 → 4</td><td class="tm-c">44,40</td><td class="tm-c">53 279</td><td class="tm-c">93,7</td><td class="tm-c">43</td></tr><tr><td>4 → 5</td><td class="tm-c">66,60</td><td class="tm-c">79 918</td><td class="tm-c">160,3</td><td class="tm-c">67</td></tr><tr><td>5 → 6</td><td class="tm-c">99,90</td><td class="tm-c">119 877</td><td class="tm-c">260,2</td><td class="tm-c">100</td></tr><tr><td>6 → 7</td><td class="tm-c">149,85</td><td class="tm-c">179 816</td><td class="tm-c">410,1</td><td class="tm-c">150</td></tr><tr><td>7 → 8</td><td class="tm-c">224,77</td><td class="tm-c">269 724</td><td class="tm-c">634,8</td><td class="tm-c">224</td></tr><tr><td>8 → 9</td><td class="tm-c">337,16</td><td class="tm-c">404 588</td><td class="tm-c">972,0</td><td class="tm-c">338</td></tr>
+</table>
+<p class="tm-foot">* Mô phỏng giả định chủ nhặt ~300 KN/giờ. Đuôi 2 bị kinh nghiệm kéo dài (cày lv 1 → 18); đuôi 3 ngắn hơn nhờ phút dư. Từ đuôi 4 thời gian quyết định. Phần so sánh công thức bên dưới giữ lại để tham khảo.</p>
+<p>So sánh các công thức nhận kinh nghiệm. Kéo thanh trượt để thấy đồ thị đổi ngay.</p>
+
+<h3>Đại số</h3>
+<div class="xp-f">
+Ký hiệu: <span class="v">x</span> = kinh nghiệm của một hạt chủ nhặt · <span class="v">L</span> = level hiện tại · <span class="v">n</span> = số đuôi · <span class="v">k</span> = số quái đã giết.<br>
+Dạng chung: <b>nhận mỗi hạt</b> g = x · n<sup>a</sup> · L<sup>b</sup> &nbsp;·&nbsp; <b>cần để lên level</b> N(L) = 9 · L<sup>c</sup><br>
+Mỗi hạt cho thêm khoảng <b>ΔL ≈ g / N(L) = (x · n<sup>a</sup> / 9) · L<sup>b − c</sup></b> level.<br>
+Giải ra, sau k quái: <b>L(k) ∝ k<sup>1 / (1 + c − b)</b></sup> &nbsp;→&nbsp; chỉ cần nhìn <b>c − b</b>:
+</div>
+<table>
+<tr><th>c − b</th><th>Dạng tăng</th><th>Ý nghĩa</th></tr>
+<tr><td>0</td><td>L ∝ k (đường thẳng)</td><td>Mỗi quái luôn cho cùng số level, dù level cao hay thấp. Không bao giờ chậm lại.</td></tr>
+<tr><td>1</td><td>L ∝ √k (căn bậc hai)</td><td>Muốn gấp đôi level phải giết gấp 4 lần. Chậm dần — giống người chơi vanilla.</td></tr>
+<tr><td>2</td><td>L ∝ ∛k (căn bậc ba)</td><td>Muốn gấp đôi level phải giết gấp 8 lần. Rất chậm ở level cao.</td></tr>
+</table>
+<table>
+<tr><th>Công thức</th><th>Nhận mỗi hạt</th><th>Cần để lên level</th><th>a, b, c</th><th>Dạng tăng</th></tr>
+<tr><td><b style="color:#e06c6c">A. Bạn đề xuất</b></td><td>x · L · n</td><td>9 · L</td><td>1, 1, 1</td><td>thẳng — không chậm lại</td></tr>
+<tr><td><b style="color:#5fcf80">B. Chỉ nhân đuôi</b></td><td>x · n</td><td>9 · L</td><td>1, 0, 1</td><td>căn bậc hai</td></tr>
+<tr><td><b style="color:#5ec8f2">C. Nhân đuôi, đường cong dốc</b></td><td>x · n</td><td>9 · L²</td><td>1, 0, 2</td><td>căn bậc ba</td></tr>
+<tr><td><b style="color:#c38bf0">D. Tuỳ chỉnh</b></td><td>x · n<sup>a</sup> · L<sup>b</sup></td><td>9 · L<sup>c</sup></td><td>bạn chọn</td><td>theo c − b</td></tr>
+</table>
+
+<div class="note"><strong>Hệ quả:</strong> chỉ hiệu <b>c − b</b> quyết định tốc độ. Vì vậy "giữ × L nhưng đổi cần 9 · L²" (1, 1, 2) cho tốc độ <b>y hệt B</b> (1, 0, 1) — chỉ khác con số hiển thị to hơn. Nhân thêm L ở phần nhận phải bù bằng thêm một bậc L ở phần cần.</div>
+<h3>Thử số</h3>
+<div class="xp-ctl">
+  <label>Kinh nghiệm mỗi quái x = <b id="xp-x-v"></b><input type="range" id="xp-x" min="1" max="50" value="5"></label>
+  <label>Số đuôi cố định n = <b id="xp-n-v"></b><input type="range" id="xp-n" min="1" max="9" value="5"></label>
+  <label>Số quái giết tối đa = <b id="xp-k-v"></b><input type="range" id="xp-k" min="100" max="20000" step="100" value="3000"></label>
+  <label>Tốc độ giết (quái / giờ thật) = <b id="xp-r-v"></b><input type="range" id="xp-r" min="10" max="600" step="10" value="60"></label>
+  <label class="xp-chk"><input type="checkbox" id="xp-auto" checked> Đuôi tự tăng theo khoá level (bỏ qua khoá ngày)</label>
+  <label class="xp-chk"><input type="checkbox" id="xp-log" checked> Trục level theo thang log</label>
+</div>
+<div class="xp-cus">D. Tuỳ chỉnh:
+  <label>a <input type="number" id="xp-a" value="1" step="0.5" min="0" max="3"></label>
+  <label>b <input type="number" id="xp-b" value="1" step="0.5" min="0" max="3"></label>
+  <label>c <input type="number" id="xp-c" value="1.5" step="0.5" min="0" max="4"></label>
+  <span id="xp-cus-msg"></span>
+</div>
+<div class="xp-legend" id="xp-legend"></div>
+<svg id="xp-chart" viewBox="0 0 960 440" role="img" aria-label="Đồ thị level theo số quái giết"></svg>
+<p class="tm-foot">Đường ngang nét đứt: mốc level mọc đuôi (18 → 81) và level 892 = đủ 891 điểm để max cả 9 nhánh. Bấm vào chú thích để ẩn/hiện đường.</p>
+
+<h3>Cần giết bao nhiêu quái để đạt mốc</h3>
+<table id="xp-tbl"></table>
+<p class="tm-foot">Mô phỏng từng quái một, bắt đầu từ level 1 với 0 kinh nghiệm. "—" = chưa tới trong giới hạn số quái. Giờ thật tính theo tốc độ giết ở trên. Chưa tính Mending và nguồn kinh nghiệm khác ngoài giết quái. Khi bật "đuôi tự tăng", khoá ngày bị bỏ qua — thực tế đuôi 9 cần ít nhất 108 ngày Minecraft (36 giờ thật).</p>
+</section>
+
+<section id="s20"><h2>20. Bản đồ logic 3D — chỗ các luật chạm nhau <span class="tag">đang bàn</span></h2>
+<p>Mạng lập phương 6×6×6, chia đáy thành <b>9 ô 2×2</b> — mỗi ô là một nhóm luật (tên ghi dưới đáy). <b>Độ cao</b> là trạng thái: tầng dưới đã chốt, tầng 5 đang bàn, tầng trên cùng còn mở. Đường vàng nét đứt là <b>4 đường chéo chính</b> của khối. Mỗi <b>khối nhỏ</b> là một luật, khối càng to càng nối với nhiều luật. <b>Kéo chuột</b> để xoay, <b>lăn chuột</b> để phóng to, <b>bấm vào khối</b> để xem chi tiết.</p>
+<div class="lg-bar">
+  <span class="lg-k"><i style="background:#5fcf80"></i>Đã chốt</span>
+  <span class="lg-k"><i style="background:#e8893c"></i>Đang bàn</span>
+  <span class="lg-k"><i style="background:#e06c6c"></i>Còn mở</span>
+  <span class="lg-k"><i class="ln"></i>Ảnh hưởng</span>
+  <span class="lg-k"><i class="ln x"></i>Va chạm / rủi ro</span>
+  <span class="lg-k"><i class="ln o"></i>Câu hỏi treo</span>
+</div>
+<div class="tm-bar">
+  <button type="button" id="lg-rot">⏸ Dừng xoay</button>
+  <button type="button" id="lg-hot">Chỉ hiện va chạm và câu treo</button>
+  <button type="button" id="lg-reset">Về góc nhìn ban đầu</button>
+  <span id="lg-stat" class="tm-foot"></span>
+</div>
+<div id="lg-box"><canvas id="lg-cv"></canvas><div id="lg-groups"></div></div>
+<div id="lg-info" class="note">Bấm vào một khối để xem luật đó nối với những luật nào.</div>
+<h3>Điểm nóng — luật nối nhiều nhất</h3>
+<table id="lg-hotlist"></table>
+<p class="tm-foot">Bản đồ do Claude cập nhật theo tài liệu thiết kế <code>DESIGN_DUOI_CAO.md</code>. Khi chốt luật mới, nhờ Claude thêm nút và đường nối.</p>
 </section>
 
 <footer>
@@ -619,45 +807,305 @@ secs.forEach(s=>obs.observe(s));
 
 <script>
 (function(){
-  var KEY='foxwiki.skills.v1';
-  var DEF=[{"name": "Sức sống hoang dã", "br": "Sinh lực", "th": 11, "eff": "Ăn thịt hồi máu gấp đôi; ngoài chiến đấu tự hồi 1 tim mỗi 10 giây."}, {"name": "Bước chân sương", "br": "Nhanh nhẹn", "th": 11, "eff": "Đi không tiếng động: không kích hoạt sculk, không giẫm hỏng ruộng, không đánh thức mob."}, {"name": "Mũi thính", "br": "Giác quan", "th": 22, "eff": "Đánh hơi quái trong 16 block, làm chúng phát sáng vài giây cho chủ thấy."}, {"name": "Liếm vết thương", "br": "Hồi phục", "th": 22, "eff": "Khi chủ máu thấp và đứng gần: chủ được Hồi máu I vài giây. Có hồi chiêu."}, {"name": "Lông dày", "br": "Phòng thủ", "th": 33, "eff": "Không lún bột tuyết, không bị đóng băng; giảm sát thương lửa và dung nham."}, {"name": "Vồ chí mạng", "br": "Sức mạnh", "th": 33, "eff": "Cú vồ mồi gây ×1,5 sát thương và làm chậm mục tiêu."}, {"name": "Hồ hoả (kitsunebi)", "br": "Năng lượng", "th": 44, "eff": "Bắn ngọn lửa ma xanh: gây sát thương và đốt cháy. Tốn năng lượng."}, {"name": "Sinh nở", "br": "Thân mật", "th": 44, "eff": "Mở phối giống kitsune: cả hai ≥ 3 đuôi, hồi chiêu = đuôi × 3 ngày."}, {"name": "Tha mồi", "br": "Mang vác", "th": 55, "eff": "Tự nhặt vật phẩm rơi quanh chủ, cất vào túi của kitsune."}, {"name": "Thanh tẩy", "br": "Hồi phục", "th": 55, "eff": "Xoá hiệu ứng xấu kitsune vừa nhận (bay lên do shulker, chậm, độc, héo…). Có hồi chiêu."}, {"name": "Lá chắn đuôi", "br": "Phòng thủ", "th": 66, "eff": "Chặn đạn bay vào chủ (mũi tên, cầu lửa…) khi đứng gần chủ."}, {"name": "Đồng tâm", "br": "Thân mật", "th": 66, "eff": "Gánh một phần sát thương chủ nhận khi ở gần."}, {"name": "Ngọc tinh tú (hoshi no tama)", "br": "Sinh lực", "th": 77, "eff": "Chủ nhận đòn chí mạng → kitsune hiến 1 đuôi cứu chủ như vật tổ. Mất đuôi theo luật mất đuôi."}, {"name": "Thiên nhãn", "br": "Giác quan", "th": 77, "eff": "Chủ có Nhìn đêm khi ở gần; mọi sinh vật trong 32 block phát sáng xuyên tường."}, {"name": "Thiên phi", "br": "Nhanh nhẹn", "th": 88, "eff": "Bay theo chủ khi chủ lượn elytra, đang rơi hoặc đứng giữa không trung — không cần chỗ đáp."}, {"name": "Ảo ảnh phân thân", "br": "Năng lượng", "th": 88, "eff": "Tạo 2–3 phân thân ảo; quái nhắm vào phân thân thay vì chủ."}, {"name": "Giữ của", "br": "Mang vác", "th": 99, "eff": "Khi chủ chết, kitsune ngậm giữ đồ rơi và trả lại khi chủ quay về."}, {"name": "Thiên hồ giáng thế", "br": "Sức mạnh", "th": 99, "eff": "Biến hình to lớn trong thời gian ngắn; máu và sát thương tăng mạnh."}];
-  var rows=[].slice.call(document.querySelectorAll('#s18 tr[data-id]'));
-  function tier(t){t=+t;return t<=33?'foxy':(t<=66?'kitsu':'godly')}
-  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
-  function save(){var d={};rows.forEach(function(r){d[r.dataset.id]=get(r)});try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){msg('Không lưu được trong trình duyệt này')}}
-  function msg(t){var m=document.getElementById('sk-msg');m.textContent=t;clearTimeout(msg._t);msg._t=setTimeout(function(){m.textContent=''},2500)}
-  function q(r,c){return r.querySelector(c)}
-  function get(r){return {keep:q(r,'.sk-keep').checked,name:q(r,'.sk-f-name').value,eff:q(r,'.sk-f-eff').value,br:q(r,'.sk-f-br').value,th:+q(r,'.sk-f-th').value,note:q(r,'.sk-f-note').value}}
-  function set(r,v){q(r,'.sk-keep').checked=!!v.keep;q(r,'.sk-f-name').value=v.name||'';q(r,'.sk-f-eff').value=v.eff||'';q(r,'.sk-f-br').value=v.br;q(r,'.sk-f-th').value=String(v.th);q(r,'.sk-f-note').value=v.note||''}
-  function refresh(){
-    var c={foxy:0,kitsu:0,godly:0},k=0,br={};
-    rows.forEach(function(r){var v=get(r),t=tier(v.th);c[t]++;if(v.keep)k++;br[v.br]=(br[v.br]||0)+1;
-      q(r,'.sk-tcell').innerHTML='<span class="sk-tier t-'+t+'">'+t+'</span>';r.classList.toggle('tm-on',v.keep)});
-    var miss=[].slice.call(q(rows[0],'.sk-f-br').options).map(function(o){return o.value}).filter(function(b){return !br[b]});
-    var hasBirth=rows.some(function(r){return /sinh n\u1edf/i.test(get(r).name)});
-    document.getElementById('sk-sum').innerHTML='Giữ <b>'+k+'/18</b> · foxy <b>'+c.foxy+'</b> · kitsu <b>'+c.kitsu+'</b> · godly <b>'+c.godly+'</b>'
-      +(miss.length?' · <span style="color:var(--warn)">nhánh chưa có skill: '+miss.join(', ')+'</span>':'')
-      +(hasBirth?'':' · <span style="color:var(--warn)">thiếu skill Sinh nở</span>');
+  var KEY='foxwiki.skills54.v2',OLDKEY='__none__';
+  var DEF=[{"id": "1-foxy-1", "old": "f1", "name": "Sức sống hoang dã", "tier": "foxy", "br": "Sinh lực", "th": 11, "eff": "Ăn thịt hồi máu gấp đôi; ngoài chiến đấu tự hồi 1 tim mỗi 10 giây.", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "1-foxy-2", "name": "", "tier": "foxy", "br": "Sinh lực", "th": 22, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "1-foxy-3", "name": "", "tier": "foxy", "br": "Sinh lực", "th": 33, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "1-kitsy-1", "name": "", "tier": "kitsy", "br": "Sinh lực", "th": 44, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "1-kitsy-2", "name": "", "tier": "kitsy", "br": "Sinh lực", "th": 66, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "1-godzy-1", "old": "g1", "name": "Ngọc tinh tú (hoshi no tama)", "tier": "godzy", "br": "Sinh lực", "th": 77, "eff": "Chủ nhận đòn chí mạng → kitsune hiến 1 đuôi cứu chủ như vật tổ. Mất đuôi theo luật mất đuôi.", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "2-foxy-1", "old": "f4", "name": "Liếm vết thương", "tier": "foxy", "br": "Hồi phục", "th": 22, "eff": "Khi chủ máu thấp và đứng gần: chủ được Hồi máu I vài giây. Có hồi chiêu.", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "2-foxy-2", "name": "", "tier": "foxy", "br": "Hồi phục", "th": 22, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "2-foxy-3", "name": "", "tier": "foxy", "br": "Hồi phục", "th": 33, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "2-kitsy-1", "old": "k3", "name": "Thanh tẩy", "tier": "kitsy", "br": "Hồi phục", "th": 55, "eff": "Xoá hiệu ứng xấu kitsune vừa nhận (bay lên do shulker, chậm, độc, héo…). Có hồi chiêu.", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "2-kitsy-2", "name": "", "tier": "kitsy", "br": "Hồi phục", "th": 66, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "2-godzy-1", "name": "", "tier": "godzy", "br": "Hồi phục", "th": 88, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "3-foxy-1", "name": "", "tier": "foxy", "br": "Năng lượng", "th": 11, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "3-foxy-2", "name": "", "tier": "foxy", "br": "Năng lượng", "th": 22, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "3-foxy-3", "name": "", "tier": "foxy", "br": "Năng lượng", "th": 33, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "3-kitsy-1", "old": "k1", "name": "Hồ hoả (kitsunebi)", "tier": "kitsy", "br": "Năng lượng", "th": 44, "eff": "Bắn ngọn lửa ma xanh: gây sát thương và đốt cháy. Tốn năng lượng.", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "3-kitsy-2", "name": "", "tier": "kitsy", "br": "Năng lượng", "th": 66, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "3-godzy-1", "old": "g4", "name": "Ảo ảnh phân thân", "tier": "godzy", "br": "Năng lượng", "th": 88, "eff": "Tạo 2–3 phân thân ảo; quái nhắm vào phân thân thay vì chủ.", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "4-foxy-1", "old": "f5", "name": "Lông dày", "tier": "foxy", "br": "Phòng thủ", "th": 33, "eff": "Không lún bột tuyết, không bị đóng băng; giảm sát thương lửa và dung nham.", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "4-foxy-2", "name": "", "tier": "foxy", "br": "Phòng thủ", "th": 22, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "4-foxy-3", "name": "", "tier": "foxy", "br": "Phòng thủ", "th": 33, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "4-kitsy-1", "old": "k5", "name": "Lá chắn đuôi", "tier": "kitsy", "br": "Phòng thủ", "th": 66, "eff": "Chặn đạn bay vào chủ (mũi tên, cầu lửa…) khi đứng gần chủ.", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "4-kitsy-2", "name": "", "tier": "kitsy", "br": "Phòng thủ", "th": 66, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "4-godzy-1", "name": "", "tier": "godzy", "br": "Phòng thủ", "th": 88, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "5-foxy-1", "old": "f6", "name": "Vồ chí mạng", "tier": "foxy", "br": "Sức mạnh", "th": 33, "eff": "Cú vồ mồi gây ×1,5 sát thương và làm chậm mục tiêu.", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "5-foxy-2", "name": "", "tier": "foxy", "br": "Sức mạnh", "th": 22, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "5-foxy-3", "name": "", "tier": "foxy", "br": "Sức mạnh", "th": 33, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "5-kitsy-1", "name": "", "tier": "kitsy", "br": "Sức mạnh", "th": 44, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "5-kitsy-2", "name": "", "tier": "kitsy", "br": "Sức mạnh", "th": 66, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "5-godzy-1", "old": "g6", "name": "Thiên hồ giáng thế", "tier": "godzy", "br": "Sức mạnh", "th": 99, "eff": "Biến hình to lớn trong thời gian ngắn; máu và sát thương tăng mạnh.", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "6-foxy-1", "old": "f2", "name": "Bước chân sương", "tier": "foxy", "br": "Nhanh nhẹn", "th": 11, "eff": "Đi không tiếng động: không kích hoạt sculk, không giẫm hỏng ruộng, không đánh thức mob.", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "6-foxy-2", "name": "", "tier": "foxy", "br": "Nhanh nhẹn", "th": 22, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "6-foxy-3", "name": "", "tier": "foxy", "br": "Nhanh nhẹn", "th": 33, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "6-kitsy-1", "name": "", "tier": "kitsy", "br": "Nhanh nhẹn", "th": 44, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "6-kitsy-2", "name": "", "tier": "kitsy", "br": "Nhanh nhẹn", "th": 66, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "6-godzy-1", "old": "g3", "name": "Thiên phi", "tier": "godzy", "br": "Nhanh nhẹn", "th": 88, "eff": "Bay theo chủ khi chủ lượn elytra, đang rơi hoặc đứng giữa không trung — không cần chỗ đáp.", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "7-foxy-1", "old": "f3", "name": "Mũi thính", "tier": "foxy", "br": "Giác quan", "th": 22, "eff": "Đánh hơi quái trong 16 block, làm chúng phát sáng vài giây cho chủ thấy.", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "7-foxy-2", "name": "", "tier": "foxy", "br": "Giác quan", "th": 22, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "7-foxy-3", "name": "", "tier": "foxy", "br": "Giác quan", "th": 33, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "7-kitsy-1", "name": "", "tier": "kitsy", "br": "Giác quan", "th": 44, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "7-kitsy-2", "name": "", "tier": "kitsy", "br": "Giác quan", "th": 66, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "7-godzy-1", "old": "g2", "name": "Thiên nhãn", "tier": "godzy", "br": "Giác quan", "th": 77, "eff": "Chủ có Nhìn đêm khi ở gần; mọi sinh vật trong 32 block phát sáng xuyên tường.", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "8-foxy-1", "name": "", "tier": "foxy", "br": "Thân mật", "th": 11, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "8-foxy-2", "name": "", "tier": "foxy", "br": "Thân mật", "th": 22, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "8-foxy-3", "name": "", "tier": "foxy", "br": "Thân mật", "th": 33, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "8-kitsy-1", "old": "k2", "name": "Sinh nở", "tier": "kitsy", "br": "Thân mật", "th": 44, "eff": "Mở phối giống kitsune: cả hai ≥ 3 đuôi, hồi chiêu = đuôi × 3 ngày.", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "8-kitsy-2", "old": "k6", "name": "Đồng tâm", "tier": "kitsy", "br": "Thân mật", "th": 66, "eff": "Gánh một phần sát thương chủ nhận khi ở gần.", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "8-godzy-1", "name": "", "tier": "godzy", "br": "Thân mật", "th": 88, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "9-foxy-1", "name": "", "tier": "foxy", "br": "Mang vác", "th": 11, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "9-foxy-2", "name": "", "tier": "foxy", "br": "Mang vác", "th": 22, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "9-foxy-3", "name": "", "tier": "foxy", "br": "Mang vác", "th": 33, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "9-kitsy-1", "old": "k4", "name": "Tha mồi", "tier": "kitsy", "br": "Mang vác", "th": 55, "eff": "Tự nhặt vật phẩm rơi quanh chủ, cất vào túi của kitsune.", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "9-kitsy-2", "name": "", "tier": "kitsy", "br": "Mang vác", "th": 66, "eff": "", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}, {"id": "9-godzy-1", "old": "g5", "name": "Giữ của", "tier": "godzy", "br": "Mang vác", "th": 99, "eff": "Khi chủ chết, kitsune ngậm giữ đồ rơi và trả lại khi chủ quay về.", "keep": false, "note": "", "stats": [{"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": true}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}, {"name": "", "base": "", "unit": "", "lab": "+0,9", "main": false}]}];
+  function blank(){return DEF.map(function(n){var t=JSON.parse(JSON.stringify(n));t.name='';t.eff='';t.note='';t.keep=false;t.stats.forEach(function(x){x.name='';x.base='';x.unit=''});return t})}
+  var BR=["Sinh lực", "Hồi phục", "Năng lượng", "Phòng thủ", "Sức mạnh", "Nhanh nhẹn", "Giác quan", "Thân mật", "Mang vác"];
+  var TIERS=['foxy','kitsy','godzy'],TH={foxy:[0],kitsy:[30],godzy:[60]};DEF.forEach(function(n){if(TH[n.tier])n.th=TH[n.tier][0]});
+  var COL={foxy:'#e8893c',kitsy:'#5ec8f2',godzy:'#c38bf0'};
+  var LB=['+0,9','+9%','−9%','cố định','+1 mỗi 2 ô','+1 mỗi 3 ô'];
+  var $=function(i){return document.getElementById(i)};
+  function clone(o){return JSON.parse(JSON.stringify(o))}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var D;try{D=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){D=null}
+  if(Array.isArray(D))D.forEach(function(n){if(n.tier==='godly')n.tier='godzy';if(typeof n.id==='string')n.id=n.id.replace('godly','godzy')});
+  if(!Array.isArray(D)||D.length!==54){D=blank();
+    // chuyển dữ liệu cũ (bản 18 skill) nếu có
+    try{var O=JSON.parse(localStorage.getItem(OLDKEY)||'null');if(Array.isArray(O))O.forEach(function(o){var t=D.filter(function(n){return n.old===o.id})[0];if(!t)return;
+      ['name','eff','note','keep'].forEach(function(k){if(o[k]!==undefined)t[k]=o[k]});if(Array.isArray(o.stats))o.stats.forEach(function(s,i){if(t.stats[i]){t.stats[i].name=s.name||'';t.stats[i].base=s.base||'';t.stats[i].unit=s.unit||'';t.stats[i].lab=s.lab||'+0,9'}})})}catch(e){}}
+  D.forEach(function(n){n.th=TH[n.tier]?TH[n.tier][0]:n.th});
+  var NKEY='foxwiki.branchnames.v1',BRN;try{BRN=JSON.parse(localStorage.getItem(NKEY)||'null')}catch(e){BRN=null}
+  if(!Array.isArray(BRN)||BRN.length!==9)BRN=BR.slice();
+  function bn(b){var i=BR.indexOf(b);return (i>=0&&BRN[i])?BRN[i]:b}
+  function saveN(){try{localStorage.setItem(NKEY,JSON.stringify(BRN))}catch(e){}}
+  var IKEY='foxwiki.branchinfo.v1',BI;try{BI=JSON.parse(localStorage.getItem(IKEY)||'null')}catch(e){BI=null}
+  if(!Array.isArray(BI)||BI.length!==9)BI=[{},{},{},{},{},{},{},{},{}];
+  function saveI(){try{localStorage.setItem(IKEY,JSON.stringify(BI))}catch(e){}}
+  var BT=document.getElementById('br-tbl'),DEFHTML=[];
+  if(BT)[].slice.call(BT.rows).slice(1).forEach(function(r,i){DEFHTML[i]=[r.cells[2].innerHTML,r.cells[3].innerHTML]});
+  function bmsg(t){var m=$('br-msg');if(!m)return;m.textContent=t;clearTimeout(bmsg._t);bmsg._t=setTimeout(function(){m.textContent=''},2500)}
+  function syncTable(){if(!BT)return;[].slice.call(BT.rows).slice(1).forEach(function(r,i){
+    var c1=r.cells[1];if(document.activeElement!==c1)c1.innerHTML='<strong>'+esc(BRN[i]||BR[i])+'</strong>';
+    [2,3].forEach(function(k){var c=r.cells[k],key=k===2?'attr':'eff';if(document.activeElement===c)return;
+      if(BI[i][key]!=null){c.textContent=BI[i][key];c.classList.add('br-ed')}else{c.innerHTML=DEFHTML[i][k-2];c.classList.remove('br-ed')}});
+  })}
+  if(BT)[].slice.call(BT.rows).slice(1).forEach(function(r,i){
+    [1,2,3].forEach(function(k){var c=r.cells[k];c.setAttribute('contenteditable','true');c.spellcheck=false;var old='';
+      c.addEventListener('focus',function(){old=c.innerText.trim();if(k===1)c.textContent=old});
+      c.addEventListener('keydown',function(e){if(e.key==='Enter'&&k===1){e.preventDefault();c.blur()}if(e.key==='Escape'){c.textContent=old;c.blur()}});
+      c.addEventListener('blur',function(){var v=c.innerText.replace(/\s+\n/g,'\n').trim();
+        if(k===1){if(!v){syncTable();return}
+          if(BRN.some(function(x,j){return j!==i&&x.toLowerCase()===v.toLowerCase()})){bmsg('Trùng tên với nhánh khác');syncTable();return}
+          if(v!==BRN[i]){BRN[i]=v;saveN();render();panel();bmsg('Đã lưu')}syncTable();return}
+        var key=k===2?'attr':'eff',defT=(function(){var d=document.createElement('div');d.innerHTML=DEFHTML[i][k-2];return d.innerText.trim()})();
+        if(v===old){syncTable();return}
+        if(!v||v===defT){delete BI[i][key]}else{BI[i][key]=v}saveI();syncTable();bmsg('Đã lưu')});
+    })});
+  if($('br-reset'))$('br-reset').onclick=function(){if(!confirm('Đưa bảng 9 nhánh (tên, attribute, tác dụng) về bản gốc?'))return;BI=[{},{},{},{},{},{},{},{},{}];saveI();BRN=BR.slice();saveN();syncTable();render();panel();bmsg('Đã khôi phục')};
+  var sel=null;
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){msg('Không lưu được trong trình duyệt này')}}
+  function msg(t){var m=$('st-msg');m.textContent=t;clearTimeout(msg._t);msg._t=setTimeout(function(){m.textContent=''},2500)}
+  function byId(id){for(var i=0;i<D.length;i++)if(D[i].id===id)return D[i];return null}
+  function render(){
+    var h='';
+    BR.forEach(function(b){var list=D.filter(function(n){return n.br===b});var named=list.filter(function(n){return n.name}).length;
+      h+='<div class="st-row"><div class="st-rh"><input class="st-brname" data-b="'+BR.indexOf(b)+'" value="'+esc(bn(b))+'" title="Bấm để đổi tên nhánh" aria-label="tên nhánh"><span>'+named+'/6 đã đặt tên'+(bn(b)!==b?' · gốc: '+esc(b):'')+'</span></div><div class="st-cards">';
+      list.forEach(function(n){var cls='st-node t-'+n.tier+(n.id===sel?' sel':'')+(sel&&n.id!==sel?' dim':'')+(n.name?'':' st-blank');
+        var filled=n.stats.filter(function(s){return s.name||s.base}).length;
+        h+='<button type="button" class="'+cls+'" data-id="'+n.id+'"><span class="st-nm">'+(n.keep?'✓ ':'')+(n.name?esc(n.name):'+ ô trống')+'</span>'
+          +'<span class="st-meta"><span class="sk-tier t-'+n.tier+'">'+n.tier+'</span> ≥'+n.th+' · '+filled+'/'+n.stats.length+' chỉ số'+(n.note?' · ✎':'')+'</span></button>'});
+      h+='</div></div>'});
+    $('st-cols').innerHTML=h;
+    [].slice.call($('st-cols').querySelectorAll('.st-brname')).forEach(function(el){
+      el.addEventListener('keydown',function(e){if(e.key==='Enter'){el.blur()}if(e.key==='Escape'){el.value=BRN[+el.dataset.b];el.blur()}});
+      el.addEventListener('change',function(){var v=el.value.trim();var i=+el.dataset.b;if(!v){el.value=BRN[i];return}
+        var dup=BRN.some(function(x,j){return j!==i&&x.trim().toLowerCase()===v.toLowerCase()});if(dup){msg('Trùng tên với nhánh khác');el.value=BRN[i];return}
+        BRN[i]=v;saveN();syncTable();render();panel();msg('Đã đổi tên nhánh')})});
+    [].slice.call($('st-cols').querySelectorAll('.st-node')).forEach(function(b){b.onclick=function(){sel=(sel===b.dataset.id)?null:b.dataset.id;render();panel()}});
+    summary();
   }
-  var d=load();
-  rows.forEach(function(r,i){var base=DEF[i];var v=d[r.dataset.id];set(r,v?v:{keep:false,name:base.name,eff:base.eff,br:base.br,th:base.th,note:''});
-    [].slice.call(r.querySelectorAll('input,textarea,select')).forEach(function(el){el.addEventListener(el.tagName==='SELECT'||el.type==='checkbox'?'change':'input',function(){save();refresh()})});
-  });
-  refresh();
-  document.getElementById('sk-copy').addEventListener('click',function(){
-    var L=['# 18 skill đặc biệt — kitsune','','| # | Giữ | Tên | Bậc | Nhánh | Mốc | Tác dụng | Ghi chú |','|---|---|---|---|---|---|---|---|'];
-    rows.forEach(function(r,i){var v=get(r);function c(s){return String(s).replace(/\|/g,'/').replace(/\n/g,' ')}
-      L.push('| '+(i+1)+' | '+(v.keep?'x':' ')+' | '+c(v.name)+' | '+tier(v.th)+' | '+v.br+' | '+v.th+' | '+c(v.eff)+' | '+c(v.note)+' |')});
+  function summary(){
+    var c={foxy:0,kitsy:0,godzy:0},t={foxy:0,kitsy:0,godzy:0},k=0,w=[];
+    D.forEach(function(n){t[n.tier]++;if(n.name)c[n.tier]++;if(n.keep)k++});
+    if(!D.some(function(n){return /sinh nở/i.test(n.name)}))w.push('thiếu skill Sinh nở');
+    var nm={};D.forEach(function(n){if(!n.name)return;var x=n.name.trim().toLowerCase();if(nm[x])w.push('trùng tên: '+esc(n.name));nm[x]=1});
+    $('st-sum').innerHTML='Đã đặt tên <b>'+(c.foxy+c.kitsy+c.godzy)+'/54</b> · foxy <b>'+c.foxy+'/27</b> · kitsy <b>'+c.kitsy+'/18</b> · godzy <b>'+c.godzy+'/9</b> · giữ <b>'+k+'</b>';
+    $('st-warn').innerHTML=w.length?'<div class="note warn" style="margin:6px 0 10px">⚠ '+w.join(' · ')+'</div>':'';
+  }
+  function panel(){
+    var P=$('st-panel');var n=sel&&byId(sel);
+    if(!n){P.classList.add('hide');P.innerHTML='';return}
+    P.classList.remove('hide');
+    var nm=n.stats.filter(function(s){return s.main}).length;
+    var h='<div class="st-ph" style="border-color:'+COL[n.tier]+'"><b style="color:'+COL[n.tier]+'">'+(n.name?esc(n.name):'Ô trống')+'</b><span class="tm-foot">'+esc(bn(n.br))+' · '+n.tier+'</span>'
+      +'<span><button type="button" id="sp-prev">◀ Trước</button> <button type="button" id="sp-next">Sau ▶</button> <button type="button" id="sp-close">Đóng ✕</button></span></div>'
+      +'<div class="st-grid">'
+      +'<label class="st-wide2">Tên<input class="sk-in" id="sp-name" value="'+esc(n.name)+'" placeholder="đặt tên skill…"></label>'
+      +'<label>Bậc<input class="sk-in" value="'+n.tier+'" disabled></label>'
+      +'<label>Dùng được khi nhánh đạt<b style="display:block;padding:4px 0">'+n.th+'–99 điểm</b></label>'
+      +'<label class="st-wide">Tác dụng<textarea class="sk-in" id="sp-eff" placeholder="skill làm gì…">'+esc(n.eff)+'</textarea></label>'
+      +'<div class="st-wide"><div class="st-lb">'+n.stats.length+' chỉ số — <b style="color:var(--accent)">'+nm+' chính</b> + '+(n.stats.length-nm)+' phụ. Nhãn F1: mỗi ô thêm tăng theo nhãn, rồi × cấp</div>'
+      +'<div class="st-stat st-sh"><span></span><span>Tên chỉ số</span><span>Gốc</span><span>Đơn vị</span><span>Nhãn</span></div><div id="sp-stats"></div></div>'
+      +'<label class="st-wide">Ghi chú của bạn<textarea class="sk-in" id="sp-note" placeholder="ý tưởng, cân bằng, câu hỏi…">'+esc(n.note)+'</textarea></label>'
+      +'<label class="xp-chk"><input type="checkbox" id="sp-keep"'+(n.keep?' checked':'')+'> Giữ skill này (đồng ý)</label>'
+      +'<div style="text-align:right;grid-column:span 3"><button type="button" id="sp-clear" class="st-del">Xoá nội dung ô này</button></div>'
+      +'</div>';
+    P.innerHTML=h;
+    function upd(f){return function(){f(this);save();render()}}
+    $('sp-name').oninput=upd(function(el){n.name=el.value;P.querySelector('.st-ph b').textContent=el.value||'Ô trống'});
+    $('sp-eff').oninput=upd(function(el){n.eff=el.value});
+    $('sp-note').oninput=upd(function(el){n.note=el.value});
+    
+    $('sp-keep').onchange=upd(function(el){n.keep=el.checked});
+    var box=$('sp-stats');
+    box.innerHTML=n.stats.map(function(s,i){return '<div class="st-stat'+(s.main?' st-main':'')+'"><span class="st-tag">'+(s.main?'chính':'phụ')+'</span><input class="sk-in" data-k="name" data-i="'+i+'" placeholder="'+(s.main?'chỉ số chính':'chỉ số phụ')+'" value="'+esc(s.name)+'"><input class="sk-in" data-k="base" data-i="'+i+'" placeholder="gốc" value="'+esc(s.base)+'"><input class="sk-in" data-k="unit" data-i="'+i+'" placeholder="đơn vị" value="'+esc(s.unit)+'"><select class="sk-sel" data-k="lab" data-i="'+i+'">'+LB.map(function(l){return '<option'+(l===s.lab?' selected':'')+'>'+l+'</option>'}).join('')+'</select></div>'}).join('');
+    [].slice.call(box.querySelectorAll('[data-k]')).forEach(function(el){el.addEventListener(el.tagName==='SELECT'?'change':'input',function(){var s=n.stats[+el.dataset.i];s[el.dataset.k]=el.value;
+      if(el.dataset.k==='base'&&!s.touched){var v=parseFloat(String(el.value).replace(',','.'));if(!isNaN(v)){s.lab=v<10?'+0,9':'+9%';box.querySelector('select[data-i="'+el.dataset.i+'"]').value=s.lab}}
+      if(el.dataset.k==='lab')s.touched=true;save();render()})});
+    function go(d){var list=[].slice.call(document.querySelectorAll('#st-cols .st-node')).map(function(b){return b.dataset.id});var i=list.indexOf(sel);sel=list[(i+d+list.length)%list.length];render();panel()}
+    $('sp-prev').onclick=function(){go(-1)};$('sp-next').onclick=function(){go(1)};
+    $('sp-close').onclick=function(){sel=null;render();panel()};
+    $('sp-clear').onclick=function(){if(!confirm('Xoá tên, tác dụng, chỉ số và ghi chú của ô này?'))return;n.name='';n.eff='';n.note='';n.keep=false;n.stats.forEach(function(s){s.name='';s.base='';s.unit='';s.lab='+0,9';delete s.touched});save();render();panel();msg('Đã xoá nội dung ô')};
+    place();
+  }
+  var moved=false;
+  function place(){var P=$('st-panel');if(P.classList.contains('hide')||!sel){moved=false;return}if(moved)return;
+    if(P.parentNode!==document.body){document.body.appendChild(P)}P.classList.add('pop');
+    var el=document.querySelector('#st-cols .st-node[data-id="'+sel+'"]');if(!el)return;
+    var r=el.getBoundingClientRect(),vw=document.documentElement.clientWidth,w=Math.min(820,vw-24);P.style.width=w+'px';
+    var left=r.left+r.width/2-w/2;left=Math.max(12,Math.min(left,vw-w-12));
+    P.style.left=(left+window.scrollX)+'px';P.style.top=(r.bottom+window.scrollY+6)+'px';
+    var pr=P.getBoundingClientRect();if(pr.bottom>window.innerHeight){window.scrollBy({top:Math.min(pr.bottom-window.innerHeight+12,r.top-12),behavior:'smooth'})}}
+  window.addEventListener('resize',place);
+  document.addEventListener('pointerdown',function(e){var P=$('st-panel');if(!P.classList.contains('pop'))return;var h=e.target.closest&&e.target.closest('#st-panel .st-ph');if(!h||e.target.closest('button'))return;
+    e.preventDefault();var sx=e.pageX,sy=e.pageY,l0=parseFloat(P.style.left)||0,t0=parseFloat(P.style.top)||0;P.classList.add('drag');
+    function mv(ev){moved=true;var l=l0+ev.pageX-sx,t=t0+ev.pageY-sy,maxL=document.documentElement.scrollWidth-60;l=Math.max(-P.offsetWidth+80,Math.min(l,maxL));t=Math.max(0,t);P.style.left=l+'px';P.style.top=t+'px'}
+    function up(){P.classList.remove('drag');document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up)}
+    document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sel&&!(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))){sel=null;render();panel()}});
+  document.addEventListener('mousedown',function(e){if(!sel)return;var P=$('st-panel');if(P.contains(e.target))return;if(e.target.closest&&e.target.closest('#st-cols .st-node'))return;sel=null;render();panel()});
+  $('st-clear').onclick=function(){if(!confirm('Xoá trắng cả 54 ô? Tên, tác dụng, chỉ số và ghi chú sẽ mất.'))return;D=blank();sel=null;save();render();panel();msg('Đã xoá trắng')};
+  $('st-reset').onclick=function(){if(!confirm('Đưa 54 ô về bản gợi ý? Mọi chỉnh sửa và ghi chú sẽ mất.'))return;D=clone(DEF);sel=null;save();render();panel();msg('Đã khôi phục')};
+  $('st-copy').onclick=function(){
+    var L=['# 9 nhánh thuộc tính',''];if(BT)[].slice.call(BT.rows).slice(1).forEach(function(r,i){L.push((i+1)+'. **'+(BRN[i]||BR[i])+'**'+(BRN[i]!==BR[i]?' (gốc: '+BR[i]+')':'')+' — Attribute: '+r.cells[2].innerText.trim()+' — Tác dụng: '+r.cells[3].innerText.trim())});
+    L.push('','# 54 skill đặc biệt — kitsune (9 nhánh × 3 foxy + 2 kitsy + 1 godzy)','');
+    BR.forEach(function(b){L.push('## '+bn(b)+(bn(b)!==b?' (gốc: '+b+')':''));D.filter(function(n){return n.br===b}).forEach(function(n){
+      var st=n.stats.filter(function(s){return s.name||s.base}).map(function(s){return (s.main?'[chính] ':'[phụ] ')+s.name+' '+s.base+(s.unit?' '+s.unit:'')+' ('+s.lab+')'}).join('; ');
+      L.push('- ['+(n.keep?'x':' ')+'] '+n.tier+' · dùng từ '+n.th+' điểm · **'+(n.name||'(trống)')+'**'+(n.eff?' — '+n.eff.replace(/\n/g,' '):'')+(st?' · Chỉ số: '+st:'')+(n.note?' · Ghi chú: '+n.note.replace(/\n/g,' '):''))});L.push('')});
     var text=L.join('\n');
     function done(){msg('Đã sao chép')}
     function fb(t){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){msg('Không sao chép được')}document.body.removeChild(ta)}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fb(text)})}else{fb(text)}
-  });
-  var only=false;
-  document.getElementById('sk-only').addEventListener('click',function(){only=!only;this.textContent=only?'Hiện tất cả':'Chỉ hiện mục đã giữ';
-    rows.forEach(function(r){r.style.display=(only&&!q(r,'.sk-keep').checked)?'none':''})});
-  document.getElementById('sk-reset').addEventListener('click',function(){if(!confirm('Đưa 18 skill về bản gợi ý? Mọi chỉnh sửa và ghi chú sẽ mất.'))return;
-    rows.forEach(function(r,i){var b=DEF[i];set(r,{keep:false,name:b.name,eff:b.eff,br:b.br,th:b.th,note:''})});save();refresh();msg('Đã khôi phục')});
+  };
+  $('st-brreset').onclick=function(){if(!confirm('Đưa tên 9 nhánh về tên gốc?'))return;BRN=BR.slice();saveN();syncTable();render();panel();msg('Đã về tên gốc')};
+  syncTable();
+  render();
+})();
+</script>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var COL={A:'#e06c6c',B:'#5fcf80',C:'#5ec8f2',D:'#c38bf0'};
+  var NAME={A:'A. Bạn đề xuất',B:'B. Chỉ nhân đuôi',C:'C. Nhân đuôi, đường cong dốc',D:'D. Tuỳ chỉnh'};
+  var off={};
+  var MARKS=[18,27,36,45,54,63,72,81,892];
+  var LCAP=5000;
+  function params(){
+    return {A:[1,1,1],B:[1,0,1],C:[1,0,2],D:[+$('xp-a').value||0,+$('xp-b').value||0,+$('xp-c').value||0]};
+  }
+  function sim(p,x,n0,K,auto){
+    var a=p[0],b=p[1],c=p[2],L=1,xp=0,pts=[[0,1]],hit={},step=Math.max(1,Math.floor(K/400));
+    for(var k=1;k<=K;k++){
+      var n=auto?Math.min(9,Math.max(1,Math.floor(L/9))):n0;
+      xp+=x*Math.pow(n,a)*Math.pow(L,b);
+      var guard=0;
+      while(L<LCAP){var need=9*Math.pow(L,c);if(xp<need)break;xp-=need;L++;if(++guard>100000)break}
+      MARKS.forEach(function(m){if(L>=m&&!(m in hit))hit[m]=k});
+      if(k%step===0||k===K)pts.push([k,L]);
+      if(L>=LCAP){pts.push([k,L]);for(var m2=0;m2<MARKS.length;m2++)if(!(MARKS[m2] in hit))hit[MARKS[m2]]=k;break}
+    }
+    return {pts:pts,hit:hit,end:L};
+  }
+  function draw(){
+    var x=+$('xp-x').value,n=+$('xp-n').value,K=+$('xp-k').value,r=+$('xp-r').value,auto=$('xp-auto').checked,lg=$('xp-log').checked;
+    $('xp-x-v').textContent=x;$('xp-n-v').textContent=auto?n+' (bị bỏ qua)':n;$('xp-k-v').textContent=K.toLocaleString('vi');$('xp-r-v').textContent=r;
+    var P=params(),R={},ymax=1;
+    var d=P.D,e=1+d[2]-d[1];
+    $('xp-cus-msg').textContent='c − b = '+(d[2]-d[1])+(e<=0?' → tăng vọt (bùng nổ)':(e===1?' → thẳng':' → L ∝ k^'+(1/e).toFixed(2)));
+    Object.keys(P).forEach(function(f){R[f]=sim(P[f],x,n,K,auto);if(!off[f])ymax=Math.max(ymax,R[f].end)});
+    ymax=Math.min(Math.max(ymax,100),LCAP);
+    var W=960,H=440,l=62,rr=18,t=16,bt=44,pw=W-l-rr,ph=H-t-bt;
+    function sx(k){return l+pw*k/K}
+    function sy(v){if(lg){return t+ph*(1-Math.log(Math.max(v,1))/Math.log(ymax))}return t+ph*(1-v/ymax)}
+    var s='';
+    // grid
+    var yt=[];if(lg){for(var p=1;p<=ymax;p*=10)yt.push(p)}else{var st=Math.pow(10,Math.floor(Math.log10(ymax)));if(ymax/st<4)st/=2;for(var v=0;v<=ymax;v+=st)yt.push(v)}
+    yt.forEach(function(v){var y=sy(v).toFixed(1);s+='<line x1="'+l+'" x2="'+(W-rr)+'" y1="'+y+'" y2="'+y+'" stroke="#262b38"/><text x="'+(l-8)+'" y="'+(+y+4)+'" text-anchor="end" fill="#8b93a5" font-size="11">'+v.toLocaleString('vi')+'</text>'});
+    for(var i=0;i<=5;i++){var kk=Math.round(K*i/5),X=sx(kk).toFixed(1);s+='<line x1="'+X+'" x2="'+X+'" y1="'+t+'" y2="'+(t+ph)+'" stroke="#262b38"/><text x="'+X+'" y="'+(t+ph+16)+'" text-anchor="middle" fill="#8b93a5" font-size="11">'+kk.toLocaleString('vi')+'</text>'}
+    s+='<text x="'+(l+pw/2)+'" y="'+(H-6)+'" text-anchor="middle" fill="#8b93a5" font-size="11.5">số quái đã giết k</text>';
+    s+='<text transform="translate(14 '+(t+ph/2)+') rotate(-90)" text-anchor="middle" fill="#8b93a5" font-size="11.5">level L</text>';
+    MARKS.forEach(function(m){if(m>ymax)return;var y=sy(m).toFixed(1);s+='<line x1="'+l+'" x2="'+(W-rr)+'" y1="'+y+'" y2="'+y+'" stroke="'+(m===892?'#e0b341':'#4a5166')+'" stroke-dasharray="4 4"/><text x="'+(W-rr-4)+'" y="'+(y-3)+'" text-anchor="end" fill="'+(m===892?'#e0b341':'#6b7387')+'" font-size="10">'+(m===892?'892 · max 9 nhánh':((m===18||m===81)?'lv '+m+' · '+(m/9)+' đuôi':''))+'</text>'});
+    Object.keys(R).forEach(function(f){if(off[f])return;
+      var pts=R[f].pts.map(function(q){return sx(q[0]).toFixed(1)+','+sy(Math.min(q[1],ymax)).toFixed(1)}).join(' ');
+      s+='<polyline points="'+pts+'" fill="none" stroke="'+COL[f]+'" stroke-width="2.2" stroke-linejoin="round"/>'});
+    s+='<rect x="'+l+'" y="'+t+'" width="'+pw+'" height="'+ph+'" fill="none" stroke="#3a4152"/>';
+    $('xp-chart').innerHTML=s;
+    $('xp-legend').innerHTML=Object.keys(COL).map(function(f){return '<span data-f="'+f+'" class="'+(off[f]?'off':'')+'"><i style="background:'+COL[f]+'"></i>'+NAME[f]+' — level '+R[f].end.toLocaleString('vi')+(R[f].end>=LCAP?'+':'')+'</span>'}).join('');
+    [].slice.call($('xp-legend').children).forEach(function(el){el.onclick=function(){off[el.dataset.f]=!off[el.dataset.f];draw()}});
+    var th='<tr><th>Mốc</th>'+Object.keys(R).map(function(f){return '<th style="color:'+COL[f]+'">'+NAME[f]+'</th>'}).join('')+'</tr>';
+    var rows=MARKS.map(function(m){return '<tr><td>'+(m===892?'<b>lv 892</b> · max 9 nhánh':'lv '+m+' · '+(m/9)+' đuôi')+'</td>'+Object.keys(R).map(function(f){var k=R[f].hit[m];if(k===undefined)return '<td class="num">—</td>';var hr=k/r;return '<td class="num'+(m===892&&hr<50?' bad':'')+'">'+k.toLocaleString('vi')+' quái · '+(hr<1?Math.round(hr*60)+' phút':hr.toFixed(hr<10?1:0)+' giờ')+'</td>'}).join('')+'</tr>'}).join('');
+    $('xp-tbl').innerHTML=th+rows;
+  }
+  ['xp-x','xp-n','xp-k','xp-r','xp-auto','xp-log','xp-a','xp-b','xp-c'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});
+  draw();
+})();
+</script>
+
+<script>
+(function(){
+  var G={"duoi": ["Đuôi", "#e8893c"], "dem": ["Bộ đếm", "#a0a8b8"], "kn": ["Level · KN", "#5fcf80"], "tt": ["Thuộc tính", "#7fd1b9"], "skill": ["Skill · bốc thẻ", "#5ec8f2"], "don": ["Cộng dồn · công thức", "#c38bf0"], "thuan": ["Thuần hoá · kitsune", "#f0c05a"], "giong": ["Phối giống", "#f28ab2"], "hk": ["Hư không · dịch chuyển", "#8fa8ff"]},N=[["t_count", "duoi", "chot", "Số đuôi 1–9", "Cáo có 1–9 đuôi. Mỗi đuôi = 1 ô skill = 1 mạng."], ["t_daylock", "duoi", "chot", "Khoá thời gian bậc thang r=1,5", "Bước k → k+1 = 19,73 × 1,5^(k−1) phút chơi; tổng 972 phút tới 9 đuôi (chốt 2026-12-12, thay K2 k×27). Giữ phút dư. Hiển thị song song phút + ngày Minecraft."], ["t_lvlock", "duoi", "chot", "Khoá level 9×n", "Kitsune: đuôi n cần level 9×n. Cáo hoang không cần."], ["t_life", "duoi", "chot", "Đuôi = mạng", "Chết chí mạng khi ≥ 2 đuôi → mất 1 đuôi, sống sót. 1 đuôi → chết thật."], ["t_loss", "duoi", "chot", "Mất ô cuối", "Mất đuôi → mất ô lớn nhất và skill trong ô đó; ô khác không ảnh hưởng."], ["t_totem", "duoi", "chot", "Hiệu ứng vật tổ", "Mỗi lần mất đuôi: xoá hiệu ứng, Hồi máu II 45 s, Hấp thụ II 5 s, Kháng lửa 40 s."], ["t_regrow", "duoi", "chot", "Mọc lại đuôi mất", "Mọc lại theo khoá ngày của bước vừa mất; level đã đủ sẵn."], ["c_age", "dem", "chot", "Tuổi", "Chỉ cho biết đã sống bao lâu, không ảnh hưởng gì."], ["c_afk", "dem", "chot", "Chống treo máy", "Ngày và tuổi chỉ tính khi chủ trong 27 block, thao tác < 9 phút, cùng chiều không gian."], ["x_curve", "kn", "chot", "Đường cong 9×L, trần lv 891", "Level L → L+1 cần 9×L KN. Trần lv 891 (O1: lv 1 có sẵn 1 điểm, mỗi level +1 → 891 điểm = 9 × 99). Chạm trần: ngừng nhận KN, thanh đầy, hiện MAX. Skill kitsy Phá giới hạn (đề xuất): trần lv 900."], ["x_gain", "kn", "chot", "KN nhận = hạt × đuôi × 9", "Chốt 2026-12-12. Không nhân theo level. Kết hợp khoá thời gian r=1,5: từ đuôi 4 thời gian quyết định; chạm trần lv 891 ~150 giờ (giả định 300 KN/giờ)."], ["x_share", "kn", "chot", "Bản sao khi chủ nhặt", "Chủ nhặt hạt → kitsune trong 27 block nhận thêm phần riêng."], ["x_credit", "kn", "chot", "Ghi công như sói", "Kitsune đánh quái → công tính cho chủ → rơi KN và vật phẩm."], ["s_points", "tt", "chot", "1 stat point / level", "Điểm dùng chung, tự chia vào 9 nhánh. Đặt lại toàn bộ điểm (chốt 2026-12-12) chỉ qua vật phẩm + công trình kích hoạt; chi tiết chưa bàn."], ["s_cap", "tt", "chot", "9 nhánh × trần 99", "Tổng 891 điểm để max hết — buộc chọn hướng build."], ["s_mile", "tt", "chot", "Mốc dùng 0 / 30 / 60", "Chốt 2026-12-12: skill dùng được khi nhánh của nó đạt foxy 0, kitsy 30, godzy 60 stat point. Chưa đủ: vẫn bốc, đặt ô được nhưng hoá xám."], ["k_18", "skill", "chot", "54 skill độc lập", "Hướng 1 + mở rộng: 9 nhánh × (3 foxy + 2 kitsy + 1 godzy). Foxy 3 chỉ số (1 chính), kitsy 6 (2 chính), godzy 9 (3 chính)."], ["k_draw", "skill", "chot", "Lên đuôi: bốc 3 chọn 1", "Mỗi lần mọc đuôi hiện 3 skill ngẫu nhiên. Tối đa 8 lần."], ["k_rate", "skill", "chot", "Tỉ lệ 3 : 0,99 : 0,003", "Chốt cách ② (chia lại) 2026-12-12: mỗi thẻ foxy 75,1% · kitsy 24,8% · godzy 0,075%. Godzy gần như chỉ đến từ B2 ở đuôi 9; B1 hiếm khi cần."], ["k_tiers", "skill", "chot", "3 bậc hiếm", "Điều kiện dùng (chốt 2026-12-12): điểm ở nhánh của skill — foxy 0–99, kitsy 30–99, godzy 60–99. Chưa đủ vẫn bốc và đặt ô được, nhưng skill hoá xám, không hoạt động; đủ điểm thì tự bật."], ["k_slots", "skill", "chot", "Số ô = số đuôi", "Ô có thứ tự. Xác nhận xong thì khoá."], ["k_unlock", "skill", "chot", "Ô khoá, mở khi mọc đuôi", "Ô bị khoá; chỉ mở khi mọc đuôi. Lúc mở: dời skill giữa các ô (kèm cấp), đè = xoá skill cũ (popup xác nhận). G1: mọc mới đuôi 9 có popup cảnh báo; thẻ godzy bắt buộc vào ô 9 rồi chốt. V2: mọc lại đuôi đã mất vẫn mở khoá. (2026-12-12)"], ["k_birth", "skill", "chot", "Skill Sinh nở", "Một trong 18. Điều kiện phối giống kitsune."], ["k_fly", "skill", "chot", "Thiên phi (godzy)", "Bay theo chủ. Giải tình huống B5."], ["k_cleanse", "skill", "chot", "Thanh tẩy (kitsy)", "Xoá hiệu ứng xấu vừa nhận. Giải tình huống E1."], ["k_star", "skill", "ban", "Ngọc tinh tú (godzy)", "Hiến 1 đuôi cứu chủ. Nếu hồi chiêu ngắn → chủ gần bất tử."], ["d_mult", "don", "chot", "Cùng ô → lên cấp", "Đặt skill trùng vào cùng ô: cấp 2, cấp 3."], ["d_add", "don", "chot", "Ô khác → cộng", "Đặt skill trùng sang ô khác: cộng theo loại chỉ số."], ["d_cap3", "don", "chot", "Chỉ 1 skill cấp 3", "8 ô còn lại chỉ cấp 1."], ["d_max", "don", "chot", "Nhãn MAX", "Cấp 3 → MAX. Skill bật/tắt → MAX từ đầu, không cộng dồn."], ["d_dup", "don", "chot", "Bản trùng phải bốc lại", "Không có kho dùng lại."], ["d_copies", "don", "chot", "Số bản = ô + cấp − 1 ≤ 8", "Hệ quả: tổ hợp cần quá 8 bản không đạt được."], ["f_val", "don", "chot", "F1: nhãn từng chỉ số", "Mỗi chỉ số của skill gắn nhãn cộng dồn: +0,9 mỗi ô hoặc +9% giá trị hiện tại mỗi ô (mặc định: gốc < 10 → +0,9; gốc ≥ 10 → +9%), rồi × cấp. Chốt 2026-12-12, thay luật +9 cũ."], ["f_dur", "don", "chot", "Thời lượng: nhãn +9%", "Thời lượng: gốc × 1,09^k × cấp (theo F1, nhãn +9%)."], ["f_cd", "don", "chot", "Hồi chiêu: mặc định cố định", "Bộ 5 nhãn F1 đã chốt: hồi chiêu mặc định cố định; skill nào cần thì gắn −9% (gốc × 0,91^k ÷ cấp)."], ["f_p2", "don", "chot", "P2: có cả hai → chờ cố định", "Skill có cả thời lượng và hồi chiêu: hồi chiêu không đổi, chỉ thời lượng tăng."], ["q_unit", "don", "mo", "Đơn vị thời gian", "Giây / phút / ngày tuỳ skill? Skill mạnh cần hồi chiêu dài."], ["m_tame", "thuan", "chot", "Vật phẩm thuần hoá", "Táo vàng 1/9 · chorus 1/3 · táo vàng phù phép 1/1."], ["m_kit", "thuan", "chot", "Kitsune loài riêng", "foxai:kitsune, kế thừa TamableAnimal, chuyển bằng convertTo."], ["m_wild", "thuan", "chot", "Cáo hoang 1–5 đuôi", "Chỉ khoá ngày, tối đa 5, 0 KN. Thuần hoá giữ tuổi và số đuôi."], ["m_owner", "thuan", "chot", "Chủ = ô tin tưởng 0", "Gộp chủ và lòng tin. Ô 1 = bạn."], ["b_tail", "giong", "chot", "Đuôi con", "Bố/mẹ 1 đuôi → con 1. Còn lại ngẫu nhiên [1, min−1]."], ["b_kit", "giong", "chot", "Phối kitsune", "Cả hai ≥ 3 đuôi + có Sinh nở. Mỗi bố mẹ nghỉ đuôi × 27 phút chơi (chốt 2026-12-12). Ăn 3 món thuần hoá."], ["b_baby", "giong", "mo", "Con trưởng thành", "Ở level mọc đuôi tiếp theo: con b đuôi → level 9×(b+1)? Chưa xác nhận."], ["v_rescue", "hk", "chot", "Cứu khỏi hư không", "Nhận sát thương hư không → về trạng thái thường → dịch chuyển về chủ."], ["v_freeze", "hk", "chot", "Chủ vắng → đóng băng", "Chủ thoát game, chờ hồi sinh, khán giả, chunk chưa tải."], ["v_b1", "hk", "mo", "Chủ ở chiều khác", "Kitsune vẫn rơi trên server nhiều người — đóng băng như B2–B4?"]],E=[["t_count", "k_slots", "số ô = số đuôi", "n"], ["t_count", "t_life", "mỗi đuôi là 1 mạng", "n"], ["t_life", "t_loss", "chết → mất đuôi", "n"], ["t_loss", "k_slots", "mất ô cuối", "n"], ["t_loss", "t_totem", "mỗi lần mất", "n"], ["t_loss", "t_regrow", "đuôi mất mọc lại", "n"], ["t_regrow", "t_daylock", "theo khoá thời gian", "n"], ["t_regrow", "k_draw", "mọc lại cũng bốc 3 thẻ", "n"], ["t_regrow", "k_rate", "B2 chỉ cho mọc MỚI đuôi 9 (mọc lại không có) → hết farm", "n"], ["t_daylock", "t_count", "thêm đuôi", "n"], ["t_lvlock", "t_count", "thêm đuôi", "n"], ["x_curve", "t_lvlock", "đủ level mới mọc", "n"], ["x_gain", "x_curve", "tốc độ lên level", "n"], ["x_gain", "s_cap", "chạm trần lv 891 ~150 giờ", "n"], ["x_share", "x_gain", "nguồn KN", "n"], ["x_credit", "x_share", "quái rơi hạt", "n"], ["c_afk", "t_daylock", "chỉ tính ngày khi hoạt động", "n"], ["c_afk", "c_age", "chỉ tính tuổi khi hoạt động", "n"], ["x_curve", "s_points", "mỗi level +1", "n"], ["s_points", "s_cap", "chia vào nhánh", "n"], ["s_cap", "s_mile", "đạt mốc", "n"], ["s_mile", "k_draw", "chưa đủ điểm → hoá xám", "n"], ["k_18", "k_draw", "chậu bốc", "n"], ["k_18", "d_dup", "bể lớn → cộng dồn hiếm (foxy ≥2 lần 17%)", "x"], ["k_rate", "k_draw", "tỉ lệ từng bậc", "n"], ["k_rate", "k_birth", "Sinh nở ~28% con có", "x"], ["k_rate", "k_fly", "Thiên phi ~11% con có", "x"], ["k_tiers", "k_rate", "theo bậc", "n"], ["t_count", "k_draw", "8 lần lên đuôi = 8 lần bốc", "n"], ["k_draw", "d_dup", "bản trùng chỉ từ bốc", "n"], ["d_dup", "d_copies", "đếm bản", "n"], ["d_copies", "d_mult", "giới hạn cấp", "n"], ["d_copies", "d_add", "giới hạn ô", "n"], ["d_mult", "d_cap3", "chặn", "n"], ["d_cap3", "d_max", "cấp 3 = MAX", "n"], ["d_mult", "f_val", "× cấp", "n"], ["d_add", "f_val", "+0,9 hoặc +9% mỗi ô", "n"], ["d_mult", "f_dur", "× cấp", "n"], ["d_add", "f_dur", "+9% mỗi ô", "n"], ["d_mult", "f_cd", "÷ cấp", "n"], ["d_add", "f_cd", "−9% mỗi ô", "n"], ["f_p2", "f_cd", "nhóm có cả hai: hồi chiêu cố định", "n"], ["f_dur", "f_p2", "chỉ thời lượng tăng", "n"], ["f_cd", "q_unit", "hồi chiêu ngắn quá?", "o"], ["k_unlock", "k_slots", "chọn lại", "n"], ["k_unlock", "d_mult", "dời cả ô kèm cấp", "n"], ["k_unlock", "t_regrow", "V2: mọc lại vẫn mở khoá (kể cả sau đuôi 9)", "n"], ["t_loss", "d_cap3", "mất ô cấp 3 = mất cả cấp (dời lên ô đầu để bảo vệ)", "n"], ["k_birth", "b_kit", "điều kiện", "n"], ["k_fly", "v_rescue", "giải B5", "n"], ["k_cleanse", "v_rescue", "giải E1", "n"], ["k_star", "t_loss", "hiến đuôi = mất ô cuối", "n"], ["k_star", "f_cd", "hồi chiêu ngắn → chủ gần bất tử", "x"], ["k_star", "q_unit", "cần đơn vị dài", "o"], ["m_tame", "m_kit", "biến thành", "n"], ["m_wild", "m_kit", "giữ tuổi, đuôi", "n"], ["m_wild", "t_daylock", "chỉ khoá ngày, tối đa 5", "n"], ["m_kit", "m_owner", "có chủ", "n"], ["m_owner", "x_share", "phạm vi 27 block", "n"], ["m_owner", "v_rescue", "về cạnh chủ", "n"], ["m_kit", "t_lvlock", "chỉ kitsune có khoá level", "n"], ["b_tail", "t_count", "số đuôi lúc sinh", "n"], ["b_kit", "b_baby", "sinh con", "n"], ["b_baby", "x_curve", "lớn theo level", "o"], ["v_freeze", "c_afk", "cùng điều kiện chủ vắng", "n"], ["v_b1", "v_freeze", "có đóng băng không?", "o"], ["d_max", "f_val", "bật/tắt không có con số", "n"]];
+  var SC={chot:'#5fcf80',ban:'#e8893c',mo:'#e06c6c'},SN={chot:'Đã chốt',ban:'Đang bàn',mo:'Còn mở'};
+  var SEC={dem:[0,0],kn:[1,0],tt:[2,0],duoi:[0,1],don:[1,1],skill:[2,1],hk:[0,2],thuan:[1,2],giong:[2,2]};
+  var ST=58,B=3*ST;
+  var cv=document.getElementById('lg-cv'),ctx=cv.getContext('2d');
+  var byId={},deg={};N.forEach(function(n,i){byId[n[0]]=i;deg[n[0]]=0});
+  E.forEach(function(e){deg[e[0]]++;deg[e[1]]++});
+  var gk=Object.keys(G),cnt={},P=[];
+  N.forEach(function(n){var g=n[1],s=SEC[g];cnt[g]=cnt[g]||{chot:0,ban:0,mo:0};var lvl,idx;
+    if(n[2]==='chot'){idx=cnt[g].chot++;lvl=Math.min(3,Math.floor(idx/4));idx%=4}else if(n[2]==='ban'){idx=cnt[g].ban++%4;lvl=4}else{idx=cnt[g].mo++%4;lvl=5}
+    var gx=s[0]*2+(idx%2),gz=s[1]*2+Math.floor(idx/2);
+    P.push({x:(gx-2.5)*ST,y:(2.5-lvl)*ST,z:(gz-2.5)*ST,h:7+Math.sqrt(deg[n[0]])*2.6})});
+  var rx=.5,ry=.62,zoom=1,auto=true,hot=false,sel=null,hover=null,goff={},W=0,H=0,proj=[],cy_,sy_,cx_,sx_,F;
+  function resize(){var r=cv.getBoundingClientRect(),dp=window.devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*dp;cv.height=H*dp;ctx.setTransform(dp,0,0,dp,0,0)}
+  function rot(x,y,z){var X=x*cy_-z*sy_,Z=x*sy_+z*cy_,Y=y*cx_-Z*sx_;Z=y*sx_+Z*cx_;return [X,Y,Z]}
+  function pj(x,y,z){var r=rot(x,y,z),s=F/(r[2]+1500);return {x:W/2+r[0]*s,y:H/2+r[1]*s,z:r[2],s:s}}
+  function line(a,b,col,w,alpha,dash){ctx.globalAlpha=alpha;ctx.strokeStyle=col;ctx.lineWidth=w;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
+  function shade(hex,k){var n=parseInt(hex.slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;return 'rgb('+Math.round(r*k)+','+Math.round(g*k)+','+Math.round(b*k)+')'}
+  var FACES=[[[1,0,0],[1,3,7,5],.72],[[-1,0,0],[0,4,6,2],.72],[[0,-1,0],[0,1,5,4],1],[[0,1,0],[2,6,7,3],.45],[[0,0,1],[4,5,7,6],.58],[[0,0,-1],[0,2,3,1],.58]];
+  function visibleNode(i){var n=N[i];if(goff[n[1]])return false;if(hot){if(n[2]!=='chot')return true;return E.some(function(e){return e[3]!=='n'&&(e[0]===n[0]||e[1]===n[0])})}return true}
+  function visibleEdge(e){if(!visibleNode(byId[e[0]])||!visibleNode(byId[e[1]]))return false;return hot?e[3]!=='n':true}
+  function draw(){
+    if(auto&&!drag)ry+=.0025;
+    cy_=Math.cos(ry);sy_=Math.sin(ry);cx_=Math.cos(rx);sx_=Math.sin(rx);F=Math.min(W,H)*2.05*zoom;
+    ctx.clearRect(0,0,W,H);
+    // floor lattice
+    for(var i=0;i<=6;i++){var v=(i-3)*ST,maj=(i%2===0);
+      line(pj(v,B,-B),pj(v,B,B),maj?'#4a5470':'#2a3040',maj?1.3:1,maj?.8:.6);
+      line(pj(-B,B,v),pj(B,B,v),maj?'#4a5470':'#2a3040',maj?1.3:1,maj?.8:.6)}
+    // cube frame
+    var C=[];for(var c=0;c<8;c++)C.push(pj(c&1?B:-B,c&2?B:-B,c&4?B:-B));
+    [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]].forEach(function(e){line(C[e[0]],C[e[1]],'#5b6688',1.4,.75)});
+    // 4 main diagonals
+    [[0,7],[1,6],[2,5],[3,4]].forEach(function(e){line(C[e[0]],C[e[1]],'#e0b341',1,.28,[8,6])});
+    ctx.setLineDash([]);
+    // level ticks on one vertical edge
+    ctx.globalAlpha=.75;ctx.font='10.5px Consolas,monospace';
+    [['Đã chốt',1],['Đang bàn',4],['Còn mở',5]].forEach(function(t){var q=pj(-B,(2.5-t[1])*ST,-B);ctx.fillStyle=t[0]==='Đã chốt'?SC.chot:(t[0]==='Đang bàn'?SC.ban:SC.mo);ctx.fillText('◀ '+t[0],q.x+6,q.y+4)});
+    // sector labels on floor
+    gk.forEach(function(g){if(goff[g])return;var s=SEC[g],q=pj((s[0]*2-2)*ST,B,(s[1]*2-2)*ST);ctx.globalAlpha=.55;ctx.fillStyle=G[g][1];ctx.font='10.5px Consolas,monospace';var t=G[g][0];ctx.fillText(t,q.x-ctx.measureText(t).width/2,q.y+4)});
+    proj=P.map(function(p,i){var q=pj(p.x,p.y,p.z);q.i=i;return q});
+    var nb={};if(sel){nb[sel]=1;E.forEach(function(e){if(e[0]===sel)nb[e[1]]=1;if(e[1]===sel)nb[e[0]]=1})}
+    E.forEach(function(e){if(!visibleEdge(e))return;var a=proj[byId[e[0]]],b=proj[byId[e[1]]];
+      var on=!sel||(e[0]===sel||e[1]===sel);
+      line(a,b,e[3]==='x'?'#e06c6c':(e[3]==='o'?'#e0b341':'#8a93a8'),on&&sel?2.2:1.3,on?(sel?.95:.5):.06,e[3]==='x'?[6,4]:(e[3]==='o'?[2,4]:[]));
+      if(on&&sel){var mx=(a.x+b.x)/2,my=(a.y+b.y)/2,ang=Math.atan2(b.y-a.y,b.x-a.x);ctx.setLineDash([]);ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();
+        ctx.moveTo(mx+Math.cos(ang)*7,my+Math.sin(ang)*7);ctx.lineTo(mx+Math.cos(ang+2.5)*6,my+Math.sin(ang+2.5)*6);ctx.lineTo(mx+Math.cos(ang-2.5)*6,my+Math.sin(ang-2.5)*6);ctx.fill()}});
+    ctx.setLineDash([]);
+    proj.slice().sort(function(a,b){return b.z-a.z}).forEach(function(q){if(!visibleNode(q.i))return;var n=N[q.i],p=P[q.i],hh=p.h;
+      var dim=sel&&!nb[n[0]];ctx.globalAlpha=dim?.13:1;
+      var cs=[];for(var c=0;c<8;c++)cs.push(pj(p.x+(c&1?hh:-hh),p.y+(c&2?hh:-hh),p.z+(c&4?hh:-hh)));
+      FACES.forEach(function(f){var nr=rot(f[0][0],f[0][1],f[0][2]);if(nr[2]>=0)return;var pt=f[1];
+        ctx.fillStyle=shade(G[n[1]][1],f[2]);ctx.beginPath();ctx.moveTo(cs[pt[0]].x,cs[pt[0]].y);for(var k=1;k<4;k++)ctx.lineTo(cs[pt[k]].x,cs[pt[k]].y);ctx.closePath();ctx.fill();
+        ctx.lineWidth=n[0]===sel?2.4:1.4;ctx.strokeStyle=SC[n[2]];ctx.stroke()});
+      q.r=hh*q.s*1.3;
+      if(n[0]===sel||n[0]===hover){ctx.lineWidth=1;ctx.strokeStyle='#fff';ctx.strokeRect(q.x-q.r-3,q.y-q.r-3,2*q.r+6,2*q.r+6)}
+      if(!dim&&(hot||nb[n[0]]||n[0]===hover||deg[n[0]]>=6)){ctx.globalAlpha=1;ctx.font=(n[0]===sel?'bold ':'')+'11.5px Consolas,monospace';ctx.fillStyle='#e6e9ef';ctx.fillText(n[3],q.x+q.r+4,q.y+4)}
+    });
+    ctx.globalAlpha=1;requestAnimationFrame(draw);
+  }
+  function pick(mx,my){var best=null,bd=1e9;proj.forEach(function(q){if(!visibleNode(q.i)||!q.r)return;if(Math.abs(q.x-mx)<q.r+3&&Math.abs(q.y-my)<q.r+3&&q.z<bd){bd=q.z;best=N[q.i][0]}});return best}
+  var drag=false,lx=0,ly=0,moved=0;
+  cv.addEventListener('mousedown',function(e){drag=true;moved=0;lx=e.clientX;ly=e.clientY;cv.classList.add('drag')});
+  window.addEventListener('mouseup',function(e){if(drag&&moved<4){var r=cv.getBoundingClientRect();var id=pick(e.clientX-r.left,e.clientY-r.top);select(id===sel?null:id)}drag=false;cv.classList.remove('drag')});
+  window.addEventListener('mousemove',function(e){var r=cv.getBoundingClientRect();if(drag){var dx=e.clientX-lx,dy=e.clientY-ly;moved+=Math.abs(dx)+Math.abs(dy);ry+=dx*.008;rx=Math.max(-1.5,Math.min(1.5,rx+dy*.008));lx=e.clientX;ly=e.clientY}
+    else if(e.target===cv){hover=pick(e.clientX-r.left,e.clientY-r.top);cv.title=hover?N[byId[hover]][3]:''}});
+  cv.addEventListener('wheel',function(e){e.preventDefault();zoom=Math.max(.4,Math.min(3.5,zoom*(e.deltaY<0?1.1:.9)))},{passive:false});
+  var tch=null;cv.addEventListener('touchstart',function(e){var t=e.touches[0];tch=[t.clientX,t.clientY]},{passive:true});
+  cv.addEventListener('touchmove',function(e){if(!tch)return;e.preventDefault();var t=e.touches[0];ry+=(t.clientX-tch[0])*.008;rx=Math.max(-1.5,Math.min(1.5,rx+(t.clientY-tch[1])*.008));tch=[t.clientX,t.clientY]},{passive:false});
+  function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+  function link(id){var n=N[byId[id]];return '<a data-go="'+id+'">'+esc(n[3])+'</a>'}
+  function tag(t){return t==='x'?' <span style="color:#e06c6c">⚠ va chạm</span>':(t==='o'?' <span style="color:#e0b341">? câu treo</span>':'')}
+  function select(id){sel=id;var box=document.getElementById('lg-info');
+    if(!id){box.innerHTML='Bấm vào một khối để xem luật đó nối với những luật nào.';return}
+    auto=false;document.getElementById('lg-rot').textContent='▶ Xoay tự động';
+    var n=N[byId[id]],out=E.filter(function(e){return e[0]===id}),inn=E.filter(function(e){return e[1]===id});
+    box.innerHTML='<b style="color:'+G[n[1]][1]+'">'+esc(n[3])+'</b> · '+G[n[1]][0]+' · <b class="s-'+n[2]+'">'+SN[n[2]]+'</b> · nối '+deg[id]+' luật<br>'+esc(n[4])
+      +(inn.length?'<div style="margin-top:8px">Chịu ảnh hưởng từ:</div><ul>'+inn.map(function(e){return '<li>'+link(e[0])+' — '+esc(e[2])+tag(e[3])+'</li>'}).join('')+'</ul>':'')
+      +(out.length?'<div style="margin-top:8px">Ảnh hưởng tới (sửa luật này thì phải xem lại):</div><ul>'+out.map(function(e){return '<li>'+link(e[1])+' — '+esc(e[2])+tag(e[3])+'</li>'}).join('')+'</ul>':'');
+    [].slice.call(box.querySelectorAll('[data-go]')).forEach(function(a){a.onclick=function(){select(a.dataset.go)}});
+  }
+  document.getElementById('lg-groups').innerHTML=gk.map(function(k){return '<span data-g="'+k+'"><i style="background:'+G[k][1]+'"></i>'+G[k][0]+'</span>'}).join('');
+  [].slice.call(document.querySelectorAll('#lg-groups span')).forEach(function(s){s.onclick=function(){goff[s.dataset.g]=!goff[s.dataset.g];s.classList.toggle('off')}});
+  document.getElementById('lg-rot').onclick=function(){auto=!auto;this.textContent=auto?'⏸ Dừng xoay':'▶ Xoay tự động'};
+  document.getElementById('lg-hot').onclick=function(){hot=!hot;this.textContent=hot?'Hiện tất cả':'Chỉ hiện va chạm và câu treo'};
+  document.getElementById('lg-reset').onclick=function(){rx=.5;ry=.62;zoom=1;select(null)};
+  var c={chot:0,ban:0,mo:0};N.forEach(function(n){c[n[2]]++});var cx2=E.filter(function(e){return e[3]==='x'}).length,co=E.filter(function(e){return e[3]==='o'}).length;
+  document.getElementById('lg-stat').textContent=N.length+' luật ('+c.chot+' chốt · '+c.ban+' đang bàn · '+c.mo+' mở) · '+E.length+' đường nối · '+cx2+' va chạm · '+co+' câu treo';
+  var top=N.slice().sort(function(a,b){return deg[b[0]]-deg[a[0]]}).slice(0,8);
+  document.getElementById('lg-hotlist').innerHTML='<tr><th>Luật</th><th>Nhóm</th><th>Trạng thái</th><th class="tm-c">Số luật nối</th></tr>'+top.map(function(n){return '<tr><td><a data-go="'+n[0]+'" style="cursor:pointer">'+esc(n[3])+'</a></td><td>'+G[n[1]][0]+'</td><td style="color:'+SC[n[2]]+'">'+SN[n[2]]+'</td><td class="tm-c">'+deg[n[0]]+'</td></tr>'}).join('');
+  [].slice.call(document.querySelectorAll('#lg-hotlist [data-go]')).forEach(function(a){a.onclick=function(){select(a.dataset.go);document.getElementById('lg-box').scrollIntoView({block:'center',behavior:'smooth'})}});
+  window.addEventListener('resize',resize);resize();requestAnimationFrame(draw);
 })();
 </script>
 </body>
