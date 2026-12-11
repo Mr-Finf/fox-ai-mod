@@ -1,0 +1,972 @@
+# foxsc.ps1 - Bo lenh tien ich cho du an Fox AI mod.
+# Nap bang dot-source:  . <repo>\tools\foxsc.ps1
+# Yeu cau: Windows PowerShell 5.1. Go Foxhelp de xem danh sach lenh.
+
+# ============================================================
+# Ham noi bo
+# ============================================================
+
+function Get-FoxRoot {
+    <# .SYNOPSIS
+    Tra ve duong dan goc repo (thu muc cha cua tools\). #>
+    (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).ProviderPath
+}
+
+function Get-FoxProp {
+    <# .SYNOPSIS
+    Doc mot khoa trong gradle.properties cua repo. #>
+    param([string]$Name)
+    $file = Join-Path (Get-FoxRoot) 'gradle.properties'
+    if (Test-Path -LiteralPath $file) {
+        $pattern = '^\s*' + [regex]::Escape($Name) + '\s*=\s*(.*?)\s*$'
+        foreach ($line in Get-Content -LiteralPath $file -Encoding UTF8) {
+            if ($line -match $pattern) { return $Matches[1] }
+        }
+    }
+    return '(khong ro)'
+}
+
+function Get-FoxGradleVersion {
+    <# .SYNOPSIS
+    Doc phien ban Gradle tu gradle-wrapper.properties (khong khoi dong daemon). #>
+    $file = Join-Path (Get-FoxRoot) 'gradle\wrapper\gradle-wrapper.properties'
+    if (Test-Path -LiteralPath $file) {
+        $text = Get-Content -LiteralPath $file -Raw
+        if ($text -match 'gradle-([0-9][0-9A-Za-z.\-]*?)-(bin|all)\.zip') { return $Matches[1] }
+    }
+    return '(khong ro)'
+}
+
+function Get-FoxLoomVersion {
+    <# .SYNOPSIS
+    Doc phien ban Fabric Loom tu build.gradle, thay bien bang gia tri trong gradle.properties. #>
+    $file = Join-Path (Get-FoxRoot) 'build.gradle'
+    if (Test-Path -LiteralPath $file) {
+        $text = Get-Content -LiteralPath $file -Raw
+        if ($text -match 'fabric-loom[^''"]*[''"]\s+version\s+[''"]([^''"]+)[''"]') {
+            $v = $Matches[1]
+            if ($v -match '^\$\{?(\w+)\}?$') { return (Get-FoxProp $Matches[1]) }
+            return $v
+        }
+    }
+    return (Get-FoxProp 'loom_version')
+}
+
+function Get-FoxToolVersion {
+    <# .SYNOPSIS
+    Chay "<lenh> --version" va tra ve dong dau tien. #>
+    param([string]$Command)
+    if (-not (Get-Command $Command -CommandType Application -ErrorAction SilentlyContinue)) {
+        return '(khong tim thay)'
+    }
+    try {
+        $out = & $Command --version | Select-Object -First 1
+        return "$out"
+    } catch {
+        return '(loi khi chay)'
+    }
+}
+
+function Invoke-FoxGradle {
+    <# .SYNOPSIS
+    Chay gradlew.bat tai goc repo roi quay lai thu muc cu. #>
+    param([string[]]$Tasks)
+    $root = Get-FoxRoot
+    Push-Location -LiteralPath $root
+    try { & (Join-Path $root 'gradlew.bat') @Tasks }
+    finally { Pop-Location }
+}
+
+function Open-FoxFile {
+    <# .SYNOPSIS
+    Mo file bang VS Code, neu khong co thi dung Notepad. #>
+    param([string]$Path)
+    if (Get-Command code -ErrorAction SilentlyContinue) { & code $Path }
+    else { Start-Process notepad.exe -ArgumentList "`"$Path`"" }
+}
+
+function Get-FoxTreeItems {
+    <# .SYNOPSIS
+    Liet ke de quy file va thu muc, KHONG di xuyen qua junction/symlink. #>
+    param([string]$Path)
+    $stack = New-Object System.Collections.Stack
+    $stack.Push($Path)
+    while ($stack.Count -gt 0) {
+        $dir = $stack.Pop()
+        foreach ($item in Get-ChildItem -LiteralPath $dir -Force -ErrorAction SilentlyContinue) {
+            if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { continue }
+            $item
+            if ($item.PSIsContainer) { $stack.Push($item.FullName) }
+        }
+    }
+}
+
+function Format-FoxSize {
+    <# .SYNOPSIS
+    Doi so byte thanh chuoi MB/GB. #>
+    param([double]$Bytes)
+    if ($Bytes -ge 1GB) { return ('{0:N2} GB' -f ($Bytes / 1GB)) }
+    return ('{0:N1} MB' -f ($Bytes / 1MB))
+}
+
+function Get-FoxJavaProcess {
+    <# .SYNOPSIS
+    Liet ke tien trinh java kem phan loai (Gradle daemon, java cua repo, ban dev Minecraft). #>
+    # Gop dau / va \\ ve mot dau \ de so khop duong dan
+    $root = (Get-FoxRoot) -replace '[\\/]+', '\'
+    # Sau duong dan repo phai la dau phan cach, de khong nham voi thu muc ten gan giong
+    $rootPattern = [regex]::Escape($root) + '(?=[\\\s";]|$)'
+    $procs = Get-CimInstance Win32_Process -Filter "Name='java.exe' OR Name='javaw.exe'" -ErrorAction Stop
+    foreach ($p in $procs) {
+        $cmd = "$($p.CommandLine)"
+        $path = $cmd -replace '[\\/]+', '\'
+        $inRepo = $path -match $rootPattern
+        $isIde = $cmd -match 'jdt|language server|lombok'
+        $isDaemon = $cmd -match 'GradleDaemon'
+        $group = $null
+        if (-not $isIde) {
+            if ($isDaemon) { $group = 'Gradle daemon' }
+            elseif ($inRepo -or $cmd -match 'net\.fabricmc') { $group = 'Java cua repo / Fabric' }
+        }
+        New-Object PSObject -Property @{
+            Id          = $p.ProcessId
+            MemoryMB    = [math]::Round($p.WorkingSetSize / 1MB)
+            Group       = $group
+            IsDaemon    = $isDaemon
+            IsMinecraft = ($inRepo -and -not $isIde -and -not $isDaemon -and
+                $path -match 'devlaunchinjector|fabric\.dli|KnotClient|KnotServer|argFiles\\run')
+            # Khong doc duoc dong lenh (thuong do thieu quyen)
+            Unreadable  = -not $cmd
+        }
+    }
+}
+
+# ============================================================
+# Window
+# ============================================================
+
+function Foxadmin {
+    <# .SYNOPSIS
+    Mo cua so PowerShell quyen Admin tai thu muc hien tai. #>
+    $here = (Get-Location).ProviderPath.Replace("'", "''")
+    $cmd = "Set-Location -LiteralPath '$here'"
+    $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($cmd))
+    try {
+        Start-Process powershell.exe -Verb RunAs -ArgumentList '-NoExit', '-EncodedCommand', $encoded -ErrorAction Stop
+    } catch {
+        Write-Host "Khong mo duoc cua so Admin (co the ban da bam No o hop thoai UAC)." -ForegroundColor Yellow
+    }
+}
+
+function Foxkill {
+    <# .SYNOPSIS
+    Tat Gradle daemon va java cua repo nay, chua lai Java language server. Dung -list de chi liet ke. #>
+    param([switch]$list)
+    $procs = @(Get-FoxJavaProcess | Where-Object { $_.Group })
+    if ($procs.Count -eq 0) {
+        Write-Host "Khong co Gradle daemon hay java cua repo nao de tat."
+        return
+    }
+    foreach ($p in $procs) {
+        Write-Host ("PID {0,-7} {1,6} MB  {2}" -f $p.Id, $p.MemoryMB, $p.Group)
+        if (-not $list) {
+            try {
+                Stop-Process -Id $p.Id -Force -ErrorAction Stop
+                Write-Host "  -> da tat" -ForegroundColor Green
+            } catch {
+                Write-Host "  -> khong tat duoc: $($_.Exception.Message)" -ForegroundColor Yellow
+            }
+        }
+    }
+    if ($list) { Write-Host "Tong: $($procs.Count) tien trinh (chi liet ke, khong tat)." }
+}
+
+function Foxexp {
+    <# .SYNOPSIS
+    Mo thu muc hien tai trong File Explorer. #>
+    Start-Process explorer.exe -ArgumentList "`"$((Get-Location).ProviderPath)`""
+}
+
+function Foxsnip {
+    <# .SYNOPSIS
+    Mo Snip & Sketch. #>
+    Start-Process 'ms-screensketch:'
+}
+
+function Foxaudio {
+    <# .SYNOPSIS
+    Mo bang Sound cua Windows. #>
+    control.exe mmsys.cpl
+}
+
+function Foxtemp {
+    <# .SYNOPSIS
+    Don %TEMP% va cache Gradle cu. Dung -size de chi bao dung luong.
+    .DESCRIPTION
+    %TEMP%: chi xoa file khong thay doi trong 24 gio qua.
+    Cache Gradle cu: thu muc cua phien ban Gradle khac phien ban du an VA khong dung hon 30 ngay. #>
+    param([switch]$size)
+
+    $tempDir = $env:TEMP
+    $limit = (Get-Date).AddHours(-24)
+    $items = @(Get-FoxTreeItems $tempDir)
+    $files = @($items | Where-Object { -not $_.PSIsContainer })
+    $oldFiles = @($files | Where-Object { $_.LastWriteTime -lt $limit -and $_.CreationTime -lt $limit })
+    $totalBytes = [double]($files | Measure-Object Length -Sum).Sum
+    $oldBytes = [double]($oldFiles | Measure-Object Length -Sum).Sum
+
+    $gradleHome = $env:GRADLE_USER_HOME
+    if (-not $gradleHome) { $gradleHome = Join-Path $env:USERPROFILE '.gradle' }
+    $current = Get-FoxGradleVersion
+    $gradleLimit = (Get-Date).AddDays(-30)
+    $candidates = @()
+    if ($current -ne '(khong ro)') {
+        $candidates += Get-ChildItem -LiteralPath (Join-Path $gradleHome 'caches') -Directory -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name -match '^\d+\.\d+(\.\d+)?(-.+)?$' -and $_.Name -ne $current }
+        $candidates += Get-ChildItem -LiteralPath (Join-Path $gradleHome 'wrapper\dists') -Directory -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name -match '^gradle-' -and $_.Name -notlike "gradle-$current-*" }
+    }
+    $oldGradle = @($candidates | Where-Object { $_.LastWriteTime -lt $gradleLimit })
+    $gradleBytes = [double]0
+    foreach ($d in $oldGradle) {
+        $gradleBytes += [double](Get-FoxTreeItems $d.FullName | Where-Object { -not $_.PSIsContainer } |
+            Measure-Object Length -Sum).Sum
+    }
+
+    Write-Host "TEMP ($tempDir)"
+    Write-Host "  Tong dung luong : $(Format-FoxSize $totalBytes)"
+    Write-Host "  Co the xoa      : $(Format-FoxSize $oldBytes) (file cu hon 24 gio)"
+    Write-Host "Cache Gradle cu ($gradleHome)"
+    Write-Host "  Co the xoa      : $(Format-FoxSize $gradleBytes) ($($oldGradle.Count) thu muc)"
+    foreach ($d in $oldGradle) { Write-Host "    $($d.FullName)" }
+
+    if ($size) { return }
+
+    $freed = [double]0
+    $skipped = 0
+    foreach ($f in $oldFiles) {
+        try {
+            Remove-Item -LiteralPath $f.FullName -Force -ErrorAction Stop
+            $freed += $f.Length
+        } catch { $skipped++ }
+    }
+    # Don thu muc rong cu, tu sau nhat tro ra
+    $dirs = $items | Where-Object { $_.PSIsContainer -and $_.CreationTime -lt $limit } |
+        Sort-Object { $_.FullName.Length } -Descending
+    foreach ($d in $dirs) {
+        try { [IO.Directory]::Delete($d.FullName, $false) } catch { }
+    }
+    foreach ($d in $oldGradle) {
+        # rmdir /s khong di xuyen qua junction
+        cmd.exe /c rmdir /s /q "$($d.FullName)"
+        if (Test-Path -LiteralPath $d.FullName) {
+            Write-Host "Khong xoa het: $($d.FullName)" -ForegroundColor Yellow
+        }
+    }
+    Write-Host "Da xoa $(Format-FoxSize $freed) trong TEMP, bo qua $skipped file dang bi khoa." -ForegroundColor Green
+}
+
+# ============================================================
+# Claude
+# ============================================================
+
+function Foxclaude {
+    <# .SYNOPSIS
+    Mo phien Claude Code tai goc repo. Dung -c de tiep tuc phien gan nhat. #>
+    param([switch]$c)
+    Push-Location -LiteralPath (Get-FoxRoot)
+    try {
+        if ($c) { claude -c } else { claude }
+    } finally { Pop-Location }
+}
+
+function Foxctx {
+    <# .SYNOPSIS
+    In goi boi canh du an de dan vao agent. Vi du: Foxctx | clip #>
+    $root = Get-FoxRoot
+    "=== BOI CANH DU AN: $(Split-Path $root -Leaf) (Minecraft Fabric mod) ==="
+    ""
+    "-- Phien ban --"
+    "Minecraft     : $(Get-FoxProp 'minecraft_version')"
+    "Fabric Loader : $(Get-FoxProp 'loader_version')"
+    "Fabric API    : $(Get-FoxProp 'fabric_api_version')"
+    "Fabric Loom   : $(Get-FoxLoomVersion)"
+    "Gradle        : $(Get-FoxGradleVersion)"
+    "JDK           : $(Get-FoxToolVersion 'java')"
+    "Mod version   : $(Get-FoxProp 'version')"
+    ""
+    "-- Cay thu muc src --"
+    $src = Join-Path $root 'src'
+    if (Test-Path -LiteralPath $src) {
+        # Gom file theo thu muc de cay gon
+        Get-ChildItem -LiteralPath $src -Recurse -File |
+            Group-Object DirectoryName | Sort-Object Name | ForEach-Object {
+                $_.Name.Substring($root.Length + 1).Replace('\', '/') + '/'
+                $_.Group | Sort-Object Name | ForEach-Object { "    $($_.Name)" }
+            }
+    } else {
+        "(khong co thu muc src)"
+    }
+
+    $handover = Join-Path $root 'HANDOVER_AI.md'
+    if (Test-Path -LiteralPath $handover) {
+        ""
+        "-- VIEC DANG MO --"
+        $level = 0
+        $found = $false
+        foreach ($line in Get-Content -LiteralPath $handover -Encoding UTF8) {
+            if ($line -match '^(#+)\s*(.*)$') {
+                $depth = $Matches[1].Length
+                # Bo dau tieng Viet truoc khi so khop tieu de
+                $title = $Matches[2].Normalize([Text.NormalizationForm]::FormD) -replace '\p{Mn}', ''
+                $title = $title.Replace([string][char]0x0110, 'D').Replace([string][char]0x0111, 'd')
+                if ($title -match 'VIEC DANG MO') { $level = $depth; $found = $true; continue }
+                if ($level -gt 0 -and $depth -le $level) { $level = 0 }
+            }
+            if ($level -gt 0) { $line }
+        }
+        if (-not $found) { "(HANDOVER_AI.md khong co muc VIEC DANG MO)" }
+    }
+}
+
+function New-FoxClaudeMd {
+    <# .SYNOPSIS
+    Tao CLAUDE.md o goc repo voi khung mac dinh, neu file chua co. #>
+    $path = Join-Path (Get-FoxRoot) 'CLAUDE.md'
+    if (Test-Path -LiteralPath $path) { return $path }
+    $lines = @(
+        '# CLAUDE.md'
+        ''
+        '## Boi canh du an'
+        ''
+        'Mod Minecraft Fabric, mod id `foxai`, package `com.mrfinf.foxai`.'
+        'Moi truong phat trien: Windows 10, Windows PowerShell 5.1.'
+        ''
+        '## Phien ban da dong bang'
+        ''
+        "- Minecraft: $(Get-FoxProp 'minecraft_version')"
+        "- Fabric Loader: $(Get-FoxProp 'loader_version')"
+        "- Fabric API: $(Get-FoxProp 'fabric_api_version')"
+        "- Fabric Loom: $(Get-FoxLoomVersion)"
+        "- Gradle: $(Get-FoxGradleVersion) (dung qua gradlew.bat)"
+        '- JDK: Temurin 25'
+        ''
+        'Khong tu y nang hoac ha cac phien ban nay.'
+        ''
+        '## Quy uoc src/main va src/client'
+        ''
+        '- `src/main`: logic chung, chay ca server lan client. Khong import class client.'
+        '- `src/client`: render, GUI, phim bam, mixin phia client.'
+        '- Mixin chung khai bao trong `foxai.mixins.json`, mixin client trong `foxai.client.mixins.json`.'
+        ''
+        '## Lenh build va chay'
+        ''
+        '- Build: `.\gradlew.bat build` (hoac `Foxbuild`)'
+        '- Chay client: `.\gradlew.bat runClient` (hoac `Foxrun`)'
+        '- Sinh ma nguon Minecraft: `.\gradlew.bat genSources` (hoac `Foxsrc`)'
+        '- Danh sach lenh tien ich: `Foxhelp` (dinh nghia trong `tools/foxsc.ps1`)'
+        ''
+        '## Dieu cam'
+        ''
+        '- Khong doi phien ban trong gradle.properties, build.gradle, gradle wrapper khi chua duoc yeu cau.'
+        '- Khong commit, khong push khi chua duoc yeu cau.'
+        '- Khong sua hay xoa du lieu trong run/ (world, config) khi chua duoc yeu cau.'
+        '- Khong commit ma nguon Minecraft da decompile.'
+    )
+    $utf8 = New-Object System.Text.UTF8Encoding($false)
+    [IO.File]::WriteAllLines($path, [string[]]$lines, $utf8)
+    Write-Host "Da tao $path"
+    return $path
+}
+
+function Foxmd {
+    <# .SYNOPSIS
+    Mo CLAUDE.md o goc repo, tao khung neu chua co. #>
+    Open-FoxFile (New-FoxClaudeMd)
+}
+
+function Foxdoctor {
+    <# .SYNOPSIS
+    Chay "claude doctor". #>
+    claude doctor
+}
+
+# ============================================================
+# He thong
+# ============================================================
+
+function Foxver {
+    <# .SYNOPSIS
+    In phien ban cua du an va cac cong cu. #>
+    $rows = @(
+        @('Minecraft', (Get-FoxProp 'minecraft_version')),
+        @('Fabric Loader', (Get-FoxProp 'loader_version')),
+        @('Fabric API', (Get-FoxProp 'fabric_api_version')),
+        @('Fabric Loom', (Get-FoxLoomVersion)),
+        @('Gradle', (Get-FoxGradleVersion)),
+        @('JDK', (Get-FoxToolVersion 'java')),
+        @('Git', (Get-FoxToolVersion 'git')),
+        @('Claude Code', (Get-FoxToolVersion 'claude'))
+    )
+    foreach ($r in $rows) { Write-Host ("{0,-14}: {1}" -f $r[0], $r[1]) }
+}
+
+function Foxenv {
+    <# .SYNOPSIS
+    Kiem tra JAVA_HOME, java trong PATH, RAM va o C. #>
+    if (-not $env:JAVA_HOME) {
+        Write-Host "[!!] JAVA_HOME : chua dat" -ForegroundColor Yellow
+    } elseif (Test-Path -LiteralPath (Join-Path $env:JAVA_HOME 'bin\java.exe')) {
+        Write-Host "[OK] JAVA_HOME : $env:JAVA_HOME" -ForegroundColor Green
+    } else {
+        Write-Host "[!!] JAVA_HOME : $env:JAVA_HOME (khong thay bin\java.exe)" -ForegroundColor Yellow
+    }
+
+    $java = Get-Command java -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($java) {
+        Write-Host "[OK] java PATH : $($java.Source)" -ForegroundColor Green
+        Write-Host "     phien ban : $(Get-FoxToolVersion 'java')"
+    } else {
+        Write-Host "[!!] java PATH : khong tim thay java" -ForegroundColor Yellow
+    }
+
+    $os = Get-CimInstance Win32_OperatingSystem
+    # Gia tri tra ve tinh bang KB
+    $total = $os.TotalVisibleMemorySize / 1MB
+    $free = $os.FreePhysicalMemory / 1MB
+    Write-Host ("     RAM       : {0:N1} GB, con trong {1:N1} GB" -f $total, $free)
+
+    $disk = Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='C:'"
+    Write-Host ("     O C       : con trong {0:N1} GB / {1:N1} GB" -f ($disk.FreeSpace / 1GB), ($disk.Size / 1GB))
+}
+
+function Foxstat {
+    <# .SYNOPSIS
+    In 4 dong trang thai: git, claude, gradle, minecraft. #>
+    $unknown = 'khong ro'
+    $row = '{0,-11} {1}'
+
+    $gitLine = $row -f 'git', $unknown
+    try {
+        $root = Get-FoxRoot
+        $branch = git -C $root rev-parse --abbrev-ref HEAD 2>$null
+        if ($LASTEXITCODE -eq 0) {
+            $changes = @(git -C $root status --porcelain --untracked-files=all 2>$null)
+            if ($LASTEXITCODE -eq 0) {
+                $mark = ''
+                if ($changes.Count -gt 0) { $mark = '*' }
+                $gitLine = "$branch$mark | $($changes.Count) file chua commit"
+            }
+        }
+    } catch { }
+
+    $claude = $unknown
+    try {
+        $all = @(Get-Process -ErrorAction Stop | Where-Object { $_.ProcessName -eq 'claude' })
+        # Chi dem Claude Code, bo qua app Claude desktop (cung ten tien trinh)
+        $found = @($all | Where-Object { "$($_.Path)" -like '*\.local\bin\claude.exe*' } | Sort-Object StartTime)
+        if ($found.Count -eq 0) {
+            # Co tien trinh khong doc duoc duong dan thi khong the ket luan
+            if (@($all | Where-Object { -not $_.Path }).Count -eq 0) { $claude = 'khong chay' }
+        } else {
+            $details = foreach ($p in $found) {
+                $time = $unknown
+                try { if ($p.StartTime) { $time = $p.StartTime.ToString('HH:mm') } } catch { }
+                "PID $($p.Id) tu $time"
+            }
+            $claude = "$($found.Count) dang chay   ($($details -join ' | '))"
+        }
+    } catch { }
+
+    $gradle = $unknown
+    $minecraft = $unknown
+    try {
+        $java = @(Get-FoxJavaProcess)
+        $hidden = @($java | Where-Object { $_.Unreadable }).Count
+        $daemons = @($java | Where-Object { $_.IsDaemon }).Count
+        # Neu co tien trinh khong doc duoc thi khong the ket luan la "khong co"
+        if ($daemons -gt 0 -or $hidden -eq 0) { $gradle = "$daemons daemon" }
+        if (@($java | Where-Object { $_.IsMinecraft }).Count -gt 0) { $minecraft = 'dang chay' }
+        elseif ($hidden -eq 0) { $minecraft = 'khong chay' }
+    } catch { }
+
+    Write-Host $gitLine
+    Write-Host ($row -f 'claude', $claude)
+    Write-Host ($row -f 'gradle', $gradle)
+    Write-Host ($row -f 'minecraft', $minecraft)
+}
+
+function Foxup {
+    <# .SYNOPSIS
+    Cap nhat VS Code, Blockbench, Git va Claude Code. Dung -check de chi xem. #>
+    param([switch]$check)
+    if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
+        Write-Host "Khong tim thay winget." -ForegroundColor Yellow
+    } else {
+        foreach ($id in 'Microsoft.VisualStudioCode', 'JannisX11.Blockbench', 'Git.Git') {
+            Write-Host "== $id ==" -ForegroundColor Cyan
+            if ($check) { winget list --id $id --exact }
+            else { winget upgrade --id $id --exact }
+        }
+    }
+    Write-Host "== Claude Code ==" -ForegroundColor Cyan
+    if ($check) {
+        Write-Host "Ban dang dung: $(Get-FoxToolVersion 'claude')"
+        Write-Host "(-check khong chay claude update)"
+    } else {
+        claude update
+    }
+}
+
+function Foxset {
+    <# .SYNOPSIS
+    Mo file cau hinh: -profile | -vscode | -gradle. Khong tham so thi in duong dan. #>
+    param(
+        # Ten bien khac "profile" de khong che mat bien $PROFILE
+        [Alias('profile')][switch]$OpenProfile,
+        [switch]$vscode,
+        [switch]$gradle
+    )
+    $paths = [ordered]@{
+        profile = "$PROFILE"
+        vscode  = (Join-Path $env:APPDATA 'Code\User\settings.json')
+        gradle  = (Join-Path (Get-FoxRoot) 'gradle.properties')
+    }
+    if (-not ($OpenProfile -or $vscode -or $gradle)) {
+        foreach ($k in $paths.Keys) { Write-Host ("-{0,-8} {1}" -f $k, $paths[$k]) }
+        return
+    }
+    if ($OpenProfile) { Open-FoxFile $paths['profile'] }
+    if ($vscode) { Open-FoxFile $paths['vscode'] }
+    if ($gradle) { Open-FoxFile $paths['gradle'] }
+}
+
+function Foxdoc {
+    <# .SYNOPSIS
+    Mo README.md va HANDOVER_AI.md cua du an (neu co). #>
+    $root = Get-FoxRoot
+    foreach ($name in 'README.md', 'HANDOVER_AI.md') {
+        $p = Join-Path $root $name
+        if (Test-Path -LiteralPath $p) { Open-FoxFile $p }
+        else { Write-Host "Khong co $name" }
+    }
+}
+
+# ============================================================
+# Build & chay
+# ============================================================
+
+function Foxbuild {
+    <# .SYNOPSIS
+    Chay gradlew.bat build. #>
+    Invoke-FoxGradle 'build'
+}
+
+function Foxrun {
+    <# .SYNOPSIS
+    Chay gradlew.bat runClient. Dung -clean de xoa run\ truoc (co hoi xac nhan, mat world va config). #>
+    param([switch]$clean)
+    if ($clean) {
+        $run = Join-Path (Get-FoxRoot) 'run'
+        if (Test-Path -LiteralPath $run) {
+            Write-Host "CANH BAO: se xoa $run" -ForegroundColor Red
+            Write-Host "Ban se MAT TOAN BO world va config cua ban dev, khong khoi phuc duoc." -ForegroundColor Red
+            $answer = Read-Host "Xoa run\? (y/N)"
+            if ($answer -ne 'y') {
+                Write-Host "Da huy, khong xoa gi. Go Foxrun (khong co -clean) de chay game."
+                return
+            }
+            try { Remove-Item -LiteralPath $run -Recurse -Force -ErrorAction Stop }
+            catch {
+                Write-Host "Khong xoa duoc run\: $($_.Exception.Message)" -ForegroundColor Red
+                return
+            }
+            Write-Host "Da xoa run\"
+        }
+    }
+    Invoke-FoxGradle 'runClient'
+}
+
+function Foxclean {
+    <# .SYNOPSIS
+    Xoa build\ va .gradle\ trong repo, co hoi xac nhan. #>
+    $root = Get-FoxRoot
+    $targets = @('build', '.gradle' | ForEach-Object { Join-Path $root $_ } |
+        Where-Object { Test-Path -LiteralPath $_ })
+    if ($targets.Count -eq 0) {
+        Write-Host "Khong co gi de xoa."
+        return
+    }
+    Write-Host "Se xoa:"
+    $targets | ForEach-Object { Write-Host "  $_" }
+    $answer = Read-Host "Tiep tuc? (y/N)"
+    if ($answer -ne 'y') {
+        Write-Host "Da huy."
+        return
+    }
+    foreach ($t in $targets) {
+        try {
+            Remove-Item -LiteralPath $t -Recurse -Force -ErrorAction Stop
+            Write-Host "Da xoa $t" -ForegroundColor Green
+        } catch {
+            Write-Host "Khong xoa het $t (thu chay Foxkill roi lam lai): $($_.Exception.Message)" -ForegroundColor Yellow
+        }
+    }
+}
+
+# ============================================================
+# Ma nguon Minecraft
+# ============================================================
+
+function Foxsrc {
+    <# .SYNOPSIS
+    Chay gradlew.bat genSources. #>
+    Invoke-FoxGradle 'genSources'
+}
+
+function Foxfind {
+    <# .SYNOPSIS
+    Tim chuoi trong ma nguon Minecraft. Dung -c de chi tim ten class. #>
+    param([string]$text, [switch]$c)
+    if (-not $text) {
+        Write-Host "Cach dung: Foxfind <chuoi>   hoac   Foxfind -c <ten class>"
+        return
+    }
+    $src = Join-Path (Get-FoxRoot) '.gradle\mcsrc'
+    if (-not (Test-Path -LiteralPath $src)) {
+        Foxsrcjar
+        if (-not (Test-Path -LiteralPath $src)) { return }
+    }
+    $files = Get-ChildItem -LiteralPath $src -Recurse -File -Filter *.java
+    if ($c) {
+        $hits = @($files | Where-Object { $_.BaseName.IndexOf($text, [StringComparison]::OrdinalIgnoreCase) -ge 0 })
+        $hits | ForEach-Object { $_.FullName.Substring($src.Length + 1) }
+        Write-Host "$($hits.Count) class khop."
+    } else {
+        $files | Select-String -SimpleMatch -Pattern $text | ForEach-Object {
+            "{0}:{1}: {2}" -f $_.Path.Substring($src.Length + 1), $_.LineNumber, $_.Line.Trim()
+        }
+    }
+}
+
+# ============================================================
+# Log
+# ============================================================
+
+function Foxlog {
+    <# .SYNOPSIS
+    Xem run\logs\latest.log. -f theo doi, -e chi ERROR/WARN, <chuoi> loc tu khoa, -crash mo crash report. #>
+    param([string]$keyword, [switch]$f, [switch]$e, [switch]$crash)
+    $root = Get-FoxRoot
+    if ($crash) {
+        $report = Get-ChildItem -LiteralPath (Join-Path $root 'run\crash-reports') -File -ErrorAction SilentlyContinue |
+            Sort-Object LastWriteTime -Descending | Select-Object -First 1
+        if ($report) { Open-FoxFile $report.FullName }
+        else { Write-Host "Khong co crash report nao." }
+        return
+    }
+    $log = Join-Path $root 'run\logs\latest.log'
+    if (-not (Test-Path -LiteralPath $log)) {
+        Write-Host "Chua co $log (chay Foxrun truoc)."
+        return
+    }
+    $filter = {
+        (-not $e -or $_ -cmatch 'ERROR|WARN') -and
+        (-not $keyword -or $_.IndexOf($keyword, [StringComparison]::OrdinalIgnoreCase) -ge 0)
+    }
+    if ($f) {
+        Write-Host "Dang theo doi log, nhan Ctrl+C de dung."
+        Get-Content -LiteralPath $log -Encoding UTF8 -Tail 40 -Wait | Where-Object $filter
+    } elseif ($e -or $keyword) {
+        # Khi loc thi tim tren toan bo file
+        Get-Content -LiteralPath $log -Encoding UTF8 | Where-Object $filter
+    } else {
+        Get-Content -LiteralPath $log -Encoding UTF8 -Tail 40
+    }
+}
+
+# ============================================================
+# Git
+# ============================================================
+
+function Foxgit {
+    <# .SYNOPSIS
+    Khong tham so: trang thai gon. Co chuoi: add + commit + push. -log: 10 commit gan nhat. #>
+    param([string]$message, [switch]$log)
+    $root = Get-FoxRoot
+    if ($args.Count -gt 0) {
+        Write-Host "Thong diep commit phai nam trong dau nhay: Foxgit `"noi dung commit`"" -ForegroundColor Yellow
+        return
+    }
+    if ($log) {
+        git -C $root log --oneline -n 10
+        return
+    }
+    if ($PSBoundParameters.ContainsKey('message')) {
+        if (-not $message.Trim()) {
+            Write-Host "Thong diep commit dang rong." -ForegroundColor Yellow
+            return
+        }
+        git -C $root add -A
+        if ($LASTEXITCODE -ne 0) { return }
+        # PowerShell 5.1 can escape dau nhay kep khi truyen cho chuong trinh ngoai
+        git -C $root commit -m ($message -replace '"', '\"')
+        if ($LASTEXITCODE -ne 0) { return }
+        git -C $root push
+        return
+    }
+    $branch = git -C $root rev-parse --abbrev-ref HEAD
+    $changes = @(git -C $root status --porcelain --untracked-files=all)
+    Write-Host "Nhanh      : $branch"
+    Write-Host "So file doi: $($changes.Count)"
+    $changes | ForEach-Object { Write-Host "  $_" }
+}
+
+# ============================================================
+# Thu muc
+# ============================================================
+
+function Foxmc {
+    <# .SYNOPSIS
+    Mo thu muc run\ cua ban dev trong Explorer. #>
+    $run = Join-Path (Get-FoxRoot) 'run'
+    if (Test-Path -LiteralPath $run) { Start-Process explorer.exe -ArgumentList "`"$run`"" }
+    else { Write-Host "Chua co thu muc run\ (chay Foxrun truoc)." }
+}
+
+function Foxcd {
+    <# .SYNOPSIS
+    Chuyen thu muc hien tai ve goc repo. #>
+    Set-Location -LiteralPath (Get-FoxRoot)
+}
+
+# ============================================================
+# Du phong
+# ============================================================
+
+function Foxsrcjar {
+    <# .SYNOPSIS
+    Giai nen sources jar cua Minecraft ra .gradle\mcsrc. #>
+    $root = Get-FoxRoot
+    $mc = Get-FoxProp 'minecraft_version'
+    $maven = Join-Path $root '.gradle\loom-cache\minecraftMaven'
+    $jars = @(Get-ChildItem -LiteralPath $maven -Recurse -File -Filter '*-sources.jar' -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -like 'minecraft*' -and $_.Directory.Name -eq $mc })
+    if ($jars.Count -eq 0) {
+        Write-Host "Chua co sources jar cua Minecraft $mc. Chay Foxsrc (genSources) truoc." -ForegroundColor Yellow
+        return
+    }
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $dest = Join-Path $root '.gradle\mcsrc'
+    # Giai nen vao thu muc tam, xong moi doi ten, de khong de lai ban do dang
+    $work = "$dest.tmp"
+    if (Test-Path -LiteralPath $work) { Remove-Item -LiteralPath $work -Recurse -Force }
+    New-Item -ItemType Directory -Force -Path $work | Out-Null
+    $prefix = [IO.Path]::GetFullPath($work) + '\'
+    try {
+        foreach ($jar in $jars) {
+            Write-Host "Giai nen $($jar.Name) ..."
+            $zip = [IO.Compression.ZipFile]::OpenRead($jar.FullName)
+            try {
+                foreach ($entry in $zip.Entries) {
+                    if (-not $entry.Name.EndsWith('.java')) { continue }
+                    $target = [IO.Path]::GetFullPath((Join-Path $work $entry.FullName))
+                    if (-not $target.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase)) { continue }
+                    [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($target)) | Out-Null
+                    [IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $target, $true)
+                }
+            } finally { $zip.Dispose() }
+        }
+        if (Test-Path -LiteralPath $dest) { Remove-Item -LiteralPath $dest -Recurse -Force -ErrorAction Stop }
+        Move-Item -LiteralPath $work -Destination $dest -ErrorAction Stop
+        Write-Host "Xong: $dest" -ForegroundColor Green
+    } catch {
+        Write-Host "Giai nen that bai: $($_.Exception.Message)" -ForegroundColor Red
+    }
+}
+
+function Foxtag {
+    <# .SYNOPSIS
+    Tao git tag v<version> theo phien ban mod trong gradle.properties (khong push). #>
+    $version = Get-FoxProp 'version'
+    if ($version -eq '(khong ro)') {
+        Write-Host "Khong doc duoc version trong gradle.properties." -ForegroundColor Yellow
+        return
+    }
+    $root = Get-FoxRoot
+    $tag = "v$version"
+    if (git -C $root tag --list $tag) {
+        Write-Host "Tag $tag da ton tai." -ForegroundColor Yellow
+        return
+    }
+    git -C $root tag $tag
+    if ($LASTEXITCODE -eq 0) { Write-Host "Da tao tag $tag. Day len bang: git push origin $tag" }
+}
+
+function Foxbak {
+    <# .SYNOPSIS
+    Nen repo (bo build, run, .gradle) thanh zip co dau thoi gian, dat canh thu muc repo. #>
+    $root = Get-FoxRoot
+    Add-Type -AssemblyName System.IO.Compression
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+    $zipPath = Join-Path (Split-Path $root -Parent) "$(Split-Path $root -Leaf)_$stamp.zip"
+    $skip = 'build', 'run', '.gradle'
+    $files = Get-ChildItem -LiteralPath $root -Force |
+        Where-Object { $skip -notcontains $_.Name } |
+        ForEach-Object {
+            if ($_.PSIsContainer) { Get-FoxTreeItems $_.FullName | Where-Object { -not $_.PSIsContainer } }
+            else { $_ }
+        }
+    $zip = [IO.Compression.ZipFile]::Open($zipPath, [IO.Compression.ZipArchiveMode]::Create)
+    try {
+        foreach ($file in $files) {
+            $name = $file.FullName.Substring($root.Length + 1).Replace('\', '/')
+            try { [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $file.FullName, $name) | Out-Null }
+            catch { Write-Host "Bo qua (khong doc duoc): $name" -ForegroundColor Yellow }
+        }
+    } finally { $zip.Dispose() }
+    Write-Host "Da tao $zipPath ($(Format-FoxSize (Get-Item -LiteralPath $zipPath).Length))" -ForegroundColor Green
+}
+
+# ============================================================
+# Tro giup
+# ============================================================
+
+function Foxhelp {
+    <# .SYNOPSIS
+    In bang tro giup cac lenh Fox. "Foxhelp all" de xem ca nhom du phong. #>
+    param([string]$mode)
+    $all = $mode -eq 'all'
+
+    # Moi dong: ten, chu tat, mo ta, ghi chu phu
+    $groups = [ordered]@{
+        'Window' = @(
+            @('Foxadmin', 'fa', 'Mo PowerShell quyen Admin tai thu muc hien tai', ''),
+            @('Foxkill', 'fk', 'Tat Gradle daemon va java cua repo dang treo', '-list: chi liet ke, khong tat'),
+            @('Foxexp', 'fe', 'Mo thu muc hien tai trong File Explorer', ''),
+            @('Foxsnip', '', 'Mo Snip & Sketch', ''),
+            @('Foxaudio', '', 'Mo bang Sound cua Windows', ''),
+            @('Foxtemp', '', 'Don %TEMP% va cache Gradle cu', '-size: chi bao dung luong, khong xoa')
+        )
+        'Claude' = @(
+            @('Foxclaude', 'fcc', 'Mo Claude Code tai goc repo', '-c: tiep tuc phien gan nhat'),
+            @('Foxctx', '', 'In boi canh du an de dan vao agent', 'Foxctx | clip: chep thang vao clipboard'),
+            @('Foxmd', '', 'Mo CLAUDE.md (tao neu chua co)', ''),
+            @('Foxdoctor', '', 'Chay claude doctor', '')
+        )
+        'He thong' = @(
+            @('Foxver', 'fv', 'In phien ban MC, Fabric, Gradle, JDK, Git, Claude', ''),
+            @('Foxenv', '', 'Kiem tra JAVA_HOME, java, RAM, o C', ''),
+            @('Foxstat', '', 'Xem git, claude, gradle, minecraft dang chay', ''),
+            @('Foxup', '', 'Cap nhat VS Code, Blockbench, Git, Claude', '-check: chi xem, khong cai'),
+            @('Foxset', '', 'Mo file cau hinh', '-profile | -vscode | -gradle; khong tham so: in duong dan'),
+            @('Foxdoc', '', 'Mo README.md va HANDOVER_AI.md', '')
+        )
+        'Build & chay' = @(
+            @('Foxbuild', 'fb', 'Build mod (gradlew build)', ''),
+            @('Foxrun', 'fr', 'Chay Minecraft dev (gradlew runClient)', '-clean: hoi xac nhan roi xoa run\, mat world va config'),
+            @('Foxclean', '', 'Xoa build\ va .gradle\ (co hoi xac nhan)', '')
+        )
+        'Ma nguon Minecraft' = @(
+            @('Foxsrc', 'fs', 'Sinh ma nguon MC (gradlew genSources)', ''),
+            @('Foxfind', 'ff', 'Tim chuoi trong ma nguon MC', '-c: chi tim ten class')
+        )
+        'Log' = @(
+            , @('Foxlog', 'flg', 'In 40 dong cuoi latest.log', '-f: theo doi | -e: ERROR/WARN | <chuoi>: loc | -crash: crash report moi nhat')
+        )
+        'Git' = @(
+            , @('Foxgit', 'fg', 'Xem trang thai git gon', '"noi dung": add -A + commit + push | -log: 10 commit gan nhat')
+        )
+        'Thu muc' = @(
+            @('Foxmc', '', 'Mo thu muc run\ trong Explorer', ''),
+            @('Foxcd', 'fcd', 'Chuyen ve goc repo', '')
+        )
+    }
+    if ($all) {
+        $groups['Du phong'] = @(
+            @('Foxsrcjar', '', 'Giai nen sources jar cua MC ra .gradle\mcsrc', ''),
+            @('Foxtag', '', 'Tao git tag theo phien ban mod', ''),
+            @('Foxbak', '', 'Nen repo thanh zip co dau thoi gian', 'bo build\, run\, .gradle\')
+        )
+    }
+
+    Write-Host ""
+    Write-Host "Fox commands - repo: $(Get-FoxRoot)"
+    foreach ($title in $groups.Keys) {
+        Write-Host ""
+        Write-Host "-- $title --" -ForegroundColor Cyan
+        foreach ($row in $groups[$title]) {
+            Write-Host ("{0,-11} {1,-5} {2}" -f $row[0], $row[1], $row[2])
+            if ($row[3]) { Write-Host ((' ' * 20) + "($($row[3]))") -ForegroundColor DarkGray }
+        }
+    }
+    Write-Host ""
+    if (-not $all) { Write-Host "Bang thu gon. Go Foxhelp all de xem day du" }
+}
+
+# ============================================================
+# Banner khi mo terminal
+# ============================================================
+
+function Test-FoxInteractiveArgs {
+    <# .SYNOPSIS
+    Xet tham so khoi dong cua powershell.exe: $true neu day la phien de nguoi dung go lenh. #>
+    param([string[]]$CommandLine)
+    $noExit = $false
+    # Phan tu dau la duong dan chuong trinh
+    for ($i = 1; $i -lt $CommandLine.Count; $i++) {
+        $arg = $CommandLine[$i]
+        if ($arg -notmatch '^[-/].') { return $noExit }   # tham so tran = lenh can chay
+        $n = $arg.Substring(1).ToLower()
+        # PowerShell cho phep viet tat ten tham so
+        if ($n.Length -ge 4 -and 'noninteractive'.StartsWith($n)) { return $false }
+        elseif ($n.Length -ge 3 -and 'noexit'.StartsWith($n)) { $noExit = $true }
+        elseif ($n.Length -ge 3 -and ('nologo'.StartsWith($n) -or 'noprofile'.StartsWith($n))) { }
+        elseif ($n -eq 'sta' -or $n -eq 'mta') { }
+        elseif ($n -eq 'ep' -or ($n.Length -ge 2 -and 'executionpolicy'.StartsWith($n))) { $i++ }
+        elseif ('windowstyle'.StartsWith($n)) { $i++ }
+        else {
+            # -Command, -File, -EncodedCommand...: chi la tuong tac neu co -NoExit
+            # (vi du terminal cua VS Code). Phan con lai la noi dung lenh, khong xet.
+            return $noExit
+        }
+    }
+    return $true
+}
+
+function Show-FoxBanner {
+    <# .SYNOPSIS
+    In banner khi mo terminal. Im lang neu co FOX_NO_BANNER hoac phien khong tuong tac. #>
+    try {
+        if (Test-Path Env:\FOX_NO_BANNER) { return }
+        if (-not [Environment]::UserInteractive) { return }
+        if ([Console]::IsInputRedirected -or [Console]::IsOutputRedirected) { return }
+        if (-not (Test-FoxInteractiveArgs ([Environment]::GetCommandLineArgs()))) { return }
+
+        $root = (Get-FoxRoot).TrimEnd('\') + '\'
+        $location = Get-Location
+        $here = $location.ProviderPath.TrimEnd('\') + '\'
+        if ($location.Provider.Name -eq 'FileSystem' -and
+            $here.StartsWith($root, [StringComparison]::OrdinalIgnoreCase)) {
+            Foxhelp
+            Write-Host ""
+            Foxstat
+        } else {
+            Write-Host "Fox commands san sang. Go Foxhelp de xem bang."
+        }
+    } catch { }   # banner khong duoc lam hong viec mo terminal
+}
+
+# ============================================================
+# Alias
+# ============================================================
+$foxAliases = @{
+    fa = 'Foxadmin'; fk = 'Foxkill';  fe = 'Foxexp';  fcc = 'Foxclaude'
+    fv = 'Foxver';   fb = 'Foxbuild'; fr = 'Foxrun';  fs = 'Foxsrc'
+    ff = 'Foxfind';  flg = 'Foxlog';  fg = 'Foxgit';  fcd = 'Foxcd'
+}
+foreach ($name in $foxAliases.Keys) {
+    Set-Alias -Name $name -Value $foxAliases[$name] -Scope Global -Option AllScope -Force
+}
+Remove-Variable foxAliases, name
