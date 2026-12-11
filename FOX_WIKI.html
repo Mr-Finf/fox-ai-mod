@@ -94,7 +94,7 @@ tr.tm-on td{background:#22281d!important}
 .sk-in:focus,.sk-sel:focus{outline:none;border-color:var(--accent)}
 textarea.sk-in{resize:vertical;min-height:70px;min-width:240px}
 .sk-tier{display:inline-block;font-size:11px;border-radius:3px;padding:1px 7px;border:1px solid;white-space:nowrap}
-.t-foxy{color:var(--accent);border-color:var(--accent)}
+.t-foxy{color:#8bd94a;border-color:#8bd94a}
 .t-kitsy{color:var(--accent2);border-color:var(--accent2)}
 .t-godzy{color:#c38bf0;border-color:#c38bf0}
 #sk-sum{font-size:12.5px;color:var(--dim)}
@@ -134,7 +134,7 @@ textarea.sk-in{resize:vertical;min-height:70px;min-width:240px}
 .st-col{display:flex;flex-direction:column;gap:12px;justify-content:space-around}
 .st-head{font-size:12.5px;font-weight:bold;text-align:center;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:2px}
 .st-node{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--panel);border:1.5px solid var(--line);border-radius:6px;padding:8px 10px;color:var(--fg);font:inherit;cursor:pointer;transition:opacity .15s,border-color .15s}
-.st-node.t-foxy{border-left:4px solid #e8893c}.st-node.t-kitsy{border-left:4px solid #5ec8f2}.st-node.t-godzy{border-left:4px solid #c38bf0}
+.st-node.t-foxy{border-left:4px solid #8bd94a}.st-node.t-kitsy{border-left:4px solid #5ec8f2}.st-node.t-godzy{border-left:4px solid #c38bf0}
 .st-node:hover{border-color:var(--accent)}
 .st-node.sel{border-color:var(--fg);background:#20263a}
 .st-node.dim{opacity:.3}
@@ -162,10 +162,23 @@ textarea.sk-in{resize:vertical;min-height:70px;min-width:240px}
 
 #lg-box{position:relative;width:100%;height:600px;background:radial-gradient(ellipse at center,#161b28 0%,#0b0d12 100%);border:1px solid var(--line);border-radius:6px;overflow:hidden}
 #lg-cv{width:100%;height:100%;display:block;cursor:grab}
+#lg-fsbtn{display:none;position:absolute;right:10px;top:10px;gap:6px;z-index:2}
+#lg-full.fs{position:fixed;inset:0;z-index:200;background:var(--bg,#0e1015);display:grid;grid-template-columns:300px 1fr;grid-template-rows:auto auto 1fr;transition:grid-template-columns .2s}
+#lg-full.fs.closed{grid-template-columns:0 1fr}
+#lg-full.fs>.lg-bar,#lg-full.fs>.tm-bar,#lg-full.fs>#lg-info{grid-column:1;overflow:hidden;margin:0;padding:12px 14px;border-right:1px solid var(--line);background:#12151c;min-width:0}
+#lg-full.fs>.lg-bar{grid-row:1;flex-direction:column;align-items:flex-start;gap:8px;padding-top:16px}
+#lg-full.fs>.tm-bar{grid-row:2;flex-direction:column;align-items:stretch;gap:6px;display:flex}
+#lg-full.fs>#lg-info{grid-row:3;overflow:auto;border-radius:0;border-left:0}
+#lg-full.fs.closed>.lg-bar,#lg-full.fs.closed>.tm-bar,#lg-full.fs.closed>#lg-info{padding:0;border:0;visibility:hidden}
+#lg-full.fs>#lg-box{grid-column:2;grid-row:1/4;height:100%;border-radius:0;border:0}
+#lg-full.fs #lg-fsbtn{display:flex}
+#lg-fsbtn button{background:#1d2128;color:#e6e9ef;border:1px solid #3a3f4a;border-radius:4px;padding:5px 10px;font:12px Consolas,monospace;cursor:pointer}#lg-fsbtn button:hover{border-color:#e8893c}
+#lg-full.fs .lg-ttl{font-weight:bold;color:var(--fg)}
 #lg-cv.drag{cursor:grabbing}
 #lg-groups{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:3px;font-size:11px;pointer-events:auto}
 #lg-groups span{display:flex;align-items:center;gap:6px;color:var(--dim);cursor:pointer;user-select:none}
 #lg-groups span.off{opacity:.35}
+label.lg-k{cursor:pointer;user-select:none}label.lg-k input{margin:0 4px 0 0;accent-color:#e8893c;vertical-align:middle}label.lg-k.off{opacity:.4}
 #lg-groups i{width:10px;height:10px;border-radius:2px;display:inline-block}
 .lg-bar{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--dim);margin:8px 0}
 .lg-k{display:inline-flex;align-items:center;gap:6px}
@@ -623,7 +636,7 @@ Khi phối giống, con lấy biến thể của <strong>một trong hai bố m�
 </table>
 <div class="tm-bar"><button type="button" id="br-reset">Khôi phục bảng nhánh gốc</button><span id="br-msg" style="color:var(--ok);font-size:12px"></span></div>
 <h3>Skill đặc biệt — 54 ô skill trên 9 nhánh</h3>
-<p>Đã chốt: <strong>54 skill độc lập</strong> = 9 nhánh × (<b style="color:#e8893c">3 foxy</b> + <b style="color:#5ec8f2">2 kitsy</b> + <b style="color:#c38bf0">1 godzy</b>). Cả <strong>54 ô đang để trống</strong> để bạn tự sáng tạo. Muốn xem lại bộ gợi ý cũ thì bấm "Khôi phục gợi ý". <strong>Điều kiện dùng</strong> (chốt): điểm ở nhánh của skill đạt foxy 0, kitsy 30, godzy 60. Chưa đủ vẫn bốc và đặt ô được nhưng skill <b>hoá xám</b>, đủ điểm thì tự bật. Mỗi skill có số chỉ số cố định theo bậc: foxy 3 (1 chính + 2 phụ), kitsy 6 (2 + 4), godzy 9 (3 + 6). <strong>Bấm vào một ô</strong> để mở bảng chỉnh sửa bên dưới. Mọi thay đổi <strong>tự lưu</strong> trong trình duyệt.</p>
+<p>Đã chốt: <strong>54 skill độc lập</strong> = 9 nhánh × (<b style="color:#8bd94a">3 foxy</b> + <b style="color:#5ec8f2">2 kitsy</b> + <b style="color:#c38bf0">1 godzy</b>). Cả <strong>54 ô đang để trống</strong> để bạn tự sáng tạo. Muốn xem lại bộ gợi ý cũ thì bấm "Khôi phục gợi ý". <strong>Điều kiện dùng</strong> (chốt): điểm ở nhánh của skill đạt foxy 0, kitsy 30, godzy 60. Chưa đủ vẫn bốc và đặt ô được nhưng skill <b>hoá xám</b>, đủ điểm thì tự bật. Mỗi skill có số chỉ số cố định theo bậc: foxy 3 (1 chính + 2 phụ), kitsy 6 (2 + 4), godzy 9 (3 + 6). <strong>Bấm vào một ô</strong> để mở bảng chỉnh sửa bên dưới. Mọi thay đổi <strong>tự lưu</strong> trong trình duyệt.</p>
 <div class="tm-bar">
   <span id="st-sum"></span>
   <button type="button" id="st-copy">Sao chép kết quả</button>
@@ -661,76 +674,33 @@ Khi phối giống, con lấy biến thể của <strong>một trong hai bố m�
 <tr><th>Bước</th><th class="tm-c">Phút chơi</th><th class="tm-c">Tick</th><th class="tm-c">Cộng dồn (phút)</th><th class="tm-c">Thực tế mô phỏng*</th></tr>
 <tr><td>1 → 2</td><td class="tm-c">19,73</td><td class="tm-c">23 679</td><td class="tm-c">19,7</td><td class="tm-c">31</td></tr><tr><td>2 → 3</td><td class="tm-c">29,60</td><td class="tm-c">35 519</td><td class="tm-c">49,3</td><td class="tm-c">20</td></tr><tr><td>3 → 4</td><td class="tm-c">44,40</td><td class="tm-c">53 279</td><td class="tm-c">93,7</td><td class="tm-c">43</td></tr><tr><td>4 → 5</td><td class="tm-c">66,60</td><td class="tm-c">79 918</td><td class="tm-c">160,3</td><td class="tm-c">67</td></tr><tr><td>5 → 6</td><td class="tm-c">99,90</td><td class="tm-c">119 877</td><td class="tm-c">260,2</td><td class="tm-c">100</td></tr><tr><td>6 → 7</td><td class="tm-c">149,85</td><td class="tm-c">179 816</td><td class="tm-c">410,1</td><td class="tm-c">150</td></tr><tr><td>7 → 8</td><td class="tm-c">224,77</td><td class="tm-c">269 724</td><td class="tm-c">634,8</td><td class="tm-c">224</td></tr><tr><td>8 → 9</td><td class="tm-c">337,16</td><td class="tm-c">404 588</td><td class="tm-c">972,0</td><td class="tm-c">338</td></tr>
 </table>
-<p class="tm-foot">* Mô phỏng giả định chủ nhặt ~300 KN/giờ. Đuôi 2 bị kinh nghiệm kéo dài (cày lv 1 → 18); đuôi 3 ngắn hơn nhờ phút dư. Từ đuôi 4 thời gian quyết định. Phần so sánh công thức bên dưới giữ lại để tham khảo.</p>
-<p>So sánh các công thức nhận kinh nghiệm. Kéo thanh trượt để thấy đồ thị đổi ngay.</p>
-
-<h3>Đại số</h3>
-<div class="xp-f">
-Ký hiệu: <span class="v">x</span> = kinh nghiệm của một hạt chủ nhặt · <span class="v">L</span> = level hiện tại · <span class="v">n</span> = số đuôi · <span class="v">k</span> = số quái đã giết.<br>
-Dạng chung: <b>nhận mỗi hạt</b> g = x · n<sup>a</sup> · L<sup>b</sup> &nbsp;·&nbsp; <b>cần để lên level</b> N(L) = 9 · L<sup>c</sup><br>
-Mỗi hạt cho thêm khoảng <b>ΔL ≈ g / N(L) = (x · n<sup>a</sup> / 9) · L<sup>b − c</sup></b> level.<br>
-Giải ra, sau k quái: <b>L(k) ∝ k<sup>1 / (1 + c − b)</b></sup> &nbsp;→&nbsp; chỉ cần nhìn <b>c − b</b>:
-</div>
-<table>
-<tr><th>c − b</th><th>Dạng tăng</th><th>Ý nghĩa</th></tr>
-<tr><td>0</td><td>L ∝ k (đường thẳng)</td><td>Mỗi quái luôn cho cùng số level, dù level cao hay thấp. Không bao giờ chậm lại.</td></tr>
-<tr><td>1</td><td>L ∝ √k (căn bậc hai)</td><td>Muốn gấp đôi level phải giết gấp 4 lần. Chậm dần — giống người chơi vanilla.</td></tr>
-<tr><td>2</td><td>L ∝ ∛k (căn bậc ba)</td><td>Muốn gấp đôi level phải giết gấp 8 lần. Rất chậm ở level cao.</td></tr>
-</table>
-<table>
-<tr><th>Công thức</th><th>Nhận mỗi hạt</th><th>Cần để lên level</th><th>a, b, c</th><th>Dạng tăng</th></tr>
-<tr><td><b style="color:#e06c6c">A. Bạn đề xuất</b></td><td>x · L · n</td><td>9 · L</td><td>1, 1, 1</td><td>thẳng — không chậm lại</td></tr>
-<tr><td><b style="color:#5fcf80">B. Chỉ nhân đuôi</b></td><td>x · n</td><td>9 · L</td><td>1, 0, 1</td><td>căn bậc hai</td></tr>
-<tr><td><b style="color:#5ec8f2">C. Nhân đuôi, đường cong dốc</b></td><td>x · n</td><td>9 · L²</td><td>1, 0, 2</td><td>căn bậc ba</td></tr>
-<tr><td><b style="color:#c38bf0">D. Tuỳ chỉnh</b></td><td>x · n<sup>a</sup> · L<sup>b</sup></td><td>9 · L<sup>c</sup></td><td>bạn chọn</td><td>theo c − b</td></tr>
-</table>
-
-<div class="note"><strong>Hệ quả:</strong> chỉ hiệu <b>c − b</b> quyết định tốc độ. Vì vậy "giữ × L nhưng đổi cần 9 · L²" (1, 1, 2) cho tốc độ <b>y hệt B</b> (1, 0, 1) — chỉ khác con số hiển thị to hơn. Nhân thêm L ở phần nhận phải bù bằng thêm một bậc L ở phần cần.</div>
-<h3>Thử số</h3>
-<div class="xp-ctl">
-  <label>Kinh nghiệm mỗi quái x = <b id="xp-x-v"></b><input type="range" id="xp-x" min="1" max="50" value="5"></label>
-  <label>Số đuôi cố định n = <b id="xp-n-v"></b><input type="range" id="xp-n" min="1" max="9" value="5"></label>
-  <label>Số quái giết tối đa = <b id="xp-k-v"></b><input type="range" id="xp-k" min="100" max="20000" step="100" value="3000"></label>
-  <label>Tốc độ giết (quái / giờ thật) = <b id="xp-r-v"></b><input type="range" id="xp-r" min="10" max="600" step="10" value="60"></label>
-  <label class="xp-chk"><input type="checkbox" id="xp-auto" checked> Đuôi tự tăng theo khoá level (bỏ qua khoá ngày)</label>
-  <label class="xp-chk"><input type="checkbox" id="xp-log" checked> Trục level theo thang log</label>
-</div>
-<div class="xp-cus">D. Tuỳ chỉnh:
-  <label>a <input type="number" id="xp-a" value="1" step="0.5" min="0" max="3"></label>
-  <label>b <input type="number" id="xp-b" value="1" step="0.5" min="0" max="3"></label>
-  <label>c <input type="number" id="xp-c" value="1.5" step="0.5" min="0" max="4"></label>
-  <span id="xp-cus-msg"></span>
-</div>
-<div class="xp-legend" id="xp-legend"></div>
-<svg id="xp-chart" viewBox="0 0 960 440" role="img" aria-label="Đồ thị level theo số quái giết"></svg>
-<p class="tm-foot">Đường ngang nét đứt: mốc level mọc đuôi (18 → 81) và level 892 = đủ 891 điểm để max cả 9 nhánh. Bấm vào chú thích để ẩn/hiện đường.</p>
-
-<h3>Cần giết bao nhiêu quái để đạt mốc</h3>
-<table id="xp-tbl"></table>
-<p class="tm-foot">Mô phỏng từng quái một, bắt đầu từ level 1 với 0 kinh nghiệm. "—" = chưa tới trong giới hạn số quái. Giờ thật tính theo tốc độ giết ở trên. Chưa tính Mending và nguồn kinh nghiệm khác ngoài giết quái. Khi bật "đuôi tự tăng", khoá ngày bị bỏ qua — thực tế đuôi 9 cần ít nhất 108 ngày Minecraft (36 giờ thật).</p>
+<p class="tm-foot">* Mô phỏng giả định chủ nhặt ~300 KN/giờ. Đuôi 2 bị kinh nghiệm kéo dài (cày lv 1 → 18); đuôi 3 ngắn hơn nhờ phút dư. Từ đuôi 4 thời gian quyết định.</p>
 </section>
 
 <section id="s20"><h2>20. Bản đồ logic 3D — chỗ các luật chạm nhau <span class="tag">đang bàn</span></h2>
-<p>Mạng lập phương 6×6×6, chia đáy thành <b>9 ô 2×2</b> — mỗi ô là một nhóm luật (tên ghi dưới đáy). <b>Độ cao</b> là trạng thái: tầng dưới đã chốt, tầng 5 đang bàn, tầng trên cùng còn mở. Đường vàng nét đứt là <b>4 đường chéo chính</b> của khối. Mỗi <b>khối nhỏ</b> là một luật, khối càng to càng nối với nhiều luật. <b>Kéo chuột</b> để xoay, <b>lăn chuột</b> để phóng to, <b>bấm vào khối</b> để xem chi tiết.</p>
-<div class="lg-bar">
-  <span class="lg-k"><i style="background:#5fcf80"></i>Đã chốt</span>
-  <span class="lg-k"><i style="background:#e8893c"></i>Đang bàn</span>
-  <span class="lg-k"><i style="background:#e06c6c"></i>Còn mở</span>
-  <span class="lg-k"><i class="ln"></i>Ảnh hưởng</span>
-  <span class="lg-k"><i class="ln x"></i>Va chạm / rủi ro</span>
-  <span class="lg-k"><i class="ln o"></i>Câu hỏi treo</span>
+<p><b>6 mảng cốt lõi nằm trên 6 mặt khối</b> (trùng các file trong <code>claude/thiet-ke/</code>): <b>trên</b> Đuôi · <b>đáy</b> Level · thuộc tính · <b>trước</b> Skill · <b>sau</b> Thời gian · bộ đếm · <b>trái</b> Kitsune · thuần hoá · <b>phải</b> Phối giống. Hai mặt đối diện là hai mảng ít nối nhau nhất, nên đường xuyên qua lòng khối là chỗ đáng chú ý. Mỗi khối nhỏ là một luật, nằm trên mặt của mảng nó thuộc về: <b>đã chốt nằm sát mặt</b>, đang bàn lùi vào trong một chút, còn mở lùi sâu hơn. Khối càng to càng nối với nhiều luật. Đường vàng nét đứt là 4 đường chéo chính. Kéo chuột để xoay, lăn chuột để phóng to, bấm vào khối để xem chi tiết.</p>
+<div id="lg-full">
+<div class="lg-bar"><span class="tm-foot lg-ttl">Tick để bật / tắt từng kiểu:</span>
+  <label class="lg-k"><input type="checkbox" checked data-st="chot"><i style="background:#5fcf80"></i>Đã chốt</label>
+  <label class="lg-k"><input type="checkbox" checked data-st="ban"><i style="background:#e8893c"></i>Đang bàn</label>
+  <label class="lg-k"><input type="checkbox" checked data-st="mo"><i style="background:#e06c6c"></i>Còn mở</label>
+  <label class="lg-k"><input type="checkbox" checked data-et="n"><i class="ln"></i>Ảnh hưởng</label>
+  <label class="lg-k"><input type="checkbox" checked data-et="x"><i class="ln x"></i>Va chạm / rủi ro</label>
+  <label class="lg-k"><input type="checkbox" checked data-et="o"><i class="ln o"></i>Câu hỏi treo</label>
 </div>
 <div class="tm-bar">
   <button type="button" id="lg-rot">⏸ Dừng xoay</button>
   <button type="button" id="lg-hot">Chỉ hiện va chạm và câu treo</button>
   <button type="button" id="lg-reset">Về góc nhìn ban đầu</button>
+  <button type="button" id="lg-fs">⛶ Toàn màn hình</button>
   <span id="lg-stat" class="tm-foot"></span>
 </div>
-<div id="lg-box"><canvas id="lg-cv"></canvas><div id="lg-groups"></div></div>
+<div id="lg-box"><canvas id="lg-cv"></canvas><div id="lg-groups"></div><div id="lg-fsbtn"><button type="button" id="lg-side">◀ Thu menu</button> <button type="button" id="lg-exit">✕ Thoát</button></div></div>
 <div id="lg-info" class="note">Bấm vào một khối để xem luật đó nối với những luật nào.</div>
+</div>
 <h3>Điểm nóng — luật nối nhiều nhất</h3>
 <table id="lg-hotlist"></table>
-<p class="tm-foot">Bản đồ do Claude cập nhật theo tài liệu thiết kế <code>DESIGN_DUOI_CAO.md</code>. Khi chốt luật mới, nhờ Claude thêm nút và đường nối.</p>
+<p class="tm-foot">Bản đồ do Claude cập nhật theo tài liệu thiết kế <code>claude/thiet-ke/ (mục lục 00_MUC_LUC.md)</code>. Khi chốt luật mới, nhờ Claude thêm nút và đường nối.</p>
 </section>
 
 <footer>
@@ -812,7 +782,7 @@ secs.forEach(s=>obs.observe(s));
   function blank(){return DEF.map(function(n){var t=JSON.parse(JSON.stringify(n));t.name='';t.eff='';t.note='';t.keep=false;t.stats.forEach(function(x){x.name='';x.base='';x.unit=''});return t})}
   var BR=["Sinh lực", "Hồi phục", "Năng lượng", "Phòng thủ", "Sức mạnh", "Nhanh nhẹn", "Giác quan", "Thân mật", "Mang vác"];
   var TIERS=['foxy','kitsy','godzy'],TH={foxy:[0],kitsy:[30],godzy:[60]};DEF.forEach(function(n){if(TH[n.tier])n.th=TH[n.tier][0]});
-  var COL={foxy:'#e8893c',kitsy:'#5ec8f2',godzy:'#c38bf0'};
+  var COL={foxy:'#8bd94a',kitsy:'#5ec8f2',godzy:'#c38bf0'};
   var LB=['+0,9','+9%','−9%','cố định','+1 mỗi 2 ô','+1 mỗi 3 ô'];
   var $=function(i){return document.getElementById(i)};
   function clone(o){return JSON.parse(JSON.stringify(o))}
@@ -953,79 +923,30 @@ secs.forEach(s=>obs.observe(s));
 })();
 </script>
 
-<script>
-(function(){
-  var $=function(i){return document.getElementById(i)};
-  var COL={A:'#e06c6c',B:'#5fcf80',C:'#5ec8f2',D:'#c38bf0'};
-  var NAME={A:'A. Bạn đề xuất',B:'B. Chỉ nhân đuôi',C:'C. Nhân đuôi, đường cong dốc',D:'D. Tuỳ chỉnh'};
-  var off={};
-  var MARKS=[18,27,36,45,54,63,72,81,892];
-  var LCAP=5000;
-  function params(){
-    return {A:[1,1,1],B:[1,0,1],C:[1,0,2],D:[+$('xp-a').value||0,+$('xp-b').value||0,+$('xp-c').value||0]};
-  }
-  function sim(p,x,n0,K,auto){
-    var a=p[0],b=p[1],c=p[2],L=1,xp=0,pts=[[0,1]],hit={},step=Math.max(1,Math.floor(K/400));
-    for(var k=1;k<=K;k++){
-      var n=auto?Math.min(9,Math.max(1,Math.floor(L/9))):n0;
-      xp+=x*Math.pow(n,a)*Math.pow(L,b);
-      var guard=0;
-      while(L<LCAP){var need=9*Math.pow(L,c);if(xp<need)break;xp-=need;L++;if(++guard>100000)break}
-      MARKS.forEach(function(m){if(L>=m&&!(m in hit))hit[m]=k});
-      if(k%step===0||k===K)pts.push([k,L]);
-      if(L>=LCAP){pts.push([k,L]);for(var m2=0;m2<MARKS.length;m2++)if(!(MARKS[m2] in hit))hit[MARKS[m2]]=k;break}
-    }
-    return {pts:pts,hit:hit,end:L};
-  }
-  function draw(){
-    var x=+$('xp-x').value,n=+$('xp-n').value,K=+$('xp-k').value,r=+$('xp-r').value,auto=$('xp-auto').checked,lg=$('xp-log').checked;
-    $('xp-x-v').textContent=x;$('xp-n-v').textContent=auto?n+' (bị bỏ qua)':n;$('xp-k-v').textContent=K.toLocaleString('vi');$('xp-r-v').textContent=r;
-    var P=params(),R={},ymax=1;
-    var d=P.D,e=1+d[2]-d[1];
-    $('xp-cus-msg').textContent='c − b = '+(d[2]-d[1])+(e<=0?' → tăng vọt (bùng nổ)':(e===1?' → thẳng':' → L ∝ k^'+(1/e).toFixed(2)));
-    Object.keys(P).forEach(function(f){R[f]=sim(P[f],x,n,K,auto);if(!off[f])ymax=Math.max(ymax,R[f].end)});
-    ymax=Math.min(Math.max(ymax,100),LCAP);
-    var W=960,H=440,l=62,rr=18,t=16,bt=44,pw=W-l-rr,ph=H-t-bt;
-    function sx(k){return l+pw*k/K}
-    function sy(v){if(lg){return t+ph*(1-Math.log(Math.max(v,1))/Math.log(ymax))}return t+ph*(1-v/ymax)}
-    var s='';
-    // grid
-    var yt=[];if(lg){for(var p=1;p<=ymax;p*=10)yt.push(p)}else{var st=Math.pow(10,Math.floor(Math.log10(ymax)));if(ymax/st<4)st/=2;for(var v=0;v<=ymax;v+=st)yt.push(v)}
-    yt.forEach(function(v){var y=sy(v).toFixed(1);s+='<line x1="'+l+'" x2="'+(W-rr)+'" y1="'+y+'" y2="'+y+'" stroke="#262b38"/><text x="'+(l-8)+'" y="'+(+y+4)+'" text-anchor="end" fill="#8b93a5" font-size="11">'+v.toLocaleString('vi')+'</text>'});
-    for(var i=0;i<=5;i++){var kk=Math.round(K*i/5),X=sx(kk).toFixed(1);s+='<line x1="'+X+'" x2="'+X+'" y1="'+t+'" y2="'+(t+ph)+'" stroke="#262b38"/><text x="'+X+'" y="'+(t+ph+16)+'" text-anchor="middle" fill="#8b93a5" font-size="11">'+kk.toLocaleString('vi')+'</text>'}
-    s+='<text x="'+(l+pw/2)+'" y="'+(H-6)+'" text-anchor="middle" fill="#8b93a5" font-size="11.5">số quái đã giết k</text>';
-    s+='<text transform="translate(14 '+(t+ph/2)+') rotate(-90)" text-anchor="middle" fill="#8b93a5" font-size="11.5">level L</text>';
-    MARKS.forEach(function(m){if(m>ymax)return;var y=sy(m).toFixed(1);s+='<line x1="'+l+'" x2="'+(W-rr)+'" y1="'+y+'" y2="'+y+'" stroke="'+(m===892?'#e0b341':'#4a5166')+'" stroke-dasharray="4 4"/><text x="'+(W-rr-4)+'" y="'+(y-3)+'" text-anchor="end" fill="'+(m===892?'#e0b341':'#6b7387')+'" font-size="10">'+(m===892?'892 · max 9 nhánh':((m===18||m===81)?'lv '+m+' · '+(m/9)+' đuôi':''))+'</text>'});
-    Object.keys(R).forEach(function(f){if(off[f])return;
-      var pts=R[f].pts.map(function(q){return sx(q[0]).toFixed(1)+','+sy(Math.min(q[1],ymax)).toFixed(1)}).join(' ');
-      s+='<polyline points="'+pts+'" fill="none" stroke="'+COL[f]+'" stroke-width="2.2" stroke-linejoin="round"/>'});
-    s+='<rect x="'+l+'" y="'+t+'" width="'+pw+'" height="'+ph+'" fill="none" stroke="#3a4152"/>';
-    $('xp-chart').innerHTML=s;
-    $('xp-legend').innerHTML=Object.keys(COL).map(function(f){return '<span data-f="'+f+'" class="'+(off[f]?'off':'')+'"><i style="background:'+COL[f]+'"></i>'+NAME[f]+' — level '+R[f].end.toLocaleString('vi')+(R[f].end>=LCAP?'+':'')+'</span>'}).join('');
-    [].slice.call($('xp-legend').children).forEach(function(el){el.onclick=function(){off[el.dataset.f]=!off[el.dataset.f];draw()}});
-    var th='<tr><th>Mốc</th>'+Object.keys(R).map(function(f){return '<th style="color:'+COL[f]+'">'+NAME[f]+'</th>'}).join('')+'</tr>';
-    var rows=MARKS.map(function(m){return '<tr><td>'+(m===892?'<b>lv 892</b> · max 9 nhánh':'lv '+m+' · '+(m/9)+' đuôi')+'</td>'+Object.keys(R).map(function(f){var k=R[f].hit[m];if(k===undefined)return '<td class="num">—</td>';var hr=k/r;return '<td class="num'+(m===892&&hr<50?' bad':'')+'">'+k.toLocaleString('vi')+' quái · '+(hr<1?Math.round(hr*60)+' phút':hr.toFixed(hr<10?1:0)+' giờ')+'</td>'}).join('')+'</tr>'}).join('');
-    $('xp-tbl').innerHTML=th+rows;
-  }
-  ['xp-x','xp-n','xp-k','xp-r','xp-auto','xp-log','xp-a','xp-b','xp-c'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});
-  draw();
-})();
-</script>
+
 
 <script>
 (function(){
   var G={"duoi": ["Đuôi", "#e8893c"], "dem": ["Bộ đếm", "#a0a8b8"], "kn": ["Level · KN", "#5fcf80"], "tt": ["Thuộc tính", "#7fd1b9"], "skill": ["Skill · bốc thẻ", "#5ec8f2"], "don": ["Cộng dồn · công thức", "#c38bf0"], "thuan": ["Thuần hoá · kitsune", "#f0c05a"], "giong": ["Phối giống", "#f28ab2"], "hk": ["Hư không · dịch chuyển", "#8fa8ff"]},N=[["t_count", "duoi", "chot", "Số đuôi 1–9", "Cáo có 1–9 đuôi. Mỗi đuôi = 1 ô skill = 1 mạng."], ["t_daylock", "duoi", "chot", "Khoá thời gian bậc thang r=1,5", "Bước k → k+1 = 19,73 × 1,5^(k−1) phút chơi; tổng 972 phút tới 9 đuôi (chốt 2026-12-12, thay K2 k×27). Giữ phút dư. Hiển thị song song phút + ngày Minecraft."], ["t_lvlock", "duoi", "chot", "Khoá level 9×n", "Kitsune: đuôi n cần level 9×n. Cáo hoang không cần."], ["t_life", "duoi", "chot", "Đuôi = mạng", "Chết chí mạng khi ≥ 2 đuôi → mất 1 đuôi, sống sót. 1 đuôi → chết thật."], ["t_loss", "duoi", "chot", "Mất ô cuối", "Mất đuôi → mất ô lớn nhất và skill trong ô đó; ô khác không ảnh hưởng."], ["t_totem", "duoi", "chot", "Hiệu ứng vật tổ", "Mỗi lần mất đuôi: xoá hiệu ứng, Hồi máu II 45 s, Hấp thụ II 5 s, Kháng lửa 40 s."], ["t_regrow", "duoi", "chot", "Mọc lại đuôi mất", "Mọc lại theo khoá ngày của bước vừa mất; level đã đủ sẵn."], ["c_age", "dem", "chot", "Tuổi", "Chỉ cho biết đã sống bao lâu, không ảnh hưởng gì."], ["c_afk", "dem", "chot", "Chống treo máy", "Ngày và tuổi chỉ tính khi chủ trong 27 block, thao tác < 9 phút, cùng chiều không gian."], ["x_curve", "kn", "chot", "Đường cong 9×L, trần lv 891", "Level L → L+1 cần 9×L KN. Trần lv 891 (O1: lv 1 có sẵn 1 điểm, mỗi level +1 → 891 điểm = 9 × 99). Chạm trần: ngừng nhận KN, thanh đầy, hiện MAX. Skill kitsy Phá giới hạn (đề xuất): trần lv 900."], ["x_gain", "kn", "chot", "KN nhận = hạt × đuôi × 9", "Chốt 2026-12-12. Không nhân theo level. Kết hợp khoá thời gian r=1,5: từ đuôi 4 thời gian quyết định; chạm trần lv 891 ~150 giờ (giả định 300 KN/giờ)."], ["x_share", "kn", "chot", "Bản sao khi chủ nhặt", "Chủ nhặt hạt → kitsune trong 27 block nhận thêm phần riêng."], ["x_credit", "kn", "chot", "Ghi công như sói", "Kitsune đánh quái → công tính cho chủ → rơi KN và vật phẩm."], ["s_points", "tt", "chot", "1 stat point / level", "Điểm dùng chung, tự chia vào 9 nhánh. Đặt lại toàn bộ điểm (chốt 2026-12-12) chỉ qua vật phẩm + công trình kích hoạt; chi tiết chưa bàn."], ["s_cap", "tt", "chot", "9 nhánh × trần 99", "Tổng 891 điểm để max hết — buộc chọn hướng build."], ["s_mile", "tt", "chot", "Mốc dùng 0 / 30 / 60", "Chốt 2026-12-12: skill dùng được khi nhánh của nó đạt foxy 0, kitsy 30, godzy 60 stat point. Chưa đủ: vẫn bốc, đặt ô được nhưng hoá xám."], ["k_18", "skill", "chot", "54 skill độc lập", "Hướng 1 + mở rộng: 9 nhánh × (3 foxy + 2 kitsy + 1 godzy). Foxy 3 chỉ số (1 chính), kitsy 6 (2 chính), godzy 9 (3 chính)."], ["k_draw", "skill", "chot", "Lên đuôi: bốc 3 chọn 1", "Mỗi lần mọc đuôi hiện 3 skill ngẫu nhiên. Tối đa 8 lần."], ["k_rate", "skill", "chot", "Tỉ lệ 3 : 0,99 : 0,003", "Chốt cách ② (chia lại) 2026-12-12: mỗi thẻ foxy 75,1% · kitsy 24,8% · godzy 0,075%. Godzy gần như chỉ đến từ B2 ở đuôi 9; B1 hiếm khi cần."], ["k_tiers", "skill", "chot", "3 bậc hiếm", "Điều kiện dùng (chốt 2026-12-12): điểm ở nhánh của skill — foxy 0–99, kitsy 30–99, godzy 60–99. Chưa đủ vẫn bốc và đặt ô được, nhưng skill hoá xám, không hoạt động; đủ điểm thì tự bật."], ["k_slots", "skill", "chot", "Số ô = số đuôi", "Ô có thứ tự. Xác nhận xong thì khoá."], ["k_unlock", "skill", "chot", "Ô khoá, mở khi mọc đuôi", "Ô bị khoá; chỉ mở khi mọc đuôi. Lúc mở: dời skill giữa các ô (kèm cấp), đè = xoá skill cũ (popup xác nhận). G1: mọc mới đuôi 9 có popup cảnh báo; thẻ godzy bắt buộc vào ô 9 rồi chốt. V2: mọc lại đuôi đã mất vẫn mở khoá. (2026-12-12)"], ["k_birth", "skill", "chot", "Skill Sinh nở", "Một trong 18. Điều kiện phối giống kitsune."], ["k_fly", "skill", "chot", "Thiên phi (godzy)", "Bay theo chủ. Giải tình huống B5."], ["k_cleanse", "skill", "chot", "Thanh tẩy (kitsy)", "Xoá hiệu ứng xấu vừa nhận. Giải tình huống E1."], ["k_star", "skill", "ban", "Ngọc tinh tú (godzy)", "Hiến 1 đuôi cứu chủ. Nếu hồi chiêu ngắn → chủ gần bất tử."], ["d_mult", "don", "chot", "Cùng ô → lên cấp", "Đặt skill trùng vào cùng ô: cấp 2, cấp 3."], ["d_add", "don", "chot", "Ô khác → cộng", "Đặt skill trùng sang ô khác: cộng theo loại chỉ số."], ["d_cap3", "don", "chot", "Chỉ 1 skill cấp 3", "8 ô còn lại chỉ cấp 1."], ["d_max", "don", "chot", "Nhãn MAX", "Cấp 3 → MAX. Skill bật/tắt → MAX từ đầu, không cộng dồn."], ["d_dup", "don", "chot", "Bản trùng phải bốc lại", "Không có kho dùng lại."], ["d_copies", "don", "chot", "Số bản = ô + cấp − 1 ≤ 8", "Hệ quả: tổ hợp cần quá 8 bản không đạt được."], ["f_val", "don", "chot", "F1: nhãn từng chỉ số", "Mỗi chỉ số của skill gắn nhãn cộng dồn: +0,9 mỗi ô hoặc +9% giá trị hiện tại mỗi ô (mặc định: gốc < 10 → +0,9; gốc ≥ 10 → +9%), rồi × cấp. Chốt 2026-12-12, thay luật +9 cũ."], ["f_dur", "don", "chot", "Thời lượng: nhãn +9%", "Thời lượng: gốc × 1,09^k × cấp (theo F1, nhãn +9%)."], ["f_cd", "don", "chot", "Hồi chiêu: mặc định cố định", "Bộ 5 nhãn F1 đã chốt: hồi chiêu mặc định cố định; skill nào cần thì gắn −9% (gốc × 0,91^k ÷ cấp)."], ["f_p2", "don", "chot", "P2: có cả hai → chờ cố định", "Skill có cả thời lượng và hồi chiêu: hồi chiêu không đổi, chỉ thời lượng tăng."], ["q_unit", "don", "mo", "Đơn vị thời gian", "Giây / phút / ngày tuỳ skill? Skill mạnh cần hồi chiêu dài."], ["m_tame", "thuan", "chot", "Vật phẩm thuần hoá", "Táo vàng 1/9 · chorus 1/3 · táo vàng phù phép 1/1."], ["m_kit", "thuan", "chot", "Kitsune loài riêng", "foxai:kitsune, kế thừa TamableAnimal, chuyển bằng convertTo."], ["m_wild", "thuan", "chot", "Cáo hoang 1–5 đuôi", "Chỉ khoá ngày, tối đa 5, 0 KN. Thuần hoá giữ tuổi và số đuôi."], ["m_owner", "thuan", "chot", "Chủ = ô tin tưởng 0", "Gộp chủ và lòng tin. Ô 1 = bạn."], ["b_tail", "giong", "chot", "Đuôi con", "Bố/mẹ 1 đuôi → con 1. Còn lại ngẫu nhiên [1, min−1]."], ["b_kit", "giong", "chot", "Phối kitsune", "Cả hai ≥ 3 đuôi + có Sinh nở. Mỗi bố mẹ nghỉ đuôi × 27 phút chơi (chốt 2026-12-12). Ăn 3 món thuần hoá."], ["b_baby", "giong", "mo", "Con trưởng thành", "Ở level mọc đuôi tiếp theo: con b đuôi → level 9×(b+1)? Chưa xác nhận."], ["v_rescue", "hk", "chot", "Cứu khỏi hư không", "Nhận sát thương hư không → về trạng thái thường → dịch chuyển về chủ."], ["v_freeze", "hk", "chot", "Chủ vắng → đóng băng", "Chủ thoát game, chờ hồi sinh, khán giả, chunk chưa tải."], ["v_b1", "hk", "mo", "Chủ ở chiều khác", "Kitsune vẫn rơi trên server nhiều người — đóng băng như B2–B4?"]],E=[["t_count", "k_slots", "số ô = số đuôi", "n"], ["t_count", "t_life", "mỗi đuôi là 1 mạng", "n"], ["t_life", "t_loss", "chết → mất đuôi", "n"], ["t_loss", "k_slots", "mất ô cuối", "n"], ["t_loss", "t_totem", "mỗi lần mất", "n"], ["t_loss", "t_regrow", "đuôi mất mọc lại", "n"], ["t_regrow", "t_daylock", "theo khoá thời gian", "n"], ["t_regrow", "k_draw", "mọc lại cũng bốc 3 thẻ", "n"], ["t_regrow", "k_rate", "B2 chỉ cho mọc MỚI đuôi 9 (mọc lại không có) → hết farm", "n"], ["t_daylock", "t_count", "thêm đuôi", "n"], ["t_lvlock", "t_count", "thêm đuôi", "n"], ["x_curve", "t_lvlock", "đủ level mới mọc", "n"], ["x_gain", "x_curve", "tốc độ lên level", "n"], ["x_gain", "s_cap", "chạm trần lv 891 ~150 giờ", "n"], ["x_share", "x_gain", "nguồn KN", "n"], ["x_credit", "x_share", "quái rơi hạt", "n"], ["c_afk", "t_daylock", "chỉ tính ngày khi hoạt động", "n"], ["c_afk", "c_age", "chỉ tính tuổi khi hoạt động", "n"], ["x_curve", "s_points", "mỗi level +1", "n"], ["s_points", "s_cap", "chia vào nhánh", "n"], ["s_cap", "s_mile", "đạt mốc", "n"], ["s_mile", "k_draw", "chưa đủ điểm → hoá xám", "n"], ["k_18", "k_draw", "chậu bốc", "n"], ["k_18", "d_dup", "bể lớn → cộng dồn hiếm (foxy ≥2 lần 17%)", "x"], ["k_rate", "k_draw", "tỉ lệ từng bậc", "n"], ["k_rate", "k_birth", "Sinh nở ~28% con có", "x"], ["k_rate", "k_fly", "Thiên phi ~11% con có", "x"], ["k_tiers", "k_rate", "theo bậc", "n"], ["t_count", "k_draw", "8 lần lên đuôi = 8 lần bốc", "n"], ["k_draw", "d_dup", "bản trùng chỉ từ bốc", "n"], ["d_dup", "d_copies", "đếm bản", "n"], ["d_copies", "d_mult", "giới hạn cấp", "n"], ["d_copies", "d_add", "giới hạn ô", "n"], ["d_mult", "d_cap3", "chặn", "n"], ["d_cap3", "d_max", "cấp 3 = MAX", "n"], ["d_mult", "f_val", "× cấp", "n"], ["d_add", "f_val", "+0,9 hoặc +9% mỗi ô", "n"], ["d_mult", "f_dur", "× cấp", "n"], ["d_add", "f_dur", "+9% mỗi ô", "n"], ["d_mult", "f_cd", "÷ cấp", "n"], ["d_add", "f_cd", "−9% mỗi ô", "n"], ["f_p2", "f_cd", "nhóm có cả hai: hồi chiêu cố định", "n"], ["f_dur", "f_p2", "chỉ thời lượng tăng", "n"], ["f_cd", "q_unit", "hồi chiêu ngắn quá?", "o"], ["k_unlock", "k_slots", "chọn lại", "n"], ["k_unlock", "d_mult", "dời cả ô kèm cấp", "n"], ["k_unlock", "t_regrow", "V2: mọc lại vẫn mở khoá (kể cả sau đuôi 9)", "n"], ["t_loss", "d_cap3", "mất ô cấp 3 = mất cả cấp (dời lên ô đầu để bảo vệ)", "n"], ["k_birth", "b_kit", "điều kiện", "n"], ["k_fly", "v_rescue", "giải B5", "n"], ["k_cleanse", "v_rescue", "giải E1", "n"], ["k_star", "t_loss", "hiến đuôi = mất ô cuối", "n"], ["k_star", "f_cd", "hồi chiêu ngắn → chủ gần bất tử", "x"], ["k_star", "q_unit", "cần đơn vị dài", "o"], ["m_tame", "m_kit", "biến thành", "n"], ["m_wild", "m_kit", "giữ tuổi, đuôi", "n"], ["m_wild", "t_daylock", "chỉ khoá ngày, tối đa 5", "n"], ["m_kit", "m_owner", "có chủ", "n"], ["m_owner", "x_share", "phạm vi 27 block", "n"], ["m_owner", "v_rescue", "về cạnh chủ", "n"], ["m_kit", "t_lvlock", "chỉ kitsune có khoá level", "n"], ["b_tail", "t_count", "số đuôi lúc sinh", "n"], ["b_kit", "b_baby", "sinh con", "n"], ["b_baby", "x_curve", "lớn theo level", "o"], ["v_freeze", "c_afk", "cùng điều kiện chủ vắng", "n"], ["v_b1", "v_freeze", "có đóng băng không?", "o"], ["d_max", "f_val", "bật/tắt không có con số", "n"]];
   var SC={chot:'#5fcf80',ban:'#e8893c',mo:'#e06c6c'},SN={chot:'Đã chốt',ban:'Đang bàn',mo:'Còn mở'};
-  var SEC={dem:[0,0],kn:[1,0],tt:[2,0],duoi:[0,1],don:[1,1],skill:[2,1],hk:[0,2],thuan:[1,2],giong:[2,2]};
+  // 6 mảng cốt lõi trên 6 mặt khối (trùng thư mục thiet-ke/)
+  var SUB=G,M6={duoi:'duoi',dem:'tg',skill:'skill',don:'skill',kn:'kn',tt:'kn',thuan:'thuan',hk:'thuan',giong:'giong'};
+  G={duoi:['Đuôi','#e8893c'],kn:['Level · thuộc tính','#5fcf80'],skill:['Skill','#5ec8f2'],tg:['Thời gian · bộ đếm','#a0a8b8'],thuan:['Kitsune · thuần hoá','#f0c05a'],giong:['Phối giống','#f28ab2']};
+  // mặt: [trục, dấu, nhãn vị trí]  — đối diện nhau là các mảng ít nối nhất
+  var FACE={duoi:[1,-1,'trên'],kn:[1,1,'đáy'],skill:[2,1,'trước'],tg:[2,-1,'sau'],thuan:[0,-1,'trái'],giong:[0,1,'phải']};
+  N.forEach(function(n){n[5]=n[1];n[1]=M6[n[1]]||n[1]});
   var ST=58,B=3*ST;
   var cv=document.getElementById('lg-cv'),ctx=cv.getContext('2d');
   var byId={},deg={};N.forEach(function(n,i){byId[n[0]]=i;deg[n[0]]=0});
   E.forEach(function(e){deg[e[0]]++;deg[e[1]]++});
   var gk=Object.keys(G),cnt={},P=[];
-  N.forEach(function(n){var g=n[1],s=SEC[g];cnt[g]=cnt[g]||{chot:0,ban:0,mo:0};var lvl,idx;
-    if(n[2]==='chot'){idx=cnt[g].chot++;lvl=Math.min(3,Math.floor(idx/4));idx%=4}else if(n[2]==='ban'){idx=cnt[g].ban++%4;lvl=4}else{idx=cnt[g].mo++%4;lvl=5}
-    var gx=s[0]*2+(idx%2),gz=s[1]*2+Math.floor(idx/2);
-    P.push({x:(gx-2.5)*ST,y:(2.5-lvl)*ST,z:(gz-2.5)*ST,h:7+Math.sqrt(deg[n[0]])*2.6})});
+  var SLOT=[];for(var u=-2;u<=2;u++)for(var v=-2;v<=2;v++)SLOT.push([u,v]);SLOT.sort(function(a,b){return (a[0]*a[0]+a[1]*a[1])-(b[0]*b[0]+b[1]*b[1])||a[0]-b[0]||a[1]-b[1]});
+  var ORD={chot:0,ban:1,mo:2},DEP={chot:0,ban:.6,mo:1.2};
+  P=new Array(N.length);
+  Object.keys(G).forEach(function(g){var f=FACE[g],ax=f[0],o=[0,1,2].filter(function(k){return k!==ax});
+    var list=N.map(function(n,i){return i}).filter(function(i){return N[i][1]===g}).sort(function(a,b){return (N[a][5]<N[b][5]?-1:N[a][5]>N[b][5]?1:0)||ORD[N[a][2]]-ORD[N[b][2]]});
+    list.forEach(function(i,k){var sl=SLOT[k%SLOT.length],c=[0,0,0];c[ax]=f[1]*(B-DEP[N[i][2]]*ST);c[o[0]]=sl[0]*ST;c[o[1]]=sl[1]*ST;
+      P[i]={x:c[0],y:c[1],z:c[2],h:6+Math.sqrt(deg[N[i][0]])*2.3}})});
   var rx=.5,ry=.62,zoom=1,auto=true,hot=false,sel=null,hover=null,goff={},W=0,H=0,proj=[],cy_,sy_,cx_,sx_,F;
   function resize(){var r=cv.getBoundingClientRect(),dp=window.devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*dp;cv.height=H*dp;ctx.setTransform(dp,0,0,dp,0,0)}
   function rot(x,y,z){var X=x*cy_-z*sy_,Z=x*sy_+z*cy_,Y=y*cx_-Z*sx_;Z=y*sx_+Z*cx_;return [X,Y,Z]}
@@ -1033,27 +954,24 @@ secs.forEach(s=>obs.observe(s));
   function line(a,b,col,w,alpha,dash){ctx.globalAlpha=alpha;ctx.strokeStyle=col;ctx.lineWidth=w;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
   function shade(hex,k){var n=parseInt(hex.slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;return 'rgb('+Math.round(r*k)+','+Math.round(g*k)+','+Math.round(b*k)+')'}
   var FACES=[[[1,0,0],[1,3,7,5],.72],[[-1,0,0],[0,4,6,2],.72],[[0,-1,0],[0,1,5,4],1],[[0,1,0],[2,6,7,3],.45],[[0,0,1],[4,5,7,6],.58],[[0,0,-1],[0,2,3,1],.58]];
-  function visibleNode(i){var n=N[i];if(goff[n[1]])return false;if(hot){if(n[2]!=='chot')return true;return E.some(function(e){return e[3]!=='n'&&(e[0]===n[0]||e[1]===n[0])})}return true}
-  function visibleEdge(e){if(!visibleNode(byId[e[0]])||!visibleNode(byId[e[1]]))return false;return hot?e[3]!=='n':true}
+  var soff={},eoff={};
+  function visibleNode(i){var n=N[i];if(goff[n[1]]||soff[n[2]])return false;if(hot){if(n[2]!=='chot')return true;return E.some(function(e){return e[3]!=='n'&&(e[0]===n[0]||e[1]===n[0])})}return true}
+  function visibleEdge(e){if(eoff[e[3]])return false;if(!visibleNode(byId[e[0]])||!visibleNode(byId[e[1]]))return false;return hot?e[3]!=='n':true}
   function draw(){
     if(auto&&!drag)ry+=.0025;
     cy_=Math.cos(ry);sy_=Math.sin(ry);cx_=Math.cos(rx);sx_=Math.sin(rx);F=Math.min(W,H)*2.05*zoom;
     ctx.clearRect(0,0,W,H);
-    // floor lattice
-    for(var i=0;i<=6;i++){var v=(i-3)*ST,maj=(i%2===0);
-      line(pj(v,B,-B),pj(v,B,B),maj?'#4a5470':'#2a3040',maj?1.3:1,maj?.8:.6);
-      line(pj(-B,B,v),pj(B,B,v),maj?'#4a5470':'#2a3040',maj?1.3:1,maj?.8:.6)}
+    // lưới mờ và nhãn trên 6 mặt
+    Object.keys(G).forEach(function(g){if(goff[g])return;var f=FACE[g],ax=f[0],o=[0,1,2].filter(function(k){return k!==ax});
+      function P3(a,b,d){var c=[0,0,0];c[ax]=f[1]*d;c[o[0]]=a;c[o[1]]=b;return pj(c[0],c[1],c[2])}
+      for(var t=-3;t<=3;t++){var v=t*ST;line(P3(v,-B,B),P3(v,B,B),G[g][1],1,.13);line(P3(-B,v,B),P3(B,v,B),G[g][1],1,.13)}
+      var q=P3(0,0,B+ST*.9);ctx.globalAlpha=.85;ctx.fillStyle=G[g][1];ctx.font='bold 12px Consolas,monospace';var tx=G[g][0];ctx.fillText(tx,q.x-ctx.measureText(tx).width/2,q.y+4)});
     // cube frame
     var C=[];for(var c=0;c<8;c++)C.push(pj(c&1?B:-B,c&2?B:-B,c&4?B:-B));
     [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]].forEach(function(e){line(C[e[0]],C[e[1]],'#5b6688',1.4,.75)});
     // 4 main diagonals
     [[0,7],[1,6],[2,5],[3,4]].forEach(function(e){line(C[e[0]],C[e[1]],'#e0b341',1,.28,[8,6])});
     ctx.setLineDash([]);
-    // level ticks on one vertical edge
-    ctx.globalAlpha=.75;ctx.font='10.5px Consolas,monospace';
-    [['Đã chốt',1],['Đang bàn',4],['Còn mở',5]].forEach(function(t){var q=pj(-B,(2.5-t[1])*ST,-B);ctx.fillStyle=t[0]==='Đã chốt'?SC.chot:(t[0]==='Đang bàn'?SC.ban:SC.mo);ctx.fillText('◀ '+t[0],q.x+6,q.y+4)});
-    // sector labels on floor
-    gk.forEach(function(g){if(goff[g])return;var s=SEC[g],q=pj((s[0]*2-2)*ST,B,(s[1]*2-2)*ST);ctx.globalAlpha=.55;ctx.fillStyle=G[g][1];ctx.font='10.5px Consolas,monospace';var t=G[g][0];ctx.fillText(t,q.x-ctx.measureText(t).width/2,q.y+4)});
     proj=P.map(function(p,i){var q=pj(p.x,p.y,p.z);q.i=i;return q});
     var nb={};if(sel){nb[sel]=1;E.forEach(function(e){if(e[0]===sel)nb[e[1]]=1;if(e[1]===sel)nb[e[0]]=1})}
     E.forEach(function(e){if(!visibleEdge(e))return;var a=proj[byId[e[0]]],b=proj[byId[e[1]]];
@@ -1090,13 +1008,24 @@ secs.forEach(s=>obs.observe(s));
     if(!id){box.innerHTML='Bấm vào một khối để xem luật đó nối với những luật nào.';return}
     auto=false;document.getElementById('lg-rot').textContent='▶ Xoay tự động';
     var n=N[byId[id]],out=E.filter(function(e){return e[0]===id}),inn=E.filter(function(e){return e[1]===id});
-    box.innerHTML='<b style="color:'+G[n[1]][1]+'">'+esc(n[3])+'</b> · '+G[n[1]][0]+' · <b class="s-'+n[2]+'">'+SN[n[2]]+'</b> · nối '+deg[id]+' luật<br>'+esc(n[4])
+    box.innerHTML='<b style="color:'+G[n[1]][1]+'">'+esc(n[3])+'</b> · '+G[n[1]][0]+(SUB[n[5]]&&SUB[n[5]][0]!==G[n[1]][0]?' ('+SUB[n[5]][0]+')':'')+' · <b class="s-'+n[2]+'">'+SN[n[2]]+'</b> · nối '+deg[id]+' luật<br>'+esc(n[4])
       +(inn.length?'<div style="margin-top:8px">Chịu ảnh hưởng từ:</div><ul>'+inn.map(function(e){return '<li>'+link(e[0])+' — '+esc(e[2])+tag(e[3])+'</li>'}).join('')+'</ul>':'')
       +(out.length?'<div style="margin-top:8px">Ảnh hưởng tới (sửa luật này thì phải xem lại):</div><ul>'+out.map(function(e){return '<li>'+link(e[1])+' — '+esc(e[2])+tag(e[3])+'</li>'}).join('')+'</ul>':'');
     [].slice.call(box.querySelectorAll('[data-go]')).forEach(function(a){a.onclick=function(){select(a.dataset.go)}});
   }
   document.getElementById('lg-groups').innerHTML=gk.map(function(k){return '<span data-g="'+k+'"><i style="background:'+G[k][1]+'"></i>'+G[k][0]+'</span>'}).join('');
   [].slice.call(document.querySelectorAll('#lg-groups span')).forEach(function(s){s.onclick=function(){goff[s.dataset.g]=!goff[s.dataset.g];s.classList.toggle('off')}});
+  [].slice.call(document.querySelectorAll('.lg-bar input')).forEach(function(cb){cb.onchange=function(){var off=!cb.checked;if(cb.dataset.st)soff[cb.dataset.st]=off;else eoff[cb.dataset.et]=off;cb.parentNode.classList.toggle('off',off);
+    if(sel&&soff[N[byId[sel]][2]])select(null)}});
+  var FULL=document.getElementById('lg-full');
+  function fsOn(on){FULL.classList.toggle('fs',on);FULL.classList.remove('closed');document.body.style.overflow=on?'hidden':'';document.getElementById('lg-fs').textContent=on?'✕ Thoát toàn màn hình':'⛶ Toàn màn hình';
+    try{if(on&&FULL.requestFullscreen&&!document.fullscreenElement)FULL.requestFullscreen().catch(function(){});if(!on&&document.fullscreenElement)document.exitFullscreen()}catch(e){}
+    setTimeout(resize,50);setTimeout(resize,260)}
+  document.getElementById('lg-fs').onclick=function(){fsOn(!FULL.classList.contains('fs'))};
+  document.getElementById('lg-exit').onclick=function(){fsOn(false)};
+  document.getElementById('lg-side').onclick=function(){FULL.classList.toggle('closed');this.textContent=FULL.classList.contains('closed')?'☰ Menu':'◀ Thu menu';setTimeout(resize,50);setTimeout(resize,260)};
+  document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&FULL.classList.contains('fs'))fsOn(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&FULL.classList.contains('fs'))fsOn(false)});
   document.getElementById('lg-rot').onclick=function(){auto=!auto;this.textContent=auto?'⏸ Dừng xoay':'▶ Xoay tự động'};
   document.getElementById('lg-hot').onclick=function(){hot=!hot;this.textContent=hot?'Hiện tất cả':'Chỉ hiện va chạm và câu treo'};
   document.getElementById('lg-reset').onclick=function(){rx=.5;ry=.62;zoom=1;select(null)};
