@@ -649,6 +649,245 @@ function Foxfind {
     }
 }
 
+function Start-FoxWikiServerLoop {
+    <# .SYNOPSIS
+    HTTP server tren 127.0.0.1, chi phuc vu FOX_WIKI.html. Chay trong tien trinh nen do "fw -serve" tao. #>
+    param([int]$Port)
+    $wiki = Join-Path (Get-FoxRoot) 'FOX_WIKI.html'
+    $listener = New-Object System.Net.HttpListener
+    # Chi loopback: khong can quyen Admin va may khac trong LAN khong ket noi duoc
+    $listener.Prefixes.Add("http://127.0.0.1:$Port/")
+    $listener.Start()
+    while ($listener.IsListening) {
+        $context = $listener.GetContext()
+        try {
+            $request = $context.Request
+            $response = $context.Response
+            # Chi nhan ten may cuc bo va ten tailnet, chan trang web la goi vao qua DNS rebinding
+            $hostName = "$($request.UserHostName)" -replace ':\d+$', ''
+            if ($hostName -notmatch '^(127\.0\.0\.1|localhost|.+\.ts\.net)$') {
+                $response.StatusCode = 403
+            } elseif ('GET', 'HEAD' -notcontains $request.HttpMethod) {
+                $response.StatusCode = 405
+            } else {
+                # So khop nguyen chuoi, khong ghep duong dan tu URL vao o dia
+                $path = ($request.RawUrl -split '[?#]')[0]
+                if (('/', '/FOX_WIKI.html' -notcontains $path) -or
+                    -not (Test-Path -LiteralPath $wiki -PathType Leaf)) {
+                    $response.StatusCode = 404
+                } else {
+                    $bytes = [IO.File]::ReadAllBytes($wiki)
+                    $response.ContentType = 'text/html; charset=utf-8'
+                    $response.Headers.Add('Cache-Control', 'no-cache')
+                    $response.ContentLength64 = $bytes.Length
+                    if ($request.HttpMethod -eq 'GET') {
+                        $response.OutputStream.Write($bytes, 0, $bytes.Length)
+                    }
+                }
+            }
+        } catch {
+            try { $context.Response.StatusCode = 500 } catch { }
+        } finally {
+            # Trinh duyet ngat giua chung khong duoc lam sap server
+            try { $context.Response.Close() } catch { }
+        }
+    }
+}
+
+function Get-FoxWikiServer {
+    <# .SYNOPSIS
+    Tim tien trinh server wiki cua repo nay dang chay. #>
+    $script = Join-Path (Get-FoxRoot) 'tools\foxsc.ps1'
+    $pattern = [regex]::Escape(". '$($script.Replace("'", "''"))'; Start-FoxWikiServerLoop -Port ") + '(\d+)'
+    foreach ($p in Get-CimInstance Win32_Process -Filter "Name='powershell.exe'") {
+        if ("$($p.CommandLine)" -match $pattern) {
+            New-Object PSObject -Property @{ Id = $p.ProcessId; Port = [int]$Matches[1] }
+        }
+    }
+}
+
+function Start-FoxWikiServer {
+    <# .SYNOPSIS
+    Khoi dong server wiki chay nen. Tra ve cong dang phuc vu, hoac 0 neu that bai. #>
+    param([int]$Port, [switch]$PortGiven)
+    $running = @(Get-FoxWikiServer) | Select-Object -First 1
+    if ($running) {
+        if ($PortGiven -and $running.Port -ne $Port) {
+            Write-Host "Server dang chay o cong $($running.Port). Go fw -stop truoc khi doi cong." -ForegroundColor Yellow
+            return 0
+        }
+        Write-Host "Server dang chay: http://127.0.0.1:$($running.Port)/FOX_WIKI.html"
+        return $running.Port
+    }
+    if (Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue) {
+        Write-Host "Cong $Port dang ban. Chon cong khac, vi du: fw -serve -port $($Port + 1)" -ForegroundColor Yellow
+        return 0
+    }
+    $script = (Join-Path (Get-FoxRoot) 'tools\foxsc.ps1').Replace("'", "''")
+    $command = ". '$script'; Start-FoxWikiServerLoop -Port $Port"
+    $process = Start-Process powershell.exe -ArgumentList "-NoProfile -Command `"$command`"" `
+        -WorkingDirectory $env:TEMP -WindowStyle Hidden -PassThru
+    # Cho toi khi server that su nghe cong
+    for ($i = 0; $i -lt 50 -and -not $process.HasExited; $i++) {
+        if (Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue) {
+            Write-Host "Server dang chay: http://127.0.0.1:$Port/FOX_WIKI.html" -ForegroundColor Green
+            return $Port
+        }
+        Start-Sleep -Milliseconds 200
+    }
+    if (-not $process.HasExited) { Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue }
+    Write-Host "Khong khoi dong duoc server o cong $Port. Thu cong khac bang -port." -ForegroundColor Red
+    return 0
+}
+
+function Get-FoxTailscaleServe {
+    <# .SYNOPSIS
+    Doc cau hinh tailscale serve: Empty, Ours (chi proxy vao cac cong cho truoc) va Url. #>
+    param([int[]]$Ports)
+    $json = (tailscale serve status --json) -join "`n"
+    if ($LASTEXITCODE -ne 0) { throw 'Khong doc duoc tailscale serve status' }
+    $config = $json | ConvertFrom-Json
+    $keys = @($config.PSObject.Properties | ForEach-Object { $_.Name })
+    $targets = @()
+    $url = $null
+    if ($config.Web) {
+        foreach ($site in $config.Web.PSObject.Properties) {
+            foreach ($handler in $site.Value.Handlers.PSObject.Properties) {
+                $targets += "$($handler.Value.Proxy)"
+            }
+            $url = 'https://' + ($site.Name -replace ':443$', '') + '/'
+        }
+    }
+    $allowed = @($Ports | ForEach-Object { "http://127.0.0.1:$_" })
+    $foreign = @($targets | Where-Object { $allowed -notcontains $_.TrimEnd('/') })
+    $otherKeys = @($keys | Where-Object { 'TCP', 'Web' -notcontains $_ })
+    $tcpCount = 0
+    if ($config.TCP) { $tcpCount = @($config.TCP.PSObject.Properties).Count }
+    New-Object PSObject -Property @{
+        Empty = ($keys.Count -eq 0)
+        Ours  = ($targets.Count -gt 0 -and $foreign.Count -eq 0 -and $otherKeys.Count -eq 0 -and $tcpCount -le 1)
+        Url   = $url
+    }
+}
+
+function Get-FoxSharedPortFile {
+    <# .SYNOPSIS
+    File ghi nho cong da chia se qua Tailscale, de fw -stop go dung ke ca sau khi khoi dong lai may. #>
+    Join-Path $env:LOCALAPPDATA 'foxwiki-tailscale-port.txt'
+}
+
+function Start-FoxWikiTailscale {
+    <# .SYNOPSIS
+    Chia se server wiki trong tailnet bang tailscale serve. #>
+    param([int]$Port, [switch]$PortGiven)
+    $Port = Start-FoxWikiServer -Port $Port -PortGiven:$PortGiven
+    if (-not $Port) { return }
+    if (-not (Get-Command tailscale -ErrorAction SilentlyContinue)) {
+        Write-Host "Khong tim thay tailscale trong PATH, chua chia se duoc." -ForegroundColor Yellow
+        return
+    }
+    try {
+        $state = Get-FoxTailscaleServe -Ports $Port
+        if (-not $state.Empty -and -not $state.Ours) {
+            Write-Host "tailscale serve dang co cau hinh khac, khong ghi de. Xem: tailscale serve status" -ForegroundColor Yellow
+            return
+        }
+        Set-Content -LiteralPath (Get-FoxSharedPortFile) -Value $Port
+        # Cu phap theo "tailscale serve --help" ban 1.102.4. --bg: chay nen
+        tailscale serve --bg "http://127.0.0.1:$Port"
+        if ($LASTEXITCODE -ne 0) {
+            Write-Host "tailscale serve that bai (xem thong bao o tren)." -ForegroundColor Red
+            return
+        }
+        $state = Get-FoxTailscaleServe -Ports $Port
+    } catch {
+        Write-Host "Loi khi goi tailscale: $($_.Exception.Message)" -ForegroundColor Red
+        return
+    }
+    if ($state.Url) { Write-Host "URL tailnet: $($state.Url)" -ForegroundColor Green }
+    else { Write-Host "Chua lay duoc URL, xem: tailscale serve status" -ForegroundColor Yellow }
+    Write-Host "Dang chia se trong tailnet. Go fw -stop khi xong."
+}
+
+function Stop-FoxWiki {
+    <# .SYNOPSIS
+    Dung server wiki va go cau hinh tailscale serve cua no. #>
+    $did = $false
+    $servers = @(Get-FoxWikiServer)
+    $ports = @(8099) + @($servers | ForEach-Object { $_.Port })
+    $portFile = Get-FoxSharedPortFile
+    if (Test-Path -LiteralPath $portFile) { $ports += [int](Get-Content -LiteralPath $portFile -TotalCount 1) }
+
+    # Go chia se truoc, roi moi tat server
+    if (Get-Command tailscale -ErrorAction SilentlyContinue) {
+        try {
+            $state = Get-FoxTailscaleServe -Ports $ports
+            if ($state.Ours) {
+                tailscale serve reset
+                if ($LASTEXITCODE -ne 0) { throw 'tailscale serve reset that bai' }
+                Write-Host "Da go chia se tailnet."
+                Remove-Item -LiteralPath $portFile -ErrorAction SilentlyContinue
+                $did = $true
+            } elseif (-not $state.Empty -and (Test-Path -LiteralPath $portFile)) {
+                # reset xoa TAT CA, nen khong tu chay khi co cau hinh khac
+                Write-Host "tailscale serve co ca cau hinh khac, khong tu go. Xem: tailscale serve status" -ForegroundColor Yellow
+                $did = $true
+            }
+        } catch {
+            Write-Host "Khong go duoc tailscale serve: $($_.Exception.Message). Kiem tra: tailscale serve status" -ForegroundColor Yellow
+            $did = $true
+        }
+    }
+    foreach ($s in $servers) {
+        try {
+            Stop-Process -Id $s.Id -Force -ErrorAction Stop
+            Write-Host "Da tat server cong $($s.Port) (PID $($s.Id))."
+        } catch {
+            Write-Host "Khong tat duoc PID $($s.Id): $($_.Exception.Message)" -ForegroundColor Yellow
+        }
+        $did = $true
+    }
+    if (-not $did) { Write-Host "Khong co gi dang chay." }
+}
+
+function Foxwiki {
+    <# .SYNOPSIS
+    Mo FOX_WIKI.html trong VS Code. -serve, -tailscale, -stop, -browser, -port <so>. #>
+    param([switch]$browser, [switch]$serve, [switch]$tailscale, [switch]$stop, [int]$port = 8099)
+    if ($stop) {
+        Stop-FoxWiki
+        return
+    }
+    $wiki = Join-Path (Get-FoxRoot) 'FOX_WIKI.html'
+    if (-not (Test-Path -LiteralPath $wiki -PathType Leaf)) {
+        Write-Host "Khong tim thay $wiki" -ForegroundColor Yellow
+        return
+    }
+    $given = $PSBoundParameters.ContainsKey('port')
+    if ($tailscale) {
+        Start-FoxWikiTailscale -Port $port -PortGiven:$given
+        return
+    }
+    if ($serve) {
+        $null = Start-FoxWikiServer -Port $port -PortGiven:$given
+        return
+    }
+    if ($browser) {
+        Invoke-Item -LiteralPath $wiki
+        return
+    }
+    # Dang file:///C:/... de dan vao trinh duyet
+    Write-Host ([Uri]$wiki).AbsoluteUri
+    if (-not (Get-Command code -ErrorAction SilentlyContinue)) {
+        Write-Host "Khong tim thay lenh code (VS Code). Dung: fw -browser" -ForegroundColor Yellow
+        return
+    }
+    code --reuse-window $wiki
+    # CLI cua VS Code khong chay duoc lenh cua extension, nen nguoi dung tu bat preview
+    Write-Host "Bat preview: bam nut Show Preview o goc tren ben phai editor,"
+    Write-Host "hoac Ctrl+Shift+P > Live Preview: Show Preview (Internal Browser)"
+}
+
 # ============================================================
 # Log
 # ============================================================
@@ -870,7 +1109,8 @@ function Foxhelp {
         )
         'Ma nguon Minecraft' = @(
             @('Foxsrc', 'fs', 'Sinh ma nguon MC (gradlew genSources)', ''),
-            @('Foxfind', 'ff', 'Tim chuoi trong ma nguon MC', '-c: chi tim ten class')
+            @('Foxfind', 'ff', 'Tim chuoi trong ma nguon MC', '-c: chi tim ten class'),
+            @('Foxwiki', 'fw', 'Mo FOX_WIKI.html trong VS Code', '-serve: server 127.0.0.1:8099, chi file wiki | -tailscale: chia se trong tailnet | -stop: tat | -browser: trinh duyet')
         )
         'Log' = @(
             , @('Foxlog', 'flg', 'In 40 dong cuoi latest.log', '-f: theo doi | -e: ERROR/WARN | <chuoi>: loc | -crash: crash report moi nhat')
@@ -965,6 +1205,7 @@ $foxAliases = @{
     fa = 'Foxadmin'; fk = 'Foxkill';  fe = 'Foxexp';  fcc = 'Foxclaude'
     fv = 'Foxver';   fb = 'Foxbuild'; fr = 'Foxrun';  fs = 'Foxsrc'
     ff = 'Foxfind';  flg = 'Foxlog';  fg = 'Foxgit';  fcd = 'Foxcd'
+    fw = 'Foxwiki'
 }
 foreach ($name in $foxAliases.Keys) {
     Set-Alias -Name $name -Value $foxAliases[$name] -Scope Global -Option AllScope -Force

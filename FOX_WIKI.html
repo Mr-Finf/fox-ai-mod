@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fox Wiki — Cơ chế mob Cáo, Minecraft 26.3</title>
+<style>
+:root{
+  --bg:#0f1115; --panel:#161922; --line:#262b38; --fg:#d7dbe3; --dim:#8b93a5;
+  --accent:#e8893c; --accent2:#5ec8f2; --ok:#5fcf80; --warn:#e0b341; --code:#1c2029;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+ font:14px/1.65 "Cascadia Mono",Consolas,"SF Mono",monospace;}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+#wrap{display:flex;min-height:100vh}
+nav{width:260px;flex:0 0 260px;background:var(--panel);border-right:1px solid var(--line);
+ padding:18px 0;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav h1{font-size:15px;margin:0 18px 4px;color:var(--accent)}
+nav .sub{font-size:11px;color:var(--dim);margin:0 18px 14px}
+nav a{display:block;padding:5px 18px;color:var(--fg);font-size:12.5px;border-left:2px solid transparent}
+nav a:hover{background:#1d2130;text-decoration:none}
+nav a.active{border-left-color:var(--accent);background:#1d2130;color:var(--accent)}
+main{flex:1;padding:26px 38px 90px;max-width:1100px}
+#search{width:100%;padding:9px 12px;margin-bottom:22px;background:var(--code);
+ border:1px solid var(--line);border-radius:5px;color:var(--fg);font:inherit}
+#search:focus{outline:none;border-color:var(--accent)}
+#hint{font-size:11.5px;color:var(--dim);margin:-14px 0 24px}
+section{margin-bottom:34px;scroll-margin-top:18px}
+h2{font-size:17px;color:var(--accent);border-bottom:1px solid var(--line);
+ padding-bottom:7px;margin:0 0 14px}
+h3{font-size:13.5px;color:var(--accent2);margin:20px 0 8px}
+table{border-collapse:collapse;width:100%;margin:10px 0 14px;font-size:12.5px}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#1b1f2a;color:var(--dim);font-weight:normal}
+tr:nth-child(even) td{background:#13161e}
+code{background:var(--code);padding:1px 5px;border-radius:3px;font-size:12.5px;color:var(--warn)}
+pre{background:var(--code);border:1px solid var(--line);border-radius:5px;
+ padding:12px 14px;overflow-x:auto;font-size:12.5px}
+pre code{background:none;padding:0;color:var(--fg)}
+.note{border-left:3px solid var(--accent);background:#1a1d26;padding:10px 14px;margin:12px 0;font-size:12.5px}
+.warn{border-left-color:var(--warn)}
+.ok{border-left-color:var(--ok)}
+.hide{display:none!important}
+.tag{display:inline-block;background:#232834;color:var(--dim);border-radius:3px;
+ padding:1px 7px;font-size:11px;margin-left:6px}
+footer{color:var(--dim);font-size:11.5px;border-top:1px solid var(--line);padding-top:14px;margin-top:40px}
+mark{background:var(--accent);color:#111;border-radius:2px}
+@media(max-width:860px){nav{display:none}main{padding:18px}}
+</style>
+</head>
+<body>
+<div id="wrap">
+<nav>
+  <h1>Fox Wiki</h1>
+  <div class="sub">Minecraft 26.3 · đọc từ mã nguồn</div>
+  <a href="#s1">1. Thuộc tính cơ bản</a>
+  <a href="#s2">2. Cờ trạng thái</a>
+  <a href="#s3">3. Dữ liệu lưu (NBT)</a>
+  <a href="#s4">4. Biến thể</a>
+  <a href="#s5">5. Điều kiện sinh</a>
+  <a href="#s6">6. Danh sách Goal</a>
+  <a href="#s7">7. Mục tiêu tấn công</a>
+  <a href="#s8">8. Cơ chế tin tưởng</a>
+  <a href="#s9">9. Cầm đồ và ăn</a>
+  <a href="#s10">10. Tag dữ liệu</a>
+  <a href="#s11">11. Loot</a>
+  <a href="#s12">12. Âm thanh</a>
+  <a href="#s13">13. Predicate và hằng số</a>
+  <a href="#s14">14. Chuỗi vồ mồi</a>
+  <a href="#s15">15. Điểm can thiệp</a>
+  <a href="#s16">16. Tra cứu nhanh</a>
+</nav>
+<main>
+<input id="search" type="search" placeholder="Tìm nhanh… (vd: TemptGoal, ngủ, trust, tag)" autocomplete="off">
+<div id="hint">Gõ để lọc. Nhấn <code>Esc</code> để xoá. Nguồn: <code>net/minecraft/world/entity/animal/fox/Fox.java</code> (1522 dòng) + file dữ liệu trong jar 26.3. Không dùng wiki.</div>
+
+<section id="s1"><h2>1. Thuộc tính cơ bản</h2>
+<table><tr><th>Thuộc tính</th><th>Giá trị</th></tr>
+<tr><td>Lớp cha</td><td><code>Animal</code></td></tr>
+<tr><td>Máu</td><td>10 (5 tim)</td></tr>
+<tr><td>Sát thương</td><td>2</td></tr>
+<tr><td>Tốc độ di chuyển</td><td>0.3</td></tr>
+<tr><td>Tầm phát hiện <code>FOLLOW_RANGE</code></td><td>32</td></tr>
+<tr><td>Rơi không đau <code>SAFE_FALL_DISTANCE</code></td><td>5 block</td></tr>
+<tr><td>Kích thước cáo con</td><td>0.6×</td></tr>
+<tr><td>Độ dài đường đi tối đa</td><td>32</td></tr></table>
+<div class="note">Constructor dùng <code>FoxLookControl</code> và <code>FoxMoveControl</code> riêng, bật <code>setCanPickUpLoot(true)</code>, và đặt <code>PathfindingMalus</code> cho <code>DAMAGING</code> + <code>DAMAGING_IN_NEIGHBOR</code> = 0 — <strong>đây là lý do cáo đi xuyên bụi gai mà không né</strong>.</div>
+</section>
+
+<section id="s2"><h2>2. Cờ trạng thái — 7 bit trong 1 byte</h2>
+<p>Tất cả nằm trong <code>DATA_FLAGS_ID</code>.</p>
+<table><tr><th>Cờ</th><th>Giá trị</th><th>Ý nghĩa</th></tr>
+<tr><td><code>FLAG_SITTING</code></td><td>1</td><td>đang ngồi</td></tr>
+<tr><td><code>FLAG_CROUCHING</code></td><td>4</td><td>rạp người (rình)</td></tr>
+<tr><td><code>FLAG_INTERESTED</code></td><td>8</td><td>chú ý, nghiêng đầu</td></tr>
+<tr><td><code>FLAG_POUNCING</code></td><td>16</td><td>đang vồ</td></tr>
+<tr><td><code>FLAG_SLEEPING</code></td><td>32</td><td>đang ngủ</td></tr>
+<tr><td><code>FLAG_FACEPLANTED</code></td><td>64</td><td>cắm đầu vào tuyết</td></tr>
+<tr><td><code>FLAG_DEFENDING</code></td><td>128</td><td>bảo vệ người tin tưởng</td></tr></table>
+<p><code>clearStates()</code> xoá 6 cờ (trừ pouncing) — gọi khi bắt đầu phối giống và khi tìm chỗ trú.<br>
+<code>canMove()</code> = không ngủ <strong>và</strong> không ngồi <strong>và</strong> không cắm đầu.</p>
+<p>Hai biến nội suy cho hoạt ảnh: <code>interestedAngle</code> (nghiêng đầu, hệ số 0.11π) và <code>crouchAmount</code> (0→5). <code>isFullyCrouched()</code> chỉ đúng khi <code>crouchAmount == 5.0F</code>.</p>
+</section>
+
+<section id="s3"><h2>3. Dữ liệu lưu vào thế giới (NBT)</h2>
+<table><tr><th>Khoá</th><th>Nội dung</th></tr>
+<tr><td><code>Trusted</code></td><td>danh sách tham chiếu thực thể tin tưởng</td></tr>
+<tr><td><code>Sleeping</code></td><td>bool</td></tr>
+<tr><td><code>Type</code></td><td>biến thể: <code>red</code> / <code>snow</code></td></tr>
+<tr><td><code>Sitting</code></td><td>bool</td></tr>
+<tr><td><code>Crouching</code></td><td>bool</td></tr></table>
+<div class="note">Khi đọc lại (<code>readAdditionalSaveData</code>), cáo <strong>gọi lại <code>setTargetGoals()</code></strong> — thứ tự ưu tiên mồi được thiết lập lại theo biến thể mỗi lần nạp chunk.</div>
+</section>
+
+<section id="s4"><h2>4. Biến thể</h2>
+<p>Chỉ có 2: <code>RED</code> (id 0, mặc định) và <code>SNOW</code> (id 1).</p>
+<p><code>Variant.byBiome()</code>: biome thuộc tag <code>spawns_snow_foxes</code> → cáo tuyết.<br>
+Khi phối giống, con lấy biến thể của <strong>một trong hai bố mẹ, ngẫu nhiên 50/50</strong>.</p>
+</section>
+
+<section id="s5"><h2>5. Điều kiện sinh ra</h2>
+<p><code>checkFoxSpawnRules</code>: block bên dưới thuộc tag <code>foxes_spawnable_on</code> <strong>và</strong> đủ sáng.</p>
+<p>Sinh theo đàn: nếu nhóm đã có từ 2 con, con tiếp theo là <strong>cáo con</strong> (<code>setAge(-24000)</code>).</p>
+<h3>20% cáo sinh ra cầm sẵn đồ trong miệng</h3>
+<table><tr><th>Xác suất</th><th>Vật phẩm</th></tr>
+<tr><td>&lt; 0.05</td><td>emerald</td></tr>
+<tr><td>0.05 – 0.2</td><td>egg</td></tr>
+<tr><td>0.2 – 0.4</td><td>rabbit_foot hoặc rabbit_hide (50/50)</td></tr>
+<tr><td>0.4 – 0.6</td><td>wheat</td></tr>
+<tr><td>0.6 – 0.8</td><td>leather</td></tr>
+<tr><td>0.8 – 1.0</td><td>feather</td></tr></table>
+</section>
+
+<section id="s6"><h2>6. Danh sách Goal đầy đủ</h2>
+<p>Số nhỏ = ưu tiên cao. Goal ưu tiên cao đang chạy sẽ chặn goal thấp hơn nếu trùng cờ MOVE/LOOK/JUMP.</p>
+<table><tr><th>Ưu tiên</th><th>Goal</th><th>Điều kiện kích hoạt</th></tr>
+<tr><td>0</td><td><code>FoxFloatGoal</code></td><td>ở trong nước</td></tr>
+<tr><td>0</td><td><code>ClimbOnTopOfPowderSnowGoal</code></td><td>đứng trong tuyết bột</td></tr>
+<tr><td>1</td><td><code>FaceplantGoal</code></td><td>cờ FACEPLANTED bật; kéo dài 40 tick rồi tự tắt</td></tr>
+<tr><td>2</td><td><code>FoxPanicGoal(2.2)</code></td><td>hoảng loạn, tốc độ ×2.2</td></tr>
+<tr><td>3</td><td><code>FoxBreedGoal(1.0)</code></td><td>hai cáo đang trong trạng thái yêu</td></tr>
+<tr><td>4</td><td><code>AvoidEntityGoal&lt;Player&gt;</code> 16 block</td><td>người chơi <strong>không cúi</strong>, không creative/spectator, <strong>không được tin tưởng</strong>, cáo không đang phòng vệ</td></tr>
+<tr><td>4</td><td><code>AvoidEntityGoal&lt;Wolf&gt;</code> 8 block</td><td>sói <strong>chưa thuần</strong></td></tr>
+<tr><td>4</td><td><code>AvoidEntityGoal&lt;PolarBear&gt;</code> 8 block</td><td>cáo không đang phòng vệ</td></tr>
+<tr><td>5</td><td><code>StalkPreyGoal</code></td><td>không ngủ, mục tiêu là <strong>gà hoặc thỏ</strong>, khoảng cách² &gt; 36 (&gt;6 block), chưa rạp, chưa chú ý, không nhảy</td></tr>
+<tr><td>6</td><td><code>FoxPounceGoal</code></td><td><strong>rạp đủ 5</strong>, mục tiêu còn sống, hướng di chuyển trùng hướng nhìn của nó, đường bay thông thoáng</td></tr>
+<tr><td>6</td><td><code>SeekShelterGoal(1.25)</code></td><td>không ngủ, không mục tiêu; <strong>có giông</strong> + thấy trời → chạy ngay; hoặc mỗi 100 tick: trời sáng + thấy trời + <strong>không ở trong làng</strong></td></tr>
+<tr><td>7</td><td><code>FoxMeleeAttackGoal(1.2)</code></td><td>đánh cận chiến; chỉ khi <code>canMove()</code></td></tr>
+<tr><td>7</td><td><code>SleepGoal</code></td><td>đứng yên hoàn toàn, hết đếm ngược 0–140 tick, <strong>trời sáng</strong>, <strong>có mái che</strong>, <strong>không có gì đáng báo động trong 12 block</strong>, không ở tuyết bột</td></tr>
+<tr><td>8</td><td><code>FoxFollowParentGoal(1.25)</code></td><td>cáo con theo cáo lớn</td></tr>
+<tr><td>9</td><td><code>FoxStrollThroughVillageGoal(32,200)</code></td><td>lang thang trong làng</td></tr>
+<tr><td>10</td><td><code>FoxEatBerriesGoal(1.2,12,1)</code></td><td>trong 12 block: bụi sweet_berry_bush có <code>AGE &gt;= 2</code>, hoặc cave vine có glow berry</td></tr>
+<tr><td>10</td><td><code>LeapAtTargetGoal(0.4)</code></td><td>nhảy vồ cơ bản</td></tr>
+<tr><td>11</td><td><code>WaterAvoidingRandomStrollGoal(1.0)</code></td><td>đi lang thang, né nước</td></tr>
+<tr><td>11</td><td><code>FoxSearchForItemsGoal</code></td><td><strong>miệng trống</strong>, không mục tiêu, không bị đánh, <code>canMove()</code>, xác suất 1/10 mỗi lần kiểm tra, có item trong <strong>8 block</strong></td></tr>
+<tr><td>12</td><td><code>FoxLookAtPlayerGoal</code> 24 block</td><td>nhìn theo người chơi</td></tr>
+<tr><td>13</td><td><code>PerchAndSearchGoal</code></td><td>không bị đánh, <strong>2% mỗi tick</strong>, không ngủ, không mục tiêu, đã đi xong đường, không có gì đáng báo động, không vồ, không rạp. Ngồi 2–4 lượt × 80–100 tick</td></tr></table>
+<div class="note warn"><strong>Luật vàng về ưu tiên:</strong> <code>AvoidEntityGoal&lt;Player&gt;</code> ở <strong>mức 4</strong>. Mọi goal muốn khiến cáo <strong>đi tới</strong> người chơi phải đặt ưu tiên <strong>0–3</strong>. Đặt 5 trở lên là vô nghĩa — cáo vẫn bỏ chạy.</div>
+</section>
+
+<section id="s7"><h2>7. Mục tiêu tấn công (targetSelector)</h2>
+<table><tr><th>Ưu tiên</th><th>Mục tiêu</th></tr>
+<tr><td>3</td><td><code>DefendTrustedTargetGoal</code> — kẻ vừa đánh người cáo tin tưởng</td></tr>
+<tr><td>4 hoặc 6</td><td>gà + thỏ · trứng rùa (rùa con trên cạn) · cá đàn</td></tr></table>
+<h3>Thứ tự đảo theo biến thể (setTargetGoals)</h3>
+<table><tr><th>Biến thể</th><th>Ưu tiên 4</th><th>Ưu tiên 6</th></tr>
+<tr><td>RED</td><td>gà/thỏ, trứng rùa</td><td>cá đàn</td></tr>
+<tr><td>SNOW</td><td>cá đàn</td><td>gà/thỏ, trứng rùa</td></tr></table>
+<p>Chỉ <strong>cá đàn</strong> (<code>AbstractSchoolingFish</code>) bị săn — cá thường không.</p>
+</section>
+
+<section id="s8"><h2>8. Cơ chế tin tưởng</h2>
+<table><tr><th>Điểm</th><th>Chi tiết</th></tr>
+<tr><td>Lưu ở đâu</td><td>2 ô <code>DATA_TRUSTED_ID_0</code> và <code>DATA_TRUSTED_ID_1</code></td></tr>
+<tr><td>Sức chứa</td><td><strong>tối đa 2 thực thể</strong></td></tr>
+<tr><td>Cách thêm</td><td><code>addTrustedEntity()</code> — điền ô 0 trước, đầy thì ghi đè ô 1</td></tr>
+<tr><td>Cấp khi nào</td><td>① Phối giống: con nhận người cho ăn của <strong>cả hai</strong> bố mẹ (nếu khác nhau). ② Trứng sinh sản: <code>onOffspringSpawnedFromEgg</code> cấp cho người dùng trứng</td></tr>
+<tr><td>Hệ quả</td><td>Không bị <code>AvoidEntityGoal&lt;Player&gt;</code>; được <code>DefendTrustedTargetGoal</code> bảo vệ</td></tr></table>
+<div class="note warn"><strong>Không có cách nào cấp lòng tin cho cáo hoang dã trưởng thành.</strong> Giới hạn này nằm trong code, không phải dữ liệu.</div>
+<p><code>DefendTrustedTargetGoal.canUse()</code>: duyệt danh sách tin tưởng, lấy kẻ vừa đánh họ, so <code>lastHurtByMobTimestamp</code> để không kích hoạt lặp. Khi <code>start()</code>: phát <code>FOX_AGGRO</code>, bật cờ DEFENDING, <strong>đánh thức cáo</strong>.</p>
+<p><code>TRUSTED_TARGET_SELECTOR</code>: thực thể phải vừa đánh ai đó trong <strong>600 tick</strong> (30 giây).</p>
+</section>
+
+<section id="s9"><h2>9. Cầm đồ và ăn</h2>
+<p>Mỗi tick (<code>aiStep</code>), nếu cáo cầm thứ ăn được:</p>
+<table><tr><th>Mốc</th><th>Hành vi</th></tr>
+<tr><td><code>ticksSinceEaten &gt; 560</code></td><td>10% mỗi tick: âm thanh ăn + hạt vỡ vật phẩm</td></tr>
+<tr><td><code>ticksSinceEaten &gt; 600</code></td><td>ăn xong (<code>finishUsingItem</code>), đếm lại từ 0</td></tr></table>
+<p>Điều kiện được ăn (<code>canEat</code>): vật phẩm có cả component <code>FOOD</code> và <code>CONSUMABLE</code>, <strong>không có mục tiêu</strong>, <strong>đứng trên mặt đất</strong>, <strong>không ngủ</strong>.</p>
+<div class="note">Điều kiện này dùng component <code>FOOD</code>/<code>CONSUMABLE</code> — <strong>khác</strong> với <code>isFood()</code> dùng cho phối giống. Cáo ăn được nhiều thứ hơn danh sách phối giống.</div>
+<p>Khi chết: vật phẩm trong miệng <strong>luôn rơi ra</strong> trước khi tính loot.</p>
+</section>
+
+<section id="s10"><h2>10. Thức ăn và tag dữ liệu</h2>
+<table><tr><th>Tag</th><th>Nội dung</th></tr>
+<tr><td><code>minecraft:fox_food</code> (item)</td><td><code>sweet_berries</code>, <code>glow_berries</code></td></tr>
+<tr><td><code>minecraft:fox_immune_to</code> (block)</td><td><code>sweet_berry_bush</code></td></tr>
+<tr><td><code>minecraft:foxes_spawnable_on</code> (block)</td><td>grass_block, snow, snow_block, podzol, coarse_dirt</td></tr>
+<tr><td><code>minecraft:spawns_snow_foxes</code> (biome)</td><td>biome sinh cáo tuyết</td></tr></table>
+<pre><code>public boolean isFood(final ItemStack itemStack) {
+    return itemStack.is(ItemTags.FOX_FOOD);
+}</code></pre>
+<div class="note ok"><strong>Muốn đổi thức ăn / phối giống, chỉ cần thêm file tag JSON trong mod. Không cần mixin.</strong></div>
+<h3>Đã làm trong dự án này</h3>
+<pre><code>src/main/resources/data/minecraft/tags/item/fox_food.json
+{
+  "replace": false,
+  "values": ["minecraft:cod", "minecraft:salmon"]
+}</code></pre>
+<p><code>"replace": false</code> là bắt buộc — đặt <code>true</code> sẽ xoá mất sweet_berries và glow_berries của vanilla.</p>
+</section>
+
+<section id="s11"><h2>11. Loot</h2>
+<p><code>data/minecraft/loot_table/entities/fox.json</code> <strong>rỗng</strong> — cáo không rơi gì khi chết, ngoài vật phẩm đang cầm.</p>
+</section>
+
+<section id="s12"><h2>12. Âm thanh</h2>
+<table><tr><th>Tình huống</th><th>Âm thanh</th></tr>
+<tr><td>Đang ngủ</td><td><code>FOX_SLEEP</code></td></tr>
+<tr><td>Trời tối + 10% + <strong>không có người chơi trong 16 block</strong></td><td><code>FOX_SCREECH</code> (âm lượng 2.0)</td></tr>
+<tr><td>Bình thường</td><td><code>FOX_AMBIENT</code></td></tr>
+<tr><td>Bị thương / chết</td><td><code>FOX_HURT</code> / <code>FOX_DEATH</code></td></tr>
+<tr><td>Đang phòng vệ, 5% mỗi tick</td><td><code>FOX_AGGRO</code></td></tr>
+<tr><td>Ăn</td><td><code>FOX_EAT</code></td></tr>
+<tr><td>Hái quả</td><td><code>SWEET_BERRY_BUSH_PICK_BERRIES</code></td></tr></table>
+</section>
+
+<section id="s13"><h2>13. Predicate và hằng số đáng nhớ</h2>
+<table><tr><th>Tên</th><th>Nội dung</th></tr>
+<tr><td><code>AVOID_PLAYERS</code></td><td><code>!entity.isDiscrete()</code> và không creative/spectator — <strong>luật "cúi thì cáo không chạy"</strong></td></tr>
+<tr><td><code>STALKABLE_PREY</code></td><td>chỉ <code>Chicken</code> hoặc <code>Rabbit</code></td></tr>
+<tr><td><code>ALLOWED_ITEMS</code></td><td>item hết delay nhặt và còn tồn tại</td></tr>
+<tr><td><code>TRUSTED_TARGET_SELECTOR</code></td><td>thực thể vừa đánh ai đó trong 600 tick</td></tr>
+<tr><td><code>FoxAlertableEntitiesSelector</code></td><td>dùng cho <code>alertable()</code>: cáo khác → bỏ qua; gà/thỏ/quái → tính; thú đã thuần → bỏ qua; người creative/spectator → bỏ qua; người tin tưởng → bỏ qua; còn lại tính nếu <strong>không ngủ và không cúi</strong></td></tr>
+<tr><td><code>MIN_TICKS_BEFORE_EAT</code></td><td>600 tick (30 giây)</td></tr></table>
+</section>
+
+<section id="s14"><h2>14. Chuỗi vồ mồi — máy trạng thái 4 bước</h2>
+<p>Hành vi phức tạp nhất của cáo. Đây đã là một máy trạng thái sẵn có trong vanilla — mẫu tốt để học trước khi tự thiết kế hành vi mới.</p>
+<table><tr><th>Bước</th><th>Goal</th><th>Diễn biến</th></tr>
+<tr><td>1</td><td><code>StalkPreyGoal</code></td><td>Mục tiêu gà/thỏ cách &gt;6 block → tiến tới tốc độ 1.5. Vào trong 6 block: bật INTERESTED + CROUCHING, dừng di chuyển</td></tr>
+<tr><td>2</td><td>—</td><td><code>crouchAmount</code> tăng dần tới 5</td></tr>
+<tr><td>3</td><td><code>FoxPounceGoal</code></td><td>Chỉ kích hoạt khi rạp đủ 5, mục tiêu đang đi đúng hướng nó nhìn, và <code>isPathClear()</code> xác nhận đường bay cao 1–3 block trong 6 chặng đều trống. Cộng vận tốc <code>(hướng×0.8, 0.9, hướng×0.8)</code></td></tr>
+<tr><td>4</td><td><code>FoxPounceGoal.tick()</code></td><td>Cách mục tiêu ≤2 block → gây sát thương. Nếu tiếp đất trên <strong>block tuyết</strong> khi đang chúi → xoay 60°, bật FACEPLANTED, đứng im 40 tick</td></tr></table>
+</section>
+
+<section id="s15"><h2>15. Điểm can thiệp khả thi</h2>
+<table><tr><th>Muốn làm gì</th><th>Chạm vào đâu</th><th>Cần mixin?</th></tr>
+<tr><td>Đổi thức ăn / phối giống</td><td>tag <code>fox_food</code></td><td>Không</td></tr>
+<tr><td>Đổi nơi sinh</td><td>tag <code>foxes_spawnable_on</code></td><td>Không</td></tr>
+<tr><td>Thêm loot khi chết</td><td>loot table <code>entities/fox</code></td><td>Không</td></tr>
+<tr><td>Thêm biến thể màu mới</td><td>enum <code>Variant</code></td><td>Có (khó)</td></tr>
+<tr><td>Cáo đi theo người chơi</td><td>thêm Goal ưu tiên &lt; 4</td><td>Có</td></tr>
+<tr><td>Đổi luật "cúi thì không chạy"</td><td><code>AVOID_PLAYERS</code></td><td>Có</td></tr>
+<tr><td>Cấp lòng tin bằng cách khác</td><td><code>addTrustedEntity</code></td><td>Có</td></tr>
+<tr><td>Cho tin &gt; 2 người</td><td>2 ô <code>DATA_TRUSTED_ID</code></td><td>Có (phải thêm dữ liệu riêng)</td></tr>
+<tr><td>Mở rộng danh sách mồi</td><td><code>STALKABLE_PREY</code>, <code>setTargetGoals</code></td><td>Có</td></tr>
+<tr><td>Đổi hành vi ngủ</td><td><code>SleepGoal.canSleep()</code></td><td>Có</td></tr>
+<tr><td>Cáo nhớ ai đánh nó</td><td>thêm dữ liệu vào entity</td><td>Có (khó)</td></tr></table>
+</section>
+
+<section id="s16"><h2>16. Tra cứu nhanh</h2>
+<h3>Lệnh test trong game</h3>
+<pre><code>/summon minecraft:fox
+/give @s minecraft:cod 16
+/execute if items entity @s weapon.mainhand #minecraft:fox_food
+/data get entity @e[type=fox,limit=1]</code></pre>
+<h3>Đường dẫn hay dùng</h3>
+<table><tr><th>Thứ</th><th>Ở đâu</th></tr>
+<tr><td>Mã nguồn cáo</td><td><code>net/minecraft/world/entity/animal/fox/Fox.java</code></td></tr>
+<tr><td>Tag của mod</td><td><code>src/main/resources/data/minecraft/tags/</code></td></tr>
+<tr><td>Mixin dùng chung</td><td><code>src/main/java/com/mrfinf/foxai/mixin/</code></td></tr>
+<tr><td>Log dev</td><td><code>run/logs/latest.log</code></td></tr></table>
+<h3>Lệnh foxsc liên quan</h3>
+<table><tr><th>Lệnh</th><th>Việc</th></tr>
+<tr><td><code>ff Fox</code></td><td>tìm trong mã nguồn Minecraft</td></tr>
+<tr><td><code>fr</code></td><td>chạy Minecraft dev</td></tr>
+<tr><td><code>flg -e</code></td><td>xem lỗi trong log</td></tr></table>
+</section>
+
+<footer>
+Dựng từ mã nguồn Minecraft 26.3 đã decompile · Fabric Loom 1.19.7 · dự án <code>foxai</code><br>
+Cập nhật 2026-12-11. Khi lên bản Minecraft mới, phải đọc lại — số ưu tiên và tên class có thể đổi.
+</footer>
+</main>
+</div>
+<script>
+const q=document.getElementById('search');
+const secs=[...document.querySelectorAll('section')];
+const links=[...document.querySelectorAll('nav a')];
+function clearMarks(el){el.querySelectorAll('mark').forEach(m=>{m.replaceWith(document.createTextNode(m.textContent))});el.normalize()}
+function filter(){
+  const v=q.value.trim().toLowerCase();
+  secs.forEach(clearMarks);
+  if(!v){secs.forEach(s=>s.classList.remove('hide'));
+    document.querySelectorAll('tr').forEach(r=>r.classList.remove('hide'));return}
+  secs.forEach(s=>{
+    let hit=s.textContent.toLowerCase().includes(v);
+    s.classList.toggle('hide',!hit);
+    if(hit){
+      s.querySelectorAll('table').forEach(t=>{
+        const rows=[...t.rows];
+        rows.forEach((r,i)=>{
+          if(i===0&&r.querySelector('th'))return;
+          r.classList.toggle('hide',!r.textContent.toLowerCase().includes(v));
+        });
+      });
+    }
+  });
+}
+q.addEventListener('input',filter);
+q.addEventListener('keydown',e=>{if(e.key==='Escape'){q.value='';filter()}});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}});
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){
+  links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-10% 0px -80% 0px'});
+secs.forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
